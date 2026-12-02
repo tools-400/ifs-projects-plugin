@@ -52,9 +52,10 @@ build tool, if your members have such headers. A build tool with another header 
 plug-in of its own, see [EXTENDING.md](EXTENDING.md).
 
 The optional feature *IFS Projects iAgentBridge*, in the category of the same name, requires the
-plug-in iAgentBridge 1.1.0 or later. Install iAgentBridge first, from its update site
+plug-in iAgentBridge 1.1.0 or later and its help, the feature *iAgentBridge Help*. Install both
+first, from the update site of iAgentBridge
 https://tools-400.github.io/iagentbridge/update-site/eclipse/rdi8.0/. IFS Projects itself does not
-need it.
+need them.
 
 ## Usage
 

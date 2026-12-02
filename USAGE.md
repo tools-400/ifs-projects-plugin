@@ -198,6 +198,9 @@ you allow them twice:
 2. *Project > Properties > IFS Project > iAgentBridge*: *Allow AI agents to compile this project on
    the IBM i*, for each project. The approval is stored in the workspace, not in the project.
 
+The help of iAgentBridge describes the preference page, so far only in German: *Help > Help
+Contents*, book *iAgentBridge*, *Referenz > Benutzervorgaben > IFS Projects*.
+
 Arguments:
 
 | Name | Content |

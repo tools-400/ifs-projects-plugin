@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <!--
+     ==========================================================================
+       Topics of the page IFS Projects in the help of iAgentBridge, at the
+       anchors 'preferences' of its tables of contents
+     ==========================================================================
+   -->
+
+   <extension
+         point="org.eclipse.help.toc">
+      <toc
+            file="toc/toc_gettingstarted.xml">
+      </toc>
+      <toc
+            file="toc/toc_reference.xml">
+      </toc>
+   </extension>
+
+   <!--
+     ==========================================================================
+       Row IFS Projects of the table of subpages of the page Preferences of
+       the help of iAgentBridge, at its anchor 'preferences_pages'
+     ==========================================================================
+   -->
+
+   <extension
+         point="org.eclipse.help.contentExtension">
+      <contentExtension
+            file="contentExtension.xml">
+      </contentExtension>
+   </extension>
+
+</plugin>

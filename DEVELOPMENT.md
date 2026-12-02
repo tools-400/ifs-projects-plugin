@@ -15,14 +15,16 @@ installation [README.md](README.md), for plug-ins that add a build tool [EXTENDI
   parser of the `CPLCAS` command of Denis Robitaille. The parser of a build tool is a feature of its own, so that only the build tools, that are used,
   are installed and the Eclipse Marketplace can offer them as optional. `IFS Projects iAgentBridge
   Plugin` with `IFS Projects iAgentBridge Feature` adds the tools of AI agents to the MCP server of
-  iAgentBridge, see [iAgentBridge](#iagentbridge). Its feature has an update site category of its
-  own, so that selecting the category *IFS Projects* does not require iAgentBridge. It requires the
-  project `iAgentBridge Core Plugin` (1.1.0 or later) of the repository `iagentbridge-plugin` in the
-  workspace or in the target platform, and it runs with the launch configurations of iAgentBridge,
-  which contain the bundles of IFS Projects; those of IFS Projects do not contain iAgentBridge. A
-  new project has to be
-  added to `build.projects` of `build/IFS Projects Build/build/build.properties`, to `site.xml` of
-  the update site and to the launch configurations.
+  iAgentBridge, `IFS Projects iAgentBridge Help Plugin` in the same feature the help of its
+  preference page to the help of iAgentBridge, see [iAgentBridge](#iagentbridge). Their feature has
+  an update site category of its own, so that selecting the category *IFS Projects* does not
+  require iAgentBridge. They require the projects `iAgentBridge Core Plugin` and `iAgentBridge Help
+  Plugin` (1.1.0 or later) of the repository `iagentbridge-plugin` in the workspace or in the
+  target platform, and they run with the launch configurations of iAgentBridge, which contain the
+  bundles of IFS Projects; those of IFS Projects do not contain iAgentBridge. A new project has to
+  be added to `build.projects` of `build/IFS Projects Build/build/build.properties` and to the
+  launch configurations (a plug-in of `IFS Projects iAgentBridge Feature` to those of
+  iAgentBridge), a new feature also to `site.xml` of the update site.
 * Java 8 byte code, so that the plug-in runs in RDi 9.6.
 * Launch configurations for RDi 9.8 and 9.9 (German and English): one project per RDi version,
   `eclipse/IFS Projects Launches (RDi 9.8)` and `eclipse/IFS Projects Launches (RDi 9.9)`, because
@@ -290,6 +292,23 @@ events file in the *Error List*.
   SQL precompiler has created in `QTEMP`, back to the lines of the SQLRPGLE source.
   `EventsFileMessages` and `CompileReport` (the JSON of the result) have no Eclipse types; the
   tests of `IFS Projects iAgentBridge JUnit` use events files of TOBi in `test/data`.
+
+`IFS Projects iAgentBridge Help Plugin` hooks the help page of the preference page (so far only
+German, `nl/de/html/reference/preferences_ifsprojects.html`) into the help of iAgentBridge, at the
+anchors described in `EXTENDING.md` of iAgentBridge:
+
+* `toc/toc_reference.xml` and `toc/toc_gettingstarted.xml` link the topic *IFS Projects* to the
+  anchors `preferences` of the tables of contents of the same names. The topic has the same label
+  in both languages, so there are no copies in `nl/de/toc`.
+* `contentExtension.xml` inserts the row `ifsprojects` of
+  `nl/de/html/reference/preferences_pages.html` into the table of subpages of the page
+  *Preferences* of iAgentBridge. Eclipse does not change relative links of inserted content, so the
+  link of the row is relative to that page.
+* The page links the stylesheet and the pages of iAgentBridge with
+  `PLUGINS_ROOT/de.tools400.iagentbridge.help/...`. Its copyright comes from `html/copyright.html`
+  of the plug-in, whose version the build sets.
+* The page has its place only in the help of iAgentBridge, so the plug-in requires
+  `de.tools400.iagentbridge.help`.
 
 ## Export to a library
 
