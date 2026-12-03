@@ -1201,6 +1201,7 @@
     </setAttribute>
     <setAttribute key="selected_workspace_bundles">
         <setEntry value="biz.isphere.adapter@default:default"/>
+        <setEntry value="biz.isphere.antcontrib@default:default"/>
         <setEntry value="biz.isphere.base.help@default:default"/>
         <setEntry value="biz.isphere.base@default:default"/>
         <setEntry value="biz.isphere.common.libraries@default:default"/>
@@ -1243,7 +1244,6 @@
         <setEntry value="de.tools400.ifsprojects.strpreprc.plugin@default:default"/>
         <setEntry value="de.tools400.lpex.irpgformatter.core.plugin@default:default"/>
         <setEntry value="de.tools400.lpex.menuextension.plugin@default:default"/>
-        <setEntry value="de.tools400.removecolorcodes.plugin@default:default"/>
         <setEntry value="de.tools400.rpgunit.cmone@default:default"/>
         <setEntry value="de.tools400.rpgunit.core.help@default:default"/>
         <setEntry value="de.tools400.rpgunit.core@default:default"/>
