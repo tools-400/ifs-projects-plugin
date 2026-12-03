@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Preferences: IFS Projects</title>
+   <link rel="stylesheet" type="text/css" href="PLUGINS_ROOT/de.tools400.iagentbridge.help/html/stylesheet.css" />
+</head>
+<body>
+
+<h1>Preferences: IFS Projects</h1>
+
+<p class="shortdesc">Under <i>Window &gt; Preferences &gt; iAgentBridge &gt; IFS Projects</i>
+you allow AI agents to compile local IFS projects on the IBM i and to check their syntax
+there.</p>
+
+<p>The page comes with the optional feature <i>IFS Projects iAgentBridge</i> of IFS Projects.
+It enables the tools <code>ifs_projects_compile</code> and <code>ifs_projects_check_syntax</code>.
+The tools upload the changes of the project to its deploy directory first.</p>
+
+<p><img
+src="PLUGINS_ROOT/de.tools400.iagentbridge.help/html/reference/assets/preferences_ifsprojects.png"
+alt="Page IFS Projects with a frame around the check box Allow AI agents to compile on the
+IBM i" /></p>
+<p class="caption">(The page <i>UI tools</i> is only visible if the feature
+<i>iAgentBridge UI</i> is installed.)</p>
+
+<table>
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td><i>Allow AI agents to compile on the IBM i</i></td><td>off</td><td>Allows the two
+      tools in the workspace. They run only for projects that are approved in their properties,
+      too.</td></tr>
+</table>
+
+<div class="important"><b>Important:</b> An agent can change the files of a project, e.g.
+<code>iproj.json</code> and <code>Rules.mk</code>, and so run any command on the IBM i with the
+user profile of the RSE connection. Allow it only for projects and agents that you trust,
+and approve only projects whose connection points to a test system.</div>
+
+<h2>Approving a Project</h2>
+
+<p>In addition, you approve each project in its properties: <i>Project &gt; Properties
+&gt; IFS Project &gt; iAgentBridge</i>, check box <i>Allow AI agents to compile this project on
+the IBM i</i>.</p>
+
+<p><img
+src="PLUGINS_ROOT/de.tools400.iagentbridge.help/html/reference/assets/properties_ifsproject_iagentbridge.png"
+alt="Page iAgentBridge of the project properties with a frame around the
+check box Allow AI agents to compile this project on the IBM i" /></p>
+
+<p>Both settings are stored in the workspace, not in the files of the project. That is why a clone
+of a repository or a change of the project files approves no project.</p>
+
+<h2>Messages</h2>
+
+<table>
+   <tr><th>Message</th><th>Cause and remedy</th></tr>
+   <tr><td><code>Compiling on the IBM i is not allowed for AI agents in this RDi workspace.
+      ...</code></td><td>The preference is off. Turn it on and approve the
+      project.</td></tr>
+   <tr><td><code>Project ... is not approved for AI agents. ...</code></td><td>The project is not
+      approved. Approve it in its properties.</td></tr>
+</table>
+
+<h2>Next</h2>
+
+<ul>
+   <li><a href="PLUGINS_ROOT/de.tools400.iagentbridge.help/html/tutorials/rpg_sources.html">Editing
+      RPG Sources with the Agent</a></li>
+   <li><a href="PLUGINS_ROOT/de.tools400.iagentbridge.help/html/reference/preferences.html">Preferences</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.iagentbridge.help/html/copyright.html/copyright" />
+
+</body>
+</html>
