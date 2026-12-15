@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Builds im Job der RSE-Verbindung ausführen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Builds im Job der RSE-Verbindung ausführen</h1>
+
+<p class="shortdesc">Statt im SSH-Terminal kann IFS Projects die Build- und Kompilierbefehle im
+Hintergrund ausführen, in einem Job der RDi-Verbindung. Das brauchen Sie z. B., wenn der SSH-Server
+der IBM i nicht läuft.</p>
+
+<h2>Umstellen</h2>
+
+<ol>
+   <li>Wählen Sie <i>Fenster &gt; Benutzervorgaben</i> und die Seite <i>IFS Projects</i>.</li>
+   <li>Wählen Sie unter <i>Build- und Kompilierbefehle ausführen</i> die Option <i>In einem Job der
+      RSE-Verbindung (Ausgabe in der View Commands Log)</i>.</li>
+   <li>Klicken Sie auf <i>Anwenden und schließen</i>.</li>
+</ol>
+
+<p>Die Einstellung gilt für alle Projekte des Arbeitsbereichs. Das Kontrollkästchen <i>Terminal eines
+Projekts für den Build wiederverwenden</i> ist dann ohne Wirkung und nicht wählbar.</p>
+
+<h2>Was sich ändert</h2>
+
+<ul>
+   <li>Die Ausgabe des Builds steht in der Ansicht <i>Befehlsprotokoll</i>: zuerst, welcher Befehl in
+      welchem Verzeichnis läuft, dann jede Zeile der Ausgabe und am Ende <code>Beendet mit Exit-Code
+      ...</code>.</li>
+   <li>Die Ansicht <i>Fortschritt</i> zeigt bei TOBi, wie viele Objekte erstellt und wie viele
+      fehlgeschlagen sind, und welches Objekt gerade entsteht.</li>
+   <li><i>Abbrechen</i> in der Ansicht <i>Fortschritt</i> beendet den Build mit allen Prozessen, die
+      er gestartet hat. Enden sie nicht innerhalb von 30 Sekunden, trennt IFS Projects die Verbindung,
+      und das <i>Befehlsprotokoll</i> meldet, dass der Befehl eventuell auf dem Server weiterläuft.</li>
+   <li>Builds desselben Projekts laufen nacheinander, nie gleichzeitig.</li>
+   <li>Danach zeigt die <i>Fehlerliste</i> die Meldungen der Compiler, wie beim Build im Terminal.
+      Findet IFS Projects keine Meldungen, nennt das <i>Befehlsprotokoll</i> den Grund: Die Objekte
+      müssen mit <code>OPTION(*EVENTF)</code> umgewandelt werden.</li>
+</ul>
+
+<h2>Damit der Job TOBi findet</h2>
+
+<p>Der Job meldet sich nicht über SSH an und hat deshalb keine Login-Shell. Er nimmt bash, wenn
+<code>/QOpenSys/pkgs/bin/bash</code> existiert, sonst <code>sh</code>. Vor dem Befehl liest er
+<code>/QOpenSys/etc/profile</code> und Ihr Profil: mit bash die erste vorhandene der Dateien
+<code>~/.bash_profile</code>, <code>~/.bash_login</code> und <code>~/.profile</code>, mit sh
+<code>~/.profile</code>. Findet der Job <code>makei</code> oder
+<code>gmake</code> nicht, ergänzen Sie in Ihrem Profil die Variable <code>PATH</code>:</p>
+
+<pre><code>PATH=/QOpenSys/pkgs/bin:$PATH
+export PATH</code></pre>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/build.html">Wie ein Build abläuft</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

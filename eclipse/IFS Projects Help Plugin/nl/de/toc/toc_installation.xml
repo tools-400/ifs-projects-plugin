@@ -2,4 +2,6 @@
 <?NLS TYPE="org.eclipse.help.toc"?>
 
 <toc label="Installation" link_to="toc/toc.xml#installation">
+   <topic label="IFS Projects installieren" href="html/installation/install.html" />
+   <topic label="SSH-Server und bash einrichten" href="html/installation/ssh_server.html" />
 </toc>

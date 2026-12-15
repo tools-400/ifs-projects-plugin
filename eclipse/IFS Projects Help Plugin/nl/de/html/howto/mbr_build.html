@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Den Build aus Teildateien nach der Migration erhalten</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Den Build aus Teildateien nach der Migration erhalten</h1>
+
+<p class="shortdesc">Die Migration stellt die Include-Direktiven auf Stream-Dateien um. Sollen die
+Teildateien danach weiter aus der Bibliothek bauen, z. B. bis zum Ende einer Übergangszeit, behält die
+Migration die alten Direktiven in einer Bedingung. Der Build aus Teildateien definiert dann
+<code>MBR_BUILD</code>.</p>
+
+<h2>1. Bei der Migration die Option wählen</h2>
+
+<p>Wählen Sie auf der ersten Seite des Assistenten <i>In IFS-Projekt migrieren</i> die Option
+<i>RPG-Direktiven der Teildateien für den Build aus Teildateien behalten (/if
+defined(MBR_BUILD))</i> aus. Die Migration schreibt dann jede umgestellte Direktive so:</p>
+
+<pre><code>/if defined(MBR_BUILD)
+/copy QCPYSRC,CONSTS
+/else
+/copy 'qcpysrc/consts.rpgleinc'
+/endif</code></pre>
+
+<p>Das gilt für <code>/COPY</code>, <code>/INCLUDE</code> und <code>EXEC SQL INCLUDE</code> in Teildateien
+vom Typ RPGLE und SQLRPGLE, auch in Copybooks. In der festen Form schreibt die Migration die Direktiven
+groß. CL-Quellen bekommen keine Bedingung.</p>
+
+<p>Der Build aus dem IFS braucht nichts weiter: Ohne <code>MBR_BUILD</code> gelten die Direktiven nach
+<code>/else</code>.</p>
+
+<h2>2. MBR_BUILD im Build aus Teildateien definieren</h2>
+
+<p>Für RPGLE geben Sie beim Umwandeln <code>DEFINE(MBR_BUILD)</code> an, z. B.:</p>
+
+<pre><code>CRTBNDRPG PGM(MYLIB/HELLO) SRCFILE(MYLIB/QRPGLESRC) DEFINE(MBR_BUILD)</code></pre>
+
+<p>Für SQLRPGLE braucht der SQL-Precompiler zusätzlich die Vorverarbeitung der RPG-Direktiven, sonst
+übergeht er die Bedingung und bricht am <code>EXEC SQL INCLUDE</code> der Stream-Datei ab:</p>
+
+<pre><code>CRTSQLRPGI OBJ(MYLIB/ORDERS) SRCFILE(MYLIB/QRPGLESRC) OBJTYPE(*MODULE)
+           RPGPPOPT(*LVL2) COMPILEOPT('DEFINE(MBR_BUILD)')</code></pre>
+
+<p>Bauen Sie die Teildateien mit <code>STRPREPRC</code> oder einem anderen Build-Werkzeug, tragen Sie
+die Parameter in dessen Header oder Skript ein. Die Migration ändert die Header nicht.</p>
+
+<h2>Wenn die Übergangszeit endet</h2>
+
+<p>Bauen Sie nur noch aus dem IFS, können die Bedingungen bleiben: Ohne <code>MBR_BUILD</code> wirken sie
+nicht. Wollen Sie sie entfernen, behalten Sie jeweils die Zeile nach <code>/else</code>.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="migration.html">Quelldateien in ein IFS-Projekt migrieren</a></li>
+   <li><a href="../introduction/members.html">Von Teildateien zu Stream-Dateien und zurück</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Ein Projekt in eine Bibliothek exportieren</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Ein Projekt in eine Bibliothek exportieren</h1>
+
+<p class="shortdesc">Der Export kopiert die Quellen eines Projekts in Teildateien einer Bibliothek, z. B.
+für ein Change-Management-System, das mit Teildateien arbeitet. Die Dateien des Projekts bleiben
+unverändert.</p>
+
+<h2>1. Den Assistenten starten</h2>
+
+<p>Klicken Sie mit der rechten Maustaste auf das Projekt und wählen Sie <i>In Bibliothek
+exportieren...</i>: ein IFS-Projekt in <i>Ferne Systeme</i>, ein lokales IFS-Projekt im
+<i>Projektexplorer</i>. Bei einem lokalen IFS-Projekt bietet RDi vorher an, ungesicherte Änderungen zu
+sichern; exportiert werden die Dateien des Arbeitsbereichs.</p>
+
+<h2>2. Ziel und Optionen wählen</h2>
+
+<ol>
+   <li>Unter <i>Bibliothek</i> steht <code>objlib</code> aus <code>iproj.json</code>, ohne sie
+      <code>curlib</code>. Ändern Sie sie, falls nötig.</li>
+   <li>Wählen Sie unter <i>Quelldateien</i>, wohin die Dateien kommen:
+      <ul>
+         <li><i>Name des Verzeichnisses, sonst nach Quellenart</i> (Vorgabe):
+            <code>qrpglesrc/hello.pgm.rpgle</code> kommt nach <code>QRPGLESRC</code>.</li>
+         <li><i>Nach Quellenart, z. B. QRPGLESRC für RPGLE</i>: in die Standard-Quelldatei des Befehls,
+            der die Quelle umwandelt.</li>
+         <li><i>Eine Quelldatei</i>: alle Dateien in die Quelldatei, die Sie angeben.</li>
+      </ul></li>
+   <li>Unter <i>Neue Quelldateien</i> stehen <i>CCSID</i> und <i>Satzlänge</i> für Quelldateien, die
+      der Export anlegt. Die CCSID muss eine EBCDIC-CCSID mit einem Byte je Zeichen sein.</li>
+   <li>Unter <i>Weitere Quellentypen</i> tragen Sie Endungen ein, die TOBi nicht kennt, die aber
+      Quellen sind, z. B. <code>tbl, xml</code>.</li>
+   <li><i>Text der Teildatei aus %TEXT</i> übernimmt den Kommentar <code>%TEXT</code> am Anfang einer
+      Datei als Text der Teildatei.</li>
+   <li>Klicken Sie auf <i>Weiter</i>. Gibt es die Bibliothek nicht, fragt der Export, ob er sie anlegen
+      soll.</li>
+</ol>
+
+<h2>3. Die Vorschau prüfen</h2>
+
+<p>Die zweite Seite listet jede Datei mit Teildatei, Quellenart und Status: <i>Neu</i>,
+<i>Ersetzen</i> oder <i>Fehler</i>. Dateien mit Fehlern werden nicht exportiert, z. B. ein Dateiname
+mit mehr als zehn Zeichen vor dem ersten Punkt. Wählen Sie Dateien ab, die nicht exportiert werden
+sollen; sie bekommen den Status <i>Nicht ausgewählt</i>. Ein Doppelklick zeigt die umgesetzte Quelle
+und, wenn der Export etwas umsetzt, den Vergleich mit der Datei.</p>
+
+<p>Die <i>Übersicht</i> nennt die Endungen der Dateien, die nicht exportiert werden. Sind darunter
+wahrscheinlich Quellen, weist die Seite darauf hin. Mit <i>Quellentypen...</i> wählen Sie sie aus;
+<i>Vorschläge auswählen</i> nimmt alle vorgeschlagenen Endungen.</p>
+
+<h2>4. Exportieren</h2>
+
+<p>Klicken Sie auf <i>Fertig stellen</i>. Der Export läuft im Hintergrund. Vor dem Ersetzen einer
+vorhandenen Teildatei fragt er: <i>Ja</i>, <i>Ja für alle</i>, <i>Nein</i>, <i>Nein für alle</i> oder
+<i>Abbrechen</i>. Die Befehle stehen in der Ansicht <i>Befehlsprotokoll</i>, am Ende meldet ein Dialog,
+wie viele Teildateien angelegt, ersetzt und übersprungen wurden.</p>
+
+<p>Der nächste Export des Projekts beginnt mit denselben Einstellungen. Die Vorgaben für CCSID und
+Satzlänge des ersten Exports stehen unter <i>Fenster &gt; Benutzervorgaben &gt; IFS Projects &gt; Export
+in Bibliothek</i>.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/members.html">Von Teildateien zu Stream-Dateien und zurück</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -11,13 +11,13 @@
       <topic label="KI-Agenten und Sicherheit" href="html/introduction/ai_agents.html" />
       <anchor id="introduction" />
    </topic>
-   <topic label="Installation">
+   <topic label="Installation" href="html/installation/index.html">
       <anchor id="installation" />
    </topic>
    <topic label="Erste Schritte" href="html/gettingstarted/index.html">
       <anchor id="gettingstarted" />
    </topic>
-   <topic label="Anleitungen">
+   <topic label="Anleitungen" href="html/howto/index.html">
       <anchor id="howto" />
    </topic>
    <topic label="Referenz">

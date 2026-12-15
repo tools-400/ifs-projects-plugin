@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>KI-Agenten auf der IBM i kompilieren lassen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>KI-Agenten auf der IBM i kompilieren lassen</h1>
+
+<p class="shortdesc">Ein KI-Agent wie Claude Code kann die Dateien eines lokalen IFS-Projekts über RDi
+auf der IBM i kompilieren und ihre Syntax prüfen. Dafür installieren Sie ein Feature, verbinden den
+Agenten mit RDi und geben das Projekt frei.</p>
+
+<h2>1. Installieren</h2>
+
+<ol>
+   <li>Installieren Sie das Plug-in iAgentBridge 1.1.0 oder neuer mit dem Feature <i>iAgentBridge
+      Help</i>, von der Update-Site von iAgentBridge.</li>
+   <li>Installieren Sie von der Update-Site von IFS Projects das Feature <i>IFS Projects
+      iAgentBridge</i>, und starten Sie RDi neu.</li>
+</ol>
+
+<p>Die Update-Sites nennt <a href="../installation/install.html">IFS Projects installieren</a>.</p>
+
+<h2>2. Den Agenten mit RDi verbinden</h2>
+
+<p>Verbinden Sie den Agenten mit dem MCP-Server von iAgentBridge, wie es die
+<a href="https://tools-400.github.io/iagentbridge/help/">Hilfe von iAgentBridge</a> beschreibt. Der Agent
+sieht danach die Werkzeuge <code>ifs_projects_compile</code> und <code>ifs_projects_check_syntax</code>,
+in Claude Code mit dem Namen des Servers davor, z. B.
+<code>mcp__rdi098__ifs_projects_compile</code>.</p>
+
+<h2>3. Die Werkzeuge freigeben</h2>
+
+<p>Die Werkzeuge laufen erst nach zwei Freigaben:</p>
+
+<ol>
+   <li>für den Arbeitsbereich: <i>Fenster &gt; Benutzervorgaben &gt; iAgentBridge &gt; IFS Projects</i>,
+      <i>KI-Agenten dürfen auf der IBM i übersetzen</i>,</li>
+   <li>für jedes Projekt: <i>Eigenschaften &gt; IFS-Projekt &gt; iAgentBridge</i>, <i>KI-Agenten dürfen
+      dieses Projekt auf der IBM i übersetzen</i>.</li>
+</ol>
+
+<p><span>Was die Freigaben bedeuten, beschreibt die Seite
+<a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Benutzervorgaben:
+IFS Projects</a> in der Hilfe von iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span>
+<span>Warum es zwei Freigaben braucht, erklärt <a href="../introduction/ai_agents.html">KI-Agenten und
+Sicherheit</a>.</span></p>
+
+<h2>4. Vor jedem Auftrag an den Agenten</h2>
+
+<ul>
+   <li>Verbinden Sie die RSE-Verbindung des Projekts in RDi. Die Werkzeuge stellen keine Verbindung her,
+      weil RDi dafür nach dem Kennwort fragen würde.</li>
+   <li>Sichern Sie Ihre Änderungen in den Editoren. Hat eine Datei des Projekts ungesicherte Änderungen,
+      brechen die Werkzeuge ab, weil sie die Dateien hochladen, wie sie auf der Festplatte
+      stehen.</li>
+</ul>
+
+<p>Einen laufenden Auftrag zeigt die Ansicht <i>Fortschritt</i>; <i>Abbrechen</i> dort beendet ihn.</p>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

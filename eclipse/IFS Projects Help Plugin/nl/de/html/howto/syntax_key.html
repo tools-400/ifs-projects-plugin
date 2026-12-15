@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Die Syntaxprüfung auf eine Taste legen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Die Syntaxprüfung auf eine Taste legen</h1>
+
+<p class="shortdesc">Im LPEX-Editor starten Sie <i>Syntax prüfen</i> mit einer Taste, statt über das
+Kontextmenü. Dazu richten Sie einmal eine Benutzeraktion ein.</p>
+
+<h2>1. Die Benutzeraktion anlegen</h2>
+
+<ol>
+   <li>Wählen Sie <i>Fenster &gt; Benutzervorgaben</i> und die Seite <i>LPEX-Editor &gt;
+      Benutzeraktionen</i>.</li>
+   <li>Geben Sie unter <i>Name</i> <code>ifsCheckSyntax</code> und unter <i>Klassenname</i>
+      <code>de.tools400.ifsprojects.lpex.CheckSyntaxAction</code> ein, und fügen Sie die Aktion der
+      Liste hinzu.</li>
+</ol>
+
+<h2>2. Eine Taste zuordnen</h2>
+
+<ol>
+   <li>Wählen Sie die Seite <i>LPEX-Editor &gt; Tastenaktionen des Benutzers</i>.</li>
+   <li>Geben Sie unter <i>Taste</i> eine freie Taste und unter <i>Aktion</i>
+      <code>ifsCheckSyntax</code> ein, und fügen Sie die Zuordnung der Liste hinzu.</li>
+   <li>Klicken Sie auf <i>Anwenden und schließen</i>.</li>
+</ol>
+
+<p>Die Taste wirkt in Dateien mit den Endungen <code>.rpgle</code> und <code>.sqlrpgle</code>, die zu
+einem IFS-Projekt oder zu einem lokalen IFS-Projekt gehören. Bei anderen Endungen ist die Aktion
+nicht verfügbar. Gehört die Datei zu keinem Projekt, meldet die Aktion das.</p>
+
+<p>Statt einer Taste können Sie auch in der Befehlszeile von LPEX <code>action ifsCheckSyntax</code>
+eingeben.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/syntax_check.html">Wie die Syntaxprüfung arbeitet</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

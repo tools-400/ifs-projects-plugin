@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Bibliotheksnamen je System mit Umgebungsvariablen setzen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Bibliotheksnamen je System mit Umgebungsvariablen setzen</h1>
+
+<p class="shortdesc">Bauen Sie dasselbe Projekt auf mehreren Systemen oder in mehrere Bibliotheken,
+schreiben Sie die Bibliothek nicht fest in <code>iproj.json</code>, sondern als Variable. Den Wert setzen
+Sie in RDi, für jede Verbindung eigens.</p>
+
+<h2>1. Die Variable in iproj.json verwenden</h2>
+
+<p>Schreiben Sie in <code>iproj.json</code> statt des Namens <code>&amp;NAME</code>, z. B.:</p>
+
+<pre><code>"objlib": "&amp;APPLIB",
+"curlib": "&amp;APPLIB"</code></pre>
+
+<p>Beim Build setzt TOBi die Werte der Variablen in <code>objlib</code>, <code>curlib</code>,
+<code>preUsrlibl</code>, <code>postUsrlibl</code>, <code>includePath</code> und
+<code>setIBMiEnvCmd</code> ein. Bei der Syntaxprüfung tut IFS Projects dasselbe. Ist eine Variable nicht
+gesetzt, bricht TOBi ab.</p>
+
+<h2>2. Den Wert für das Projekt setzen</h2>
+
+<ol>
+   <li>Klicken Sie mit der rechten Maustaste auf das Projekt, für ein IFS-Projekt in <i>Ferne
+      Systeme</i>, für ein lokales IFS-Projekt im <i>Projektexplorer</i>, und wählen Sie
+      <i>Eigenschaften</i>.</li>
+   <li>Wählen Sie die Seite <i>IFS-Projekt &gt; Umgebung</i>. Die Seite nennt die Variablen, die
+      <code>iproj.json</code> verwendet. Fehlt eine davon, ergänzt die Seite sie mit leerem
+      Wert.</li>
+   <li>Schreiben Sie unter <i>Umgebungsvariablen</i> eine Variable pro Zeile, z. B.
+      <code>APPLIB=MYAPPT</code>. Zeilen, die mit <code>#</code> beginnen, gelten als Kommentar.
+      Namen bestehen aus Buchstaben, Ziffern und Unterstrichen.</li>
+   <li>Klicken Sie auf <i>Anwenden und schließen</i>.</li>
+</ol>
+
+<p>Die Werte stehen im Arbeitsbereich von RDi, nicht in den Dateien des Projekts. Jede Verbindung hat
+ihre eigenen: Ein lokales IFS-Projekt, das Sie auf einer anderen Verbindung bauen, und das IFS-Projekt
+derselben Quellen auf einem anderen System bekommen deshalb eigene Werte.</p>
+
+<h2>3. Standardwerte für alle Projekte setzen (optional)</h2>
+
+<p>Gilt ein Wert für die meisten Projekte, setzen Sie ihn unter <i>Fenster &gt; Benutzervorgaben &gt;
+IFS Projects</i> im Feld <i>Umgebungsvariablen</i> der Gruppe <i>Standardeinstellungen der
+IFS-Projekte</i>. Eine Variable des Projekts mit demselben Namen hat Vorrang, auch wenn ihr Wert leer
+ist.</p>
+
+<h2>Wie die Variablen ankommen</h2>
+
+<p>IFS Projects exportiert die Variablen vor jedem Build- und Kompilierbefehl, im SSH-Terminal wie im
+Job der RSE-Verbindung. Im SSH-Terminal bleiben sie danach in der Shell gesetzt. Sie können sie
+deshalb auch in eigenen Befehlen und in <code>Rules.mk</code> verwenden, z. B. als
+<code>$(APPLIB)</code>.</p>
+
+<p>Ein weiteres Beispiel ist ein Befehl, der die Umgebung des Builds vorbereitet und je System anders
+lautet: <code>"setIBMiEnvCmd": ["&amp;ENVCMD"]</code> mit
+<code>ENVCMD=CHGSYSLIBL LIB(UBMSYS) OPTION(*REMOVE)</code>.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../gettingstarted/git_clone.html">Einen Git-Klon als lokales IFS-Projekt bauen</a>
+      (Tutorial mit einer Variablen)</li>
+   <li><a href="../introduction/build.html">Wie ein Build abläuft</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

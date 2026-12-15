@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Einen Git-Klon als lokales IFS-Projekt bauen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Einen Git-Klon als lokales IFS-Projekt bauen</h1>
+
+<p class="shortdesc">In diesem Tutorial klonen Sie ein Repository mit TOBi-Projekt auf Ihren PC,
+importieren es als lokales IFS-Projekt und bauen es auf der IBM i. Dabei setzen Sie die Bibliothek
+über eine Umgebungsvariable. Es dauert etwa 15 Minuten.</p>
+
+<h2>Was Sie brauchen</h2>
+
+<ul>
+   <li>Alles aus dem Tutorial <a href="first_project.html">Das erste IFS-Projekt anlegen und
+      bauen</a>: RDi mit IFS Projects, eine Verbindung zur IBM i, den SSH-Server und TOBi.</li>
+   <li>Git auf Ihrem PC.</li>
+</ul>
+
+<p>Das Beispiel ist das Projekt XMLGEN, ein kleines Werkzeug mit RPG- und CL-Programmen und Befehlen,
+das mit TOBi gebaut wird. Die Beispiele zeigen die Verbindung <code>DEMO400</code>, den Benutzer
+<code>JSMITH</code>, das Verzeichnis <code>C:\git\xmlgen</code> und die Bibliothek
+<code>XMLGENTUT</code>. Setzen Sie Ihre eigenen Namen ein.</p>
+
+<h2>1. Das Repository klonen</h2>
+
+<p>Geben Sie in einer Eingabeaufforderung ein:</p>
+
+<pre><code>git clone https://github.com/tools400/xmlgen.git C:\git\xmlgen</code></pre>
+
+<p>Das Verzeichnis enthält jetzt die Quellen, die Dateien <code>iproj.json</code> und
+<code>Rules.mk</code> von TOBi und eine Datei <code>.gitignore</code>.</p>
+
+<h2>2. Eine Testbibliothek anlegen</h2>
+
+<p>In der Ansicht <i>Ferne Systeme</i> klicken Sie mit der rechten Maustaste auf die Verbindung
+<code>DEMO400</code> und wählen <i>SSH-Terminal öffnen</i>. Geben Sie im Terminal ein:</p>
+
+<pre><code>system "CRTLIB LIB(XMLGENTUT) TEXT('Tutorial IFS Projects')"</code></pre>
+
+<h2>3. Das Projekt importieren</h2>
+
+<ol>
+   <li>Wählen Sie <i>Datei &gt; Importieren...</i>, dann <i>IFS Projects &gt; Vorhandenes lokales
+      IFS-Projekt</i>, und klicken Sie auf <i>Weiter</i>. Der Assistent <i>Lokales IFS-Projekt
+      importieren</i> öffnet sich.</li>
+   <li>Geben Sie unter <i>Verzeichnis</i> <code>C:\git\xmlgen</code> ein. Unter <i>Name</i> steht
+      <code>xmlgen</code>. Klicken Sie auf <i>Weiter</i>.</li>
+   <li>Auf der zweiten Seite ist <i>Das Projekt auf einer IBM i bauen</i> ausgewählt. Wählen Sie unter
+      <i>Verbindung</i> <code>DEMO400</code>.</li>
+   <li>Lassen Sie <i>Verzeichnis im IFS</i> leer. Dann lädt IFS Projects die Dateien in das
+      Standardverzeichnis <code>/home/JSMITH/.ifsprojects/builds/xmlgen</code> hoch.</li>
+   <li><i>Textdateien in UTF-8 (empfohlen)</i> und <i>.project in .gitignore eintragen</i> sind
+      ausgewählt. Lassen Sie beides so. Die Datei <code>.gitignore</code> von XMLGEN nennt
+      <code>.project</code> schon und bleibt deshalb unverändert.</li>
+   <li>In der Gruppe <i>iproj.json</i> steht der Hinweis, dass die vorhandene Datei
+      <code>iproj.json</code> unverändert übernommen wird. Klicken Sie auf
+      <i>Fertig stellen</i>.</li>
+</ol>
+
+<p>Im <i>Projektexplorer</i> steht jetzt <code>xmlgen [DEMO400]</code>: ein lokales IFS-Projekt, das auf
+der Verbindung <code>DEMO400</code> gebaut wird. Die Dateien bleiben in <code>C:\git\xmlgen</code>;
+der Import kopiert nichts.</p>
+
+<h2>4. Das Projekt zum ersten Mal bauen</h2>
+
+<p>Klicken Sie im <i>Projektexplorer</i> mit der rechten Maustaste auf <code>xmlgen</code> und wählen
+Sie <i>Build auf IBM i</i>. IFS Projects lädt die Dateien des Projekts hoch und startet
+<code>makei build</code> im SSH-Terminal. TOBi bricht sofort ab:</p>
+
+<pre><code>XMLGEN_LIB must be defined first in the environment variable.</code></pre>
+
+<p>Die Datei <code>iproj.json</code> von XMLGEN nennt die Bibliothek nicht direkt, sondern über die
+Variable <code>XMLGEN_LIB</code>: <code>"curlib": "&amp;XMLGEN_LIB"</code>. So kann jeder, der das
+Repository klont, in seine eigene Bibliothek bauen.</p>
+
+<h2>5. Die Umgebungsvariable setzen</h2>
+
+<ol>
+   <li>Klicken Sie mit der rechten Maustaste auf <code>xmlgen</code> und wählen Sie
+      <i>Eigenschaften</i>, dann die Seite <i>IFS-Projekt &gt; Umgebung</i>.</li>
+   <li>Die Seite nennt unter <i>In iproj.json verwendete Variablen</i> die Variable
+      <code>XMLGEN_LIB</code>. Weil sie noch nicht definiert ist, hat die Seite sie unter
+      <i>Umgebungsvariablen</i> mit leerem Wert ergänzt: <code>XMLGEN_LIB=</code>.</li>
+   <li>Ändern Sie die Zeile in <code>XMLGEN_LIB=XMLGENTUT</code>.</li>
+   <li>Klicken Sie auf <i>Anwenden und schließen</i>.</li>
+</ol>
+
+<p>Die Variable steht im Arbeitsbereich von RDi, nicht im Repository. IFS Projects exportiert sie vor
+jedem Build, und TOBi setzt ihren Wert für <code>&amp;XMLGEN_LIB</code> ein.</p>
+
+<h2>6. Erneut bauen</h2>
+
+<p>Wählen Sie wieder <i>Build auf IBM i</i>. Die Dateien haben sich nicht geändert, deshalb lädt IFS
+Projects nichts hoch. TOBi erstellt jetzt Module, Programme, eine Bildschirmdatei, Anzeigengruppen und
+Befehle in <code>XMLGENTUT</code> und meldet am Ende:</p>
+
+<pre><code>Objects:             0 failed 36 succeed 36 total
+Build Successful!</code></pre>
+
+<p>Prüfen Sie im Terminal, dass die Befehle in der Bibliothek stehen:</p>
+
+<pre><code>ls /QSYS.LIB/XMLGENTUT.LIB/*.CMD</code></pre>
+
+<p>Die Ausgabe nennt unter anderem <code>XMLGEN.CMD</code> und <code>XMLPREVIEW.CMD</code>.</p>
+
+<h2>Ergebnis</h2>
+
+<p>Sie haben einen Git-Klon als lokales IFS-Projekt eingerichtet und auf der IBM i gebaut, ohne eine
+Datei des Repositorys zu ändern. Ändern Sie jetzt eine Quelle in RDi, lädt der nächste <i>Build auf
+IBM i</i> nur diese Datei hoch, und TOBi baut nur, was von ihr abhängt. Die Änderung bleibt in Ihrem
+Klon, wo Sie sie mit Git weiterbearbeiten.</p>
+
+<p>Brauchen Sie das Projekt nicht mehr, löschen Sie im Terminal die Bibliothek und das
+Deploy-Verzeichnis:</p>
+
+<pre><code>system "DLTLIB LIB(XMLGENTUT)"
+rm -r /home/JSMITH/.ifsprojects/builds/xmlgen</code></pre>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="../introduction/upload.html">Wie lokale Projekte ins IFS kommen</a></li>
+   <li><a href="../howto/environment.html">Bibliotheksnamen je System mit Umgebungsvariablen
+      setzen</a></li>
+   <li><a href="../howto/local_project.html">Ein vorhandenes Projekt als lokales IFS-Projekt
+      einrichten</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

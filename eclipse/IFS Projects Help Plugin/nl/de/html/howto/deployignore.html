@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Dateien vom Upload ausschließen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Dateien vom Upload ausschließen</h1>
+
+<p class="shortdesc">Vor jedem Build lädt IFS Projects die geänderten Dateien eines lokalen
+IFS-Projekts ins IFS hoch. Dateien, die die IBM i nicht braucht, z. B. Dokumentation, schließen Sie mit
+einer Datei <code>.deployignore</code> aus.</p>
+
+<h2>Ohne eigene Regeln</h2>
+
+<p>Ohne <code>.deployignore</code> gelten die Regeln der Datei <code>.gitignore</code> im
+Projektverzeichnis: Was Git ignoriert, lädt IFS Projects nicht hoch. Für viele Projekte reicht
+das.</p>
+
+<h2>Eine Datei .deployignore anlegen</h2>
+
+<ol>
+   <li>Legen Sie im Projektverzeichnis die Datei <code>.deployignore</code> an.</li>
+   <li>Schreiben Sie die Dateien und Verzeichnisse hinein, die nicht hochgeladen werden sollen, in der
+      Syntax von <code>.gitignore</code>, z. B.:
+      <pre><code># Dokumentation
+docs/
+*.md
+# Skripte für den PC
+scripts/*.ps1</code></pre></li>
+   <li>Sichern Sie die Datei.</li>
+</ol>
+
+<p>Gibt es <code>.deployignore</code>, liest IFS Projects <code>.gitignore</code> nicht mehr.
+Übernehmen Sie deshalb die Einträge von <code>.gitignore</code>, die auch für den Upload gelten. IFS
+Projects liest nur die Dateien im Projektverzeichnis, nicht die in Unterverzeichnissen.</p>
+
+<p>Beim nächsten Upload löscht IFS Projects die Dateien, die es früher hochgeladen hat und die jetzt
+ausgeschlossen sind, aus dem Verzeichnis im IFS. Andere Dateien dort, z. B. die Ausgaben von TOBi,
+bleiben stehen.</p>
+
+<h2>Was nie hochgeladen wird</h2>
+
+<p>Unabhängig von den Regeln bleiben im Projektverzeichnis <code>.git</code>, <code>.project</code>,
+<code>.settings</code>, <code>.gitignore</code>, <code>.deployignore</code> und die Ausgaben von TOBi
+(<code>.logs</code>, <code>.evfevent</code>, <code>.deps</code>) auf dem PC, ebenso Dateien, die
+Eclipse als abgeleitet oder verborgen kennzeichnet.</p>
+
+<p>Eine ausgeschlossene Datei können Sie weder bauen noch prüfen. <i>Build auf IBM i</i> und <i>Syntax
+prüfen</i> melden dann, dass die Datei nicht hochgeladen wird, weil sie ausgeschlossen oder ignoriert
+ist.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/upload.html">Wie lokale Projekte ins IFS kommen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

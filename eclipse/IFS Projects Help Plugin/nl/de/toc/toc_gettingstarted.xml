@@ -3,4 +3,5 @@
 
 <toc label="Erste Schritte" link_to="toc/toc.xml#gettingstarted">
    <topic label="Das erste IFS-Projekt anlegen und bauen" href="html/gettingstarted/first_project.html" />
+   <topic label="Einen Git-Klon als lokales IFS-Projekt bauen" href="html/gettingstarted/git_clone.html" />
 </toc>

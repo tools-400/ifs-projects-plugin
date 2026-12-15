@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Quelldateien in ein IFS-Projekt migrieren</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Quelldateien in ein IFS-Projekt migrieren</h1>
+
+<p class="shortdesc">Die Migration kopiert die Teildateien einer Bibliothek in ein neues IFS-Projekt und
+stellt dabei die Include-Direktiven auf Stream-Dateien um. Für TOBi schreibt sie dazu einen Entwurf der
+Regeln, den Sie prüfen und vervollständigen. Die Teildateien bleiben unverändert.</p>
+
+<h2>Vorbereiten</h2>
+
+<p>Haben Ihre Teildateien Header eines Build-Werkzeugs, z. B. von <code>STRPREPRC</code>, installieren
+Sie vorher das passende Feature, siehe <a href="../installation/install.html">IFS Projects
+installieren</a>. Aus den Headern erkennt die Migration Module und die Quelldatei der
+<code>EXEC SQL INCLUDE</code>-Anweisungen.</p>
+
+<h2>1. Den Assistenten starten</h2>
+
+<p>Klicken Sie in <i>Ferne Systeme</i> mit der rechten Maustaste auf eine Bibliothek, oder auf eine oder
+mehrere Quelldateien einer Bibliothek, und wählen Sie <i>In IFS-Projekt migrieren...</i>.</p>
+
+<h2>2. Die Quelldateien wählen</h2>
+
+<p>Die erste Seite listet die Quelldateien; alle sind ausgewählt. Wählen Sie die ab, die nicht ins
+Projekt sollen. Prüfen Sie die Optionen:</p>
+
+<table>
+   <tr><th>Option</th><th>Wählen Sie sie, wenn ...</th></tr>
+   <tr><td><i>Teildateitext als Kommentar %TEXT</i></td><td>... die Texte der Teildateien zu Texten
+      der Objekte werden sollen. TOBi liest sie aus dem Kommentar. Vorgabe: ausgewählt.</td></tr>
+   <tr><td><i>RPG-Direktiven der Teildateien für den Build aus Teildateien behalten (/if
+      defined(MBR_BUILD))</i></td><td>... die Teildateien eine Zeit lang weiter aus der Bibliothek
+      bauen sollen, siehe <a href="mbr_build.html">Den Build aus Teildateien nach der Migration
+      erhalten</a>.</td></tr>
+   <tr><td><i>CCSID von Quelldateien mit CCSID 65535</i></td><td>... eine Quelldatei die CCSID 65535
+      hat. Wählen Sie die CCSID, in der ihre Teildateien tatsächlich geschrieben sind.</td></tr>
+</table>
+
+<h2>3. Die Vorschau prüfen</h2>
+
+<p>Die zweite Seite nennt, wie viele Teildateien migriert und wie viele Include-Direktiven umgestellt
+werden, und listet jede Teildatei mit ihrer neuen Stream-Datei. Teildateien mit dem Status
+<i>Fehler</i> werden nicht migriert. Die Spalte <i>Hinweis</i> nennt Probleme, der Tooltip einer Zeile
+alle.
+Ein Doppelklick zeigt, was in die Stream-Datei geschrieben wird.</p>
+
+<p>Achten Sie auf Warnungen zu Include-Direktiven, die nicht umgestellt werden, und zu Namen mit
+<code>$</code> oder <code>#</code>.</p>
+
+<h2>4. Das Projekt anlegen</h2>
+
+<ol>
+   <li>Die dritte Seite schlägt das Verzeichnis <code>&lt;home&gt;/&lt;bibliothek&gt;</code> vor, z. B.
+      <code>/home/JSMITH/mylib</code>. Ein Verzeichnis mit <code>$</code> oder <code>#</code> nimmt
+      sie nicht an, weil make diese Zeichen auswertet.</li>
+   <li>Wählen Sie unter <i>Build-Werkzeug</i> das Werkzeug. Nur mit <i>TOBi (makei)</i> schreibt die
+      Migration die Dateien für TOBi.</li>
+   <li>Klicken Sie auf <i>Fertig stellen</i>. Gibt es eine Datei schon, fragt die Migration, ob sie
+      ersetzt werden soll.</li>
+</ol>
+
+<p>Am Ende meldet die Migration, wie viele Dateien sie angelegt, ersetzt und übersprungen hat. Außer den
+Quellen schreibt sie:</p>
+
+<ul>
+   <li>mit TOBi in jedes Verzeichnis eine Datei <code>.ibmi.json</code> mit der CCSID der Quelldatei,</li>
+   <li>mit TOBi die Datei <code>Rules.mk</code> im Projektverzeichnis mit den Unterverzeichnissen und
+      einen Entwurf von <code>Rules.mk</code> in jedem Unterverzeichnis,</li>
+   <li>immer eine Datei <code>.gitignore</code>; eine vorhandene bekommt nur die fehlenden
+      Einträge.</li>
+</ul>
+
+<h2>5. Den Entwurf der Regeln prüfen</h2>
+
+<p>Der Entwurf hat eine Regel je Objekt, das die Migration erkennt. Prüfen Sie in jeder Datei
+<code>Rules.mk</code>:</p>
+
+<ul>
+   <li><b>Parameter.</b> Die Vorgaben von TOBi weichen von denen der CL-Befehle ab, z. B. bei
+      <code>DBGVIEW</code> und <code>ACTGRP</code>. Übernehmen Sie die Parameter Ihres Installers oder
+      Ihrer Header, z. B. <code>HELLO.PGM: private ACTGRP := *NEW</code>.</li>
+   <li><b>Module und Programme.</b> Ein Modul entsteht nur, wenn der Header die Teildatei als Modul erstellt
+      oder es eine Bindersprache mit dem Namen der Teildatei gibt; sonst schreibt die Migration ein
+      Programm.</li>
+   <li><b>Serviceprogramme.</b> Eine Bindersprache wird zu einem Serviceprogramm mit dem Modul
+      gleichen Namens. Fehlt es, nennt ein Kommentar die Stelle, an der Sie die Module eintragen.</li>
+   <li><b>Quellen ohne Regel.</b> Für Quellentypen, die die Migration nicht kennt, z. B. CLP oder SQL,
+      steht am Ende die Liste <code># No rule created for:</code>. Schreiben Sie diese Regeln
+      selbst.</li>
+   <li><b>Namen mit $ oder #.</b> Ihre Regeln sind auskommentiert. Prüfen Sie sie, bevor Sie die
+      Kommentarzeichen entfernen.</li>
+   <li><b>SQLRPGLE mit EXEC SQL INCLUDE.</b> Diese Regeln setzen <code>DBGVIEW := *LIST</code>, weil die
+      Umwandlung mit der Vorgabe <code>*SOURCE</code> von TOBi scheitert (<code>SQL8009</code>). Lassen
+      Sie das stehen.</li>
+</ul>
+
+<h2>6. Bauen</h2>
+
+<p>Bauen Sie das neue Projekt mit <i>Build</i> in eine Testbibliothek, die Sie in
+<code>iproj.json</code> als <code>objlib</code> eintragen, und vergleichen Sie die Objekte mit denen der
+alten Bibliothek.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/members.html">Von Teildateien zu Stream-Dateien und zurück</a></li>
+   <li><a href="mbr_build.html">Den Build aus Teildateien nach der Migration erhalten</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

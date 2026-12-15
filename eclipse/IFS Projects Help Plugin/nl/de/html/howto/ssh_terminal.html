@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Mit dem SSH-Terminal arbeiten</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Mit dem SSH-Terminal arbeiten</h1>
+
+<p class="shortdesc">Das SSH-Terminal ist eine Befehlszeile der IBM i in RDi. IFS Projects baut darin
+Ihre Projekte, und Sie können darin selbst Befehle ausführen. So öffnen Sie Terminals, wechseln
+zwischen ihnen und melden sich ohne Kennwort an.</p>
+
+<h2>Ein Terminal öffnen</h2>
+
+<p>Klicken Sie in <i>Ferne Systeme</i> mit der rechten Maustaste auf ein Element:</p>
+
+<table>
+   <tr><th>Element</th><th>Menüpunkt</th><th>Das Terminal startet in</th></tr>
+   <tr><td>IBM i-Verbindung</td><td><i>SSH-Terminal öffnen</i></td><td>Ihrem
+      Home-Verzeichnis</td></tr>
+   <tr><td>IFS-Verzeichnis</td><td><i>SSH-Terminal hier öffnen</i></td><td>dem
+      Verzeichnis</td></tr>
+   <tr><td>IFS-Datei</td><td><i>SSH-Terminal hier öffnen</i></td><td>dem Verzeichnis der
+      Datei</td></tr>
+   <tr><td>IFS-Filter mit genau einem Filterstring</td><td><i>SSH-Terminal hier öffnen</i></td><td>dem
+      Verzeichnis des Filters</td></tr>
+   <tr><td>IFS-Projekt</td><td><i>SSH-Terminal im Projektverzeichnis öffnen</i></td><td>dem
+      Projektverzeichnis</td></tr>
+</table>
+
+<p>Die Menüpunkte stehen auch in den Ansichten <i>Details zum fernen System</i> und
+<i>Fernüberwachung</i>. Die Ansicht <i>SSH-Terminal</i> zeigt links das aktive Terminal und rechts die
+Liste aller Terminals.</p>
+
+<p>Gibt es schon ein Terminal mit derselben Verbindung und demselben Verzeichnis, holt der Menüpunkt
+dieses Terminal nach vorn. Das gilt auch für das Terminal, in dem IFS Projects das Projekt baut.</p>
+
+<h2>Ein weiteres Terminal öffnen</h2>
+
+<ul>
+   <li>Wählen Sie im Kontextmenü statt <i>SSH-Terminal öffnen</i> den Menüpunkt <i>Neues SSH-Terminal
+      öffnen</i>, entsprechend <i>Neues SSH-Terminal hier öffnen</i> und <i>Neues SSH-Terminal im
+      Projektverzeichnis öffnen</i>.</li>
+   <li>Oder klicken Sie in der Werkzeugleiste der Ansicht auf <i>Neues Terminal</i>. Es öffnet ein
+      Terminal mit derselben Verbindung und demselben Verzeichnis wie das aktive Terminal.</li>
+</ul>
+
+<h2>Terminals verwalten</h2>
+
+<ul>
+   <li>Ein Klick in der Liste zeigt ein Terminal, ein Doppelklick verbindet ein getrenntes Terminal
+      wieder. Ein getrenntes Terminal hat den Zusatz <code>[getrennt]</code>.</li>
+   <li>Das Kontextmenü der Liste bietet <i>Verbinden</i>, <i>Trennen</i>, <i>Umbenennen...</i> und
+      <i>Schließen</i>. Das Ansichtsmenü bietet <i>Alle verbinden</i>, <i>Alle trennen</i> und <i>Alle
+      schließen</i>.</li>
+   <li>Haben Sie die Ansicht geschlossen, öffnen Sie sie mit <i>Fenster &gt; Ansicht anzeigen &gt;
+      Andere... &gt; IFS Projects &gt; SSH-Terminal</i>. Mit der Ansicht schließen Sie alle
+      Terminals.</li>
+</ul>
+
+<h2>Terminals nach einem Neustart wiederherstellen</h2>
+
+<p>Beim Beenden von RDi schließt IFS Projects alle Terminals. Sollen sie nach dem Neustart wieder da
+sein:</p>
+
+<ol>
+   <li>Wählen Sie <i>Fenster &gt; Benutzervorgaben</i> und die Seite <i>IFS Projects &gt;
+      SSH-Terminal</i>.</li>
+   <li>Wählen Sie <i>Terminals nach einem Neustart wiederherstellen (getrennt)</i> aus.</li>
+</ol>
+
+<p>Nach dem Neustart stehen die Terminals in der Liste, aber getrennt. Ein Doppelklick verbindet ein
+Terminal und wechselt in sein Verzeichnis. Kennwörter und Befehle speichert IFS Projects nicht.</p>
+
+<h2>Mit einem SSH-Schlüssel anmelden</h2>
+
+<p>Ohne Schlüssel fragt das Terminal bei jeder Verbindung nach Ihrem Kennwort. Mit einem Schlüssel
+entfällt das:</p>
+
+<ol>
+   <li>Erzeugen Sie einen ECDSA-Schlüssel im PEM-Format, z. B. mit
+      <code>ssh-keygen -t ecdsa -b 256 -m PEM</code>. Die SSH-Bibliothek von RDi kennt weder
+      Ed25519-Schlüssel noch das neuere OpenSSH-Format. RSA-Schlüssel signiert sie nur mit dem
+      Verfahren <code>ssh-rsa</code>, das OpenSSH ab Version 8.8 ohne eigene Einstellung nicht mehr
+      annimmt.</li>
+   <li>Hängen Sie den öffentlichen Schlüssel auf der IBM i an die Datei
+      <code>~/.ssh/authorized_keys</code> an.</li>
+   <li>Tragen Sie den privaten Schlüssel in RDi ein: <i>Fenster &gt; Benutzervorgaben &gt; Allgemein
+      &gt; Netzverbindungen &gt; SSH2</i>.</li>
+</ol>
+
+<p>Ohne Schlüssel können Sie das Kennwort verwenden, das RDi für die Verbindung gespeichert hat: Wählen
+Sie auf der Seite <i>IFS Projects &gt; SSH-Terminal</i> der Benutzervorgaben <i>Für die RSE-Verbindung
+gespeichertes Kennwort verwenden</i> aus. Das wirkt nur, wenn die Verbindung eine Benutzer-ID hat, und
+nicht für Terminals, die nach einem Neustart wiederhergestellt wurden.</p>
+
+<h2>Kopieren und Einfügen</h2>
+
+<p>Strg+C kopiert den markierten Text. Ohne Markierung bricht Strg+C den laufenden Befehl ab. Strg+V
+fügt den Text der Zwischenablage ein. Alle weiteren Tasten gehen an die Shell, z. B. Pfeil auf und
+Pfeil ab für die vorigen Befehle, wenn bash Ihre Login-Shell ist.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../installation/ssh_server.html">SSH-Server und bash einrichten</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Ein vorhandenes Projekt als lokales IFS-Projekt einrichten</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Ein vorhandenes Projekt als lokales IFS-Projekt einrichten</h1>
+
+<p class="shortdesc">Ein Verzeichnis auf Ihrem PC, z. B. eine Git-Arbeitskopie mit
+<code>iproj.json</code>, wird zum lokalen IFS-Projekt, das Sie auf der IBM i bauen. Je nachdem, ob das
+Projekt schon im Arbeitsbereich von RDi ist, importieren Sie es oder richten es ein.</p>
+
+<h2>Ein Verzeichnis importieren</h2>
+
+<ol>
+   <li>Wählen Sie <i>Datei &gt; Importieren...</i>, dann <i>IFS Projects &gt; Vorhandenes lokales
+      IFS-Projekt</i>, und klicken Sie auf <i>Weiter</i>.
+      <p>Oder: Klicken Sie in <i>Ferne Systeme</i> unter <i>Lokale Dateien</i> mit der rechten
+      Maustaste auf das Verzeichnis, oder auf einen Filter mit genau einem Filterstring, und wählen
+      Sie <i>Als lokales IFS-Projekt importieren...</i>. Dann ist das Verzeichnis schon
+      eingetragen.</p></li>
+   <li>Wählen Sie unter <i>Verzeichnis</i> das Verzeichnis. Ändern Sie, falls nötig, den
+      <i>Namen</i> des Projekts, und klicken Sie auf <i>Weiter</i>.</li>
+   <li>Wählen Sie die <i>Verbindung</i>, auf der das Projekt gebaut wird, und, falls Sie nicht das
+      Standardverzeichnis <code>&lt;home&gt;/.ifsprojects/builds/&lt;Projekt&gt;</code> wollen, das
+      <i>Verzeichnis im IFS</i>.</li>
+   <li>Prüfen Sie die Optionen (siehe unten), und klicken Sie auf <i>Fertig stellen</i>.</li>
+</ol>
+
+<p>Der Import legt das Projekt dort an, wo das Verzeichnis liegt; er kopiert nichts. Eine vorhandene
+Datei <code>iproj.json</code> übernimmt er unverändert.</p>
+
+<h2>Ein Projekt des Arbeitsbereichs einrichten</h2>
+
+<p>Ist das Projekt schon im Arbeitsbereich, z. B. weil Sie es mit EGit geklont und importiert haben, und hat es eine
+Datei <code>iproj.json</code>:</p>
+
+<ol>
+   <li>Klicken Sie im <i>Projektexplorer</i> mit der rechten Maustaste auf das Projekt und wählen Sie
+      <i>Als IFS-Projekt einrichten...</i>. Die Seite <i>IFS-Projekt</i> der Eigenschaften öffnet
+      sich.</li>
+   <li>Wählen Sie <i>Das Projekt auf einer IBM i bauen</i> aus.</li>
+   <li>Wählen Sie die <i>Verbindung</i> und, falls nötig, das <i>Verzeichnis im IFS</i>.</li>
+   <li>Klicken Sie auf <i>Anwenden und schließen</i>.</li>
+</ol>
+
+<h2>Die Optionen des Imports</h2>
+
+<table>
+   <tr><th>Option</th><th>Wirkung</th></tr>
+   <tr><td><i>Textdateien in UTF-8 (empfohlen)</i></td><td>Setzt die Codierung des Projekts auf UTF-8.
+      Die Dateien bekommen dann im IFS die CCSID 1208. RDi speichert die Codierung im Ordner
+      <code>.settings</code> des Projekts. Nehmen Sie diesen Ordner ins Repository auf, damit jeder
+      Klon UTF-8 verwendet.</td></tr>
+   <tr><td><i>.project in .gitignore eintragen</i></td><td>Trägt die Projektdatei
+      <code>.project</code> von RDi in <code>.gitignore</code> ein. Sie gehört nicht ins Repository,
+      weil der Name des Projekts beim Import gewählt wird. Eine vorhandene Datei
+      <code>.gitignore</code> bekommt nur den fehlenden Eintrag. Die Option ist ausgewählt, wenn das
+      Verzeichnis in einer Git-Arbeitskopie liegt.</td></tr>
+   <tr><td>Gruppe <i>iproj.json</i></td><td>Hat das Verzeichnis noch keine Datei
+      <code>iproj.json</code>, legt der Import sie an, mit Beschreibung, Build-Werkzeug, Build- und
+      Kompilierbefehl. Dazu ist <i>iproj.json anlegen, falls sie nicht existiert</i> ausgewählt.</td></tr>
+</table>
+
+<p>Verbindung und Verzeichnis im IFS stehen im Arbeitsbereich, nicht im Repository. Ändern können Sie
+sie später unter <i>Eigenschaften &gt; IFS-Projekt</i>.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../gettingstarted/git_clone.html">Einen Git-Klon als lokales IFS-Projekt bauen</a>
+      (Tutorial)</li>
+   <li><a href="deployignore.html">Dateien vom Upload ausschließen</a></li>
+   <li><a href="../introduction/upload.html">Wie lokale Projekte ins IFS kommen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>
