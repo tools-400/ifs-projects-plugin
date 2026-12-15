@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Ansicht SSH-Terminal</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Ansicht SSH-Terminal</h1>
+
+<p class="shortdesc">Die Ansicht <i>SSH-Terminal</i> enthält alle SSH-Terminals: links das aktive
+Terminal, rechts die Liste aller Terminals. Diese Seite beschreibt Symbolleiste, Menüs und Tasten der
+Ansicht.</p>
+
+<p>Die Ansicht öffnet sich mit dem ersten Terminal. Haben Sie sie geschlossen, öffnen Sie sie mit
+<i>Fenster &gt; Ansicht anzeigen &gt; Andere... &gt; IFS Projects &gt; SSH-Terminal</i>. Das Schließen
+der Ansicht trennt und schließt alle Terminals. Wie Sie Terminals öffnen, beschreibt
+<a href="../howto/ssh_terminal.html">Mit dem SSH-Terminal arbeiten</a>.</p>
+
+<h2>Terminalliste</h2>
+
+<ul>
+   <li>Die Liste ist nach Namen sortiert. Ein Terminal-Symbol steht für ein verbundenes Terminal, ein
+      graues für ein getrenntes, ein Fehlersymbol für ein Terminal, das nicht erzeugt werden
+      konnte.</li>
+   <li>Ein Klick zeigt das Terminal links an. Ein Doppelklick verbindet es außerdem, wenn es getrennt
+      ist, und gibt ihm den Fokus.</li>
+   <li>Der Standardname ist der Name der Verbindung und der letzte Teil des Verzeichnisses, z. B.
+      <code>DEMO400: src</code>, beim Home-Verzeichnis <code>DEMO400: ~</code>. Ein weiteres Terminal
+      mit demselben Namen heißt <code>DEMO400: src (2)</code>.</li>
+   <li>Der Titel der Ansicht zeigt den Namen des aktiven Terminals, wenn es getrennt ist mit dem Zusatz
+      <i>[getrennt]</i>. Sein Tooltip nennt Benutzer, Host und Verzeichnis, z. B.
+      <code>jsmith@demo400:/home/jsmith/src</code>.</li>
+   <li>Ohne Terminal steht links <i>Es ist kein Terminal geöffnet. Öffnen Sie ein Terminal über das
+      Kontextmenü der Sicht 'Remote Systems'.</i> Gemeint ist <i>Ferne Systeme</i>.</li>
+</ul>
+
+<h2>Symbolleiste</h2>
+
+<table>
+   <tr><th>Schaltfläche</th><th>Funktion</th></tr>
+   <tr><td><i>Verbinden</i> / <i>Trennen</i></td><td>Eine Schaltfläche: Trennt das aktive Terminal, wenn
+      es verbunden ist, sonst verbindet sie es neu und wechselt in sein Verzeichnis.</td></tr>
+   <tr><td><i>Bildlauf sperren</i></td><td>Schaltet die Bildlaufsperre des aktiven Terminals ein oder
+      aus.</td></tr>
+   <tr><td><i>Löschen</i></td><td>Leert das aktive Terminal bis auf die Zeile des Cursors, meist die
+      Eingabeaufforderung mit dem, was Sie schon getippt haben. An die Shell geht dabei nichts.</td></tr>
+   <tr><td><i>Befehlseingabefeld</i></td><td>Blendet das Befehlseingabefeld des aktiven Terminals ein oder
+      aus, siehe unten.</td></tr>
+   <tr><td><i>Neues Terminal</i></td><td>Öffnet ein weiteres Terminal mit derselben Verbindung und
+      demselben Verzeichnis wie das aktive. Builds verwenden dieses Terminal nie.</td></tr>
+</table>
+
+<h2>Ansichtsmenü</h2>
+
+<table>
+   <tr><th>Menüpunkt</th><th>Funktion</th></tr>
+   <tr><td><i>Alle verbinden</i></td><td>Verbindet alle getrennten Terminals neu.</td></tr>
+   <tr><td><i>Alle trennen</i></td><td>Trennt alle Terminals.</td></tr>
+   <tr><td><i>Alle schließen</i></td><td>Trennt und schließt alle Terminals ohne Rückfrage. Die Ansicht
+      bleibt offen.</td></tr>
+</table>
+
+<h2>Kontextmenü der Liste</h2>
+
+<p>In der Liste können Sie mehrere Terminals markieren.</p>
+
+<table>
+   <tr><th>Menüpunkt</th><th>Funktion</th></tr>
+   <tr><td><i>Verbinden</i></td><td>Verbindet die markierten Terminals, die getrennt sind.</td></tr>
+   <tr><td><i>Trennen</i></td><td>Trennt die markierten Terminals.</td></tr>
+   <tr><td><i>Umbenennen...</i></td><td>Gibt dem markierten Terminal einen eigenen Namen. Ein leerer Name
+      stellt den Standardnamen wieder her.</td></tr>
+   <tr><td><i>Schließen</i></td><td>Trennt und schließt die markierten Terminals ohne Rückfrage.</td></tr>
+</table>
+
+<p>Das Kontextmenü im Terminal selbst kommt vom Terminal von RDi: Es kopiert, fügt ein, markiert alles
+und leert das Terminal wie <i>Löschen</i>.</p>
+
+<h2>Tasten</h2>
+
+<table>
+   <tr><th>Taste</th><th>Funktion</th></tr>
+   <tr><td><b>Strg+C</b></td><td>Kopiert den markierten Text und hebt die Markierung auf. Ohne Markierung
+      bricht es den laufenden Befehl ab.</td></tr>
+   <tr><td><b>Strg+V</b></td><td>Fügt den Text der Zwischenablage ein.</td></tr>
+   <tr><td><b>Umschalt+Bild auf</b>, <b>Umschalt+Bild ab</b></td><td>Blättert eine Seite zurück oder
+      vor.</td></tr>
+   <tr><td><b>Strg+Umschalt+Pos1</b>, <b>Strg+Umschalt+Ende</b></td><td>Blättert an den Anfang oder an das
+      Ende.</td></tr>
+</table>
+
+<p>Alle anderen Tasten gehen an die Shell, solange das Terminal den Fokus hat und verbunden ist, z. B.
+<b>Pfeil auf</b>, <b>Pfeil ab</b> und <b>Strg+R</b> für die Befehlshistorie von bash oder <b>Strg+A</b>
+und <b>Strg+E</b> für Anfang und Ende der Zeile. Die Tastenbelegungen von RDi wirken dann nicht. Unter
+macOS kopieren und fügen <b>Cmd+C</b> und <b>Cmd+V</b> ein; <b>Strg+C</b> bricht den Befehl ab.</p>
+
+<h2>Befehlseingabefeld</h2>
+
+<p>Das Befehlseingabefeld ist eine Eingabezeile je Terminal, mit eigener Historie von 100 Befehlen.
+Die Eingabetaste sendet die Zeile an die Shell. <b>Pfeil auf</b> und <b>Pfeil ab</b> blättern in der
+Historie, auch wenn Ihre Login-Shell keine hat. Die Historie gehört zum Terminal; über einen Neustart
+von RDi bleibt sie nicht erhalten.</p>
+
+<h2>Öffnen und Wiederverwenden</h2>
+
+<p>Die Menüpunkte zum Öffnen nennt <a href="menus.html">Menüpunkte</a>. <i>SSH-Terminal ...
+öffnen</i> verwendet ein offenes Terminal, wenn es dieselbe Verbindung, denselben Host, Port und
+Benutzer und dasselbe Verzeichnis hat; ein getrenntes verbindet es neu. Das gilt auch für das Terminal,
+in dem ein Projekt gebaut wird. <i>Neues SSH-Terminal ... öffnen</i> öffnet immer ein weiteres.</p>
+
+<p>Nach dem Verbinden schreibt das Plug-in <code>cd '&lt;Verzeichnis&gt;'</code> in die Shell, beim
+Home-Verzeichnis nichts. Port, Codierung und Zeitlimits kommen aus den
+<a href="preferences.html">Benutzervorgaben</a>, Host und Benutzer-ID aus der RSE-Verbindung. Hat die
+Verbindung keine Benutzer-ID, fragt das Plug-in vor jedem Öffnen und jedem Build danach: <i>Benutzer-ID
+für ... eingeben:</i></p>
+
+<h2>Builds im Terminal</h2>
+
+<p>Ein Build schreibt eine Zeile wie diese in das Terminal des Projekts:</p>
+
+<pre><code>cd '/home/jsmith/demo' &amp;&amp; ENVCMD='...' &amp;&amp; export ENVCMD &amp;&amp; ( _ifsp=...; . '/home/jsmith/.ifsprojects/tmp/ifsprojects.sh'; makei build; _ifsp_end $? )</code></pre>
+
+<p>Die Klammer ist eine Unterschale, die über Dateien in <code>.ifsprojects/tmp</code> meldet, wann
+der Build endet, siehe <a href="../introduction/build.html">Wie ein Build abläuft</a>. Die exportierten
+Variablen bleiben in der Shell gesetzt. Mit <i>Terminal eines Projekts für den Build
+wiederverwenden</i> nimmt ein Build das erste Terminal, das ein früherer Build des Projekts geöffnet hat
+und in dem kein Build mehr läuft; ein getrenntes verbindet er vorher. Läuft in allen ein Build, öffnet
+er ein weiteres. Terminals, die Sie selbst geöffnet haben, nimmt ein Build nie. Ohne die Einstellung
+öffnet jeder Build ein neues Terminal.</p>
+
+<h2>Nach einem Neustart</h2>
+
+<p>Mit <i>Terminals nach einem Neustart wiederherstellen (getrennt)</i> stehen die Terminals nach dem
+Neustart wieder in der Liste, getrennt und mit ihren Namen. Kennwort und Befehl speichert das Plug-in
+nicht. Ein wiederhergestelltes Terminal verbindet sich mit den Werten, mit denen es geöffnet wurde,
+nicht mit den aktuellen Benutzervorgaben.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../howto/ssh_terminal.html">Mit dem SSH-Terminal arbeiten</a></li>
+   <li><a href="../troubleshooting/ssh_terminal.html">Probleme mit dem SSH-Terminal</a></li>
+   <li><a href="preferences.html">Benutzervorgaben</a>: Seite <i>SSH-Terminal</i></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

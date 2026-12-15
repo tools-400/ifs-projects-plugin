@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Assistent In IFS-Projekt migrieren</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Assistent In IFS-Projekt migrieren</h1>
+
+<p class="shortdesc">Der Assistent kopiert die Teildateien von Quelldateien in ein neues IFS-Projekt.
+Er hat drei Seiten: die Quelldateien, die Vorschau und das Projekt. Den Ablauf beschreibt
+<a href="../howto/migration.html">Quelldateien in ein IFS-Projekt migrieren</a>.</p>
+
+<p>Sie öffnen ihn in <i>Ferne Systeme</i> mit <i>In IFS-Projekt migrieren...</i> im Kontextmenü einer
+Bibliothek oder einer oder mehrerer Quelldateien. Vorher liest er die Quelldateien der Bibliothek.
+Hat sie keine, meldet er <i>Die Bibliothek ... enthält keine Quelldateien.</i> Die Einstellungen
+speichert der Assistent nicht.</p>
+
+<h2>Seite 1: Quelldateien</h2>
+
+<p>Die Tabelle listet bei einer Bibliothek alle ihre Quelldateien, bei Quelldateien die ausgewählten,
+mit den Spalten <i>Quelldatei</i>, <i>Text</i>, <i>Teildateien</i> (Anzahl) und <i>CCSID</i>. Alle sind
+angekreuzt; rechts stehen <i>Alle auswählen</i> und <i>Alle abwählen</i>. Sind keine angekreuzt,
+meldet die Seite <i>Wählen Sie mindestens eine Quelldatei aus.</i></p>
+
+<table>
+   <tr><th>Feld</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td><i>Teildateitext als Kommentar %TEXT</i></td><td>ein</td><td>Fügt den Text der Teildatei als
+      Kommentar <code>%TEXT</code> am Anfang der Datei ein, wie <code>makei cvtsrcpf --text</code>.
+      TOBi verwendet ihn als Text des Objekts, der Export liest ihn zurück. Quellenarten ohne
+      Kommentare, z. B. <code>TXT</code>, behalten den Text nicht.</td></tr>
+   <tr><td><i>RPG-Direktiven der Teildateien für den Build aus Teildateien behalten (/if
+      defined(MBR_BUILD))</i></td><td>aus</td><td>Behält die alten <code>/COPY</code>,
+      <code>/INCLUDE</code> und <code>EXEC SQL INCLUDE</code> in einem bedingten Block, siehe
+      <a href="../howto/mbr_build.html">Den Build aus Teildateien nach der Migration
+      erhalten</a>.</td></tr>
+   <tr><td><i>CCSID von Quelldateien mit CCSID 65535:</i></td><td>die CCSID neuer Quelldateien der
+      Benutzervorgaben, ab Werk 1141</td><td>CCSID, mit der der Assistent die Teildateien von
+      Quelldateien mit CCSID 65535 liest; sonst wandelt <code>CPYTOSTMF</code> sie nicht um. Das Feld ist
+      nur aktiv, wenn eine angekreuzte Quelldatei CCSID 65535 hat. Bei TOBi wird der Wert
+      <code>tgtCcsid</code> in <code>.ibmi.json</code> dieser Verzeichnisse.</td></tr>
+</table>
+
+<p><i>Weiter &gt;</i> liest die Teildateien. Das geschieht bei jedem <i>Weiter &gt;</i> neu.</p>
+
+<h2>Seite 2: Vorschau</h2>
+
+<p>Oben steht, wie viele Teildateien migriert und wie viele Include-Anweisungen umgesetzt werden.
+Die Tabelle listet jede Teildatei mit den Spalten <i>Teildatei</i>, <i>Art</i>, <i>Datei</i> (Pfad der
+Stream-Datei), <i>Status</i> und <i>Hinweis</i> (das erste Problem). Der Tooltip einer Zeile zeigt alle
+Probleme, das Feld unter der Tabelle die Probleme, die umgesetzten Include-Anweisungen und den Text der
+Teildatei. Abwählen können Sie Teildateien hier nicht.</p>
+
+<p><i>Status</i> ist <i>Neu</i> oder <i>Fehler</i>. Ob es die Datei im Projekt schon gibt, prüft erst
+<i>Fertig stellen</i>. Ein Doppelklick zeigt die Stream-Datei, wie sie geschrieben würde, wie beim
+<a href="export_wizard.html">Export</a>: <i>Ergebnis</i> und, wenn etwas umgesetzt wurde,
+<i>Vergleich</i>.</p>
+
+<table>
+   <tr><th>Problem</th><th>Art</th><th>Ursache</th></tr>
+   <tr><td><i>Die Teildatei konnte nicht gelesen werden: ...</i></td><td>Fehler</td><td>Lesefehler; danach
+      stehen die Meldungen des Befehls.</td></tr>
+   <tr><td><i>Die Teildatei hat keinen Quellentyp und daher keine Dateierweiterung.</i></td><td>Fehler</td><td>Die
+      Quellenart ist leer.</td></tr>
+   <tr><td><i>TOBi kennt den Quellentyp ... nicht.</i></td><td>Warnung</td><td>Die Datei bekommt die
+      Quellenart in Kleinbuchstaben als Endung, siehe <a href="file_types.html">Dateiendungen und
+      Quellentypen</a>.</td></tr>
+   <tr><td><i>Der Name enthält $ oder #, die make interpretiert. ...</i></td><td>Warnung</td><td>Der Name
+      der Teildatei enthält <code>$</code> oder <code>#</code>. Im Entwurf von <code>Rules.mk</code> steht
+      ihre Regel als Kommentar.</td></tr>
+   <tr><td><i>Der Text der Teildatei wird nicht übernommen, weil der Quellentyp ... keine Kommentare
+      hat.</i></td><td>Warnung</td><td><i>Teildateitext als Kommentar %TEXT</i> ist an, aber die
+      Quellenart hat keine Kommentare, z. B. <code>TXT</code> oder <code>XML</code>.</td></tr>
+   <tr><td><i>Die XML-Deklaration nennt die Kodierung ..., die nicht unterstützt wird oder nicht alle
+      Zeichen enthält. Die Datei wird in UTF-8 geschrieben.</i></td><td>Warnung</td><td>Siehe
+      <a href="file_types.html">Dateiendungen und Quellentypen</a>.</td></tr>
+   <tr><td><i>Zeile ...: Teildatei ... wurde nicht gefunden und wird nicht umgestellt.</i></td><td>Warnung</td><td rowspan="6">Eine
+      Include-Anweisung wird nicht umgesetzt, siehe <a href="include_conversion.html">Umsetzung der
+      Include-Anweisungen</a>.</td></tr>
+   <tr><td><i>Zeile ...: Teildatei ... wird nicht migriert und wird nicht umgestellt.</i></td><td>Warnung</td></tr>
+   <tr><td><i>Zeile ...: Teildatei ... ist in einer anderen Bibliothek und wird nicht umgestellt.</i></td><td>Warnung</td></tr>
+   <tr><td><i>Zeile ...: Die Quelldatei der Teildatei ... kann nicht bestimmt werden, ... wird nicht
+      umgestellt.</i></td><td>Warnung</td></tr>
+   <tr><td><i>Zeile ...: Die umgesetzte Anweisung für ... passt nicht in die Spalten 7 bis 80.</i></td><td>Warnung</td></tr>
+   <tr><td><i>Zeile ...: ... kann nicht umgesetzt werden.</i></td><td>Warnung</td></tr>
+</table>
+
+<p>Wird keine Teildatei migriert, meldet die Seite <i>Es wird keine Teildatei migriert.</i></p>
+
+<h2>Seite 3: Projekt</h2>
+
+<p>Die dritte Seite ist die Seite des Assistenten <a href="wizards.html#new_ifs_project">Neues
+IFS-Projekt</a> mit denselben Feldern und Prüfungen. Sie schlägt das Verzeichnis
+<code>&lt;home&gt;/&lt;bibliothek&gt;</code> mit dem Namen der Bibliothek in Kleinbuchstaben vor.
+Enthält der Name <code>$</code> oder <code>#</code>, meldet die Seite das sofort.</p>
+
+<p>Ob das Projekt mit TOBi gebaut wird, entscheidet der Build-Befehl, ohne ihn der Kompilierbefehl:
+TOBi, wenn <code>makei</code> darin als Wort vorkommt und <code>gmake</code> nicht. Das gilt auch für
+eine vorhandene <code>iproj.json</code>. Mit TOBi schreibt die Migration zusätzlich
+<code>.ibmi.json</code> und einen Entwurf von <code>Rules.mk</code> in jedes Verzeichnis und
+<code>Rules.mk</code> in das Projektverzeichnis, siehe <a href="ibmi_files.html">Dateien auf der IBM
+i</a>.</p>
+
+<h2>Fertig stellen</h2>
+
+<p><i>Fertig stellen</i> legt zuerst das IFS-Projekt an wie <i>Neues IFS-Projekt</i>. Scheitert das,
+bleibt der Assistent mit der Meldung offen. Dann schließt er sich und migriert im Hintergrund. Die
+Ansicht <i>Fortschritt</i> zeigt <i>... wird nach ... migriert ...</i>.</p>
+
+<ul>
+   <li>Die Stream-Dateien bekommen CCSID 1208, XML-Dateien die Kodierung ihrer Deklaration.</li>
+   <li>Gibt es eine Datei schon, fragt die Migration: <i>Die Datei ... existiert bereits. Soll sie
+      ersetzt werden?</i> mit <i>Ja</i>, <i>Ja für alle</i>, <i>Nein</i>, <i>Nein für alle</i> und
+      <i>Abbrechen</i>. Hat die vorhandene Datei eine andere CCSID, löscht sie sie vorher.</li>
+   <li>Eine vorhandene <code>.gitignore</code> ersetzt sie nicht, sondern ergänzt die fehlenden Einträge
+      ohne Frage.</li>
+   <li><i>Abbrechen</i> beendet die Migration vor der nächsten Datei.</li>
+</ul>
+
+<p>Am Ende meldet ein Dialog <i>Migration von ... nach ...: ... Dateien angelegt, ... ersetzt, ...
+übersprungen.</i>, bei Fehlern als Warnung mit bis zu 20 Fehlern. Die Zahlen schließen
+<code>.gitignore</code> und die Dateien für TOBi ein.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../howto/migration.html">Quelldateien in ein IFS-Projekt migrieren</a></li>
+   <li><a href="../introduction/members.html">Von Teildateien zu Stream-Dateien und zurück</a></li>
+   <li><a href="include_conversion.html">Umsetzung der Include-Anweisungen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

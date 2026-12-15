@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Probleme mit dem SSH-Terminal</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Probleme mit dem SSH-Terminal</h1>
+
+<p class="shortdesc">Was Sie tun, wenn sich ein Terminal nicht anmeldet, nach dem Kennwort fragt,
+obwohl es das nicht sollte, oder keine Befehlshistorie hat.</p>
+
+<p>Die Meldungen der Anmeldung kommen vom SSH-Connector des Terminals von RDi. Sie stehen im Terminal
+selbst und sind englisch; danach ist das Terminal getrennt. Meldungen ohne Dialog schreibt das Plug-in
+in die Ansicht <i>Fehlerprotokoll</i> von RDi.</p>
+
+<h2>Anmeldung</h2>
+
+<table>
+   <tr><th>Symptom</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td>Das Terminal fragt nach dem Kennwort (<i>Password Required</i>), obwohl Sie einen
+      SSH-Schlüssel eingerichtet haben.</td><td>RDi lädt den Schlüssel nicht oder die IBM i nimmt ihn
+      nicht an:
+      <ul>
+         <li>Von sich aus lädt RDi nur die Schlüssel <code>id_dsa</code> und <code>id_rsa</code> aus
+            seinem SSH2-Verzeichnis, z. B. kein <code>id_ecdsa</code>.</li>
+         <li>Ed25519-Schlüssel und Schlüssel im neueren OpenSSH-Format kann die SSH-Bibliothek von RDi
+            nicht lesen.</li>
+         <li>RSA-Schlüssel signiert sie nur mit <code>ssh-rsa</code>, das OpenSSH ab Version 8.8 ohne
+            eigene Einstellung ablehnt.</li>
+      </ul></td><td>Erzeugen Sie einen ECDSA-Schlüssel im PEM-Format und tragen Sie ihn unter
+      <i>Fenster &gt; Benutzervorgaben &gt; Allgemein &gt; Netzverbindungen &gt; SSH2</i> bei den
+      privaten Schlüsseln ein, siehe <a href="../howto/ssh_terminal.html">Mit dem SSH-Terminal
+      arbeiten</a>.</td></tr>
+   <tr><td>Das Terminal fragt nach dem Kennwort, obwohl <i>Für die RSE-Verbindung gespeichertes
+      Kennwort verwenden</i> eingeschaltet ist.</td><td>Das Plug-in übergibt das Kennwort nur, wenn die
+      RSE-Verbindung eine Benutzer-ID hat und RDi für sie ein Kennwort gespeichert hat. Terminals, die
+      nach einem Neustart wiederhergestellt wurden, haben nie ein Kennwort.</td><td>Speichern Sie das
+      Kennwort bei der Anmeldung der RSE-Verbindung, tragen Sie in der Verbindung eine Benutzer-ID ein,
+      oder richten Sie einen SSH-Schlüssel ein.</td></tr>
+   <tr><td>Vor jedem Terminal und jedem Build fragt ein Dialog <i>Benutzer-ID für ...
+      eingeben:</i></td><td>Die RSE-Verbindung hat keine Benutzer-ID. Das Plug-in speichert die
+      Eingabe nicht.</td><td>Tragen Sie die Benutzer-ID in den Eigenschaften der Verbindung
+      ein.</td></tr>
+   <tr><td>Im Terminal steht <i>Error connecting ... : SSH Authentication failed.</i></td><td>Weder
+      Schlüssel noch Kennwort wurden angenommen.</td><td>Prüfen Sie Kennwort und Schlüssel. Prüfen Sie
+      auch, ob das Plug-in die Benutzer-ID in Kleinbuchstaben umwandeln soll: <i>Benutzer-ID in
+      Kleinbuchstaben umwandeln</i> auf der Seite <i>IFS Projects &gt; SSH-Terminal</i> der
+      Benutzervorgaben.</td></tr>
+   <tr><td>Im Terminal steht <i>Error connecting ... : Cannot locate host: ...</i> oder <i>Cannot
+      connect to host: ...</i></td><td>Der Hostname der RSE-Verbindung ist unbekannt, oder auf dem Port
+      antwortet kein SSH-Server.</td><td>Prüfen Sie, ob der SSH-Server der IBM i läuft, siehe
+      <a href="../installation/ssh_server.html">SSH-Server und bash einrichten</a>, und ob <i>SSH-Port:</i>
+      in den Benutzervorgaben stimmt.</td></tr>
+   <tr><td>Ein Fehlerdialog meldet <i>Keine unterstützte Terminal-Implementierung gefunden. Das TM
+      Terminal von RDi ist nicht installiert. ...</i></td><td>Das Terminal von RDi oder sein
+      SSH-Connector fehlt.</td><td>Installieren Sie das Terminal von RDi nach. Ohne Terminal bauen Sie im
+      Job der RSE-Verbindung: <i>Fenster &gt; Benutzervorgaben &gt; IFS Projects</i>, <i>Build- und
+      Kompilierbefehle ausführen</i>, <i>In einem Job der RSE-Verbindung</i>, siehe
+      <a href="../howto/rse_job_build.html">Builds im Job der RSE-Verbindung ausführen</a>.</td></tr>
+   <tr><td>Ein Terminal verbindet sich nicht, ohne Meldung im Terminal. Im <i>Fehlerprotokoll</i> steht
+      <i>Das Terminal konnte nicht verbunden werden: ...</i></td><td>Das Terminal von RDi konnte die
+      Verbindung nicht starten.</td><td>Der Text nach dem Doppelpunkt nennt die Ursache.</td></tr>
+</table>
+
+<p>Geänderte Benutzervorgaben gelten erst für Terminals, die Sie danach öffnen. Schließen Sie ein
+Terminal, das sich nicht anmeldet, und öffnen Sie es neu.</p>
+
+<h2>Bedienung</h2>
+
+<table>
+   <tr><th>Symptom</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><b>Pfeil auf</b>, <b>Pfeil ab</b> und <b>Strg+R</b> holen keine früheren Befehle.</td><td>Ihre
+      Login-Shell auf der IBM i ist bsh, die Standard-Shell. Sie hat keine Befehlshistorie.</td><td>Machen
+      Sie bash zu Ihrer Login-Shell, siehe <a href="../installation/ssh_server.html">SSH-Server und bash
+      einrichten</a>. Unabhängig von der Shell hat das <a href="../reference/ssh_terminal.html">Befehlseingabefeld</a>
+      eine eigene Historie.</td></tr>
+   <tr><td>Tastenkürzel von RDi wirken nicht, solange das Terminal den Fokus hat.</td><td>Ein verbundenes
+      Terminal mit dem Fokus gibt die Tasten an die Shell weiter.</td><td>Klicken Sie in eine andere
+      Ansicht oder einen Editor.</td></tr>
+   <tr><td>Ein Build schreibt seine Befehlszeile in ein Terminal, in dem noch ein Build
+      läuft.</td><td>Sie haben den früheren Build in der Ansicht <i>Fortschritt</i> abgebrochen. Das
+      beendet nur das Warten auf ihn, nicht den Build. Danach gilt sein Terminal als frei.</td><td>Brechen
+      Sie einen Build im Terminal mit <b>Strg+C</b> ab, nicht in <i>Fortschritt</i>.</td></tr>
+   <tr><td>Im <i>Fehlerprotokoll</i> steht <i>Unsupported terminal encoding: ...</i></td><td>Java kennt
+      die Codierung aus den Benutzervorgaben nicht.</td><td>Tragen Sie auf der Seite <i>IFS Projects &gt;
+      SSH-Terminal</i> eine gültige Codierung ein, z. B. <code>UTF-8</code>.</td></tr>
+</table>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../reference/ssh_terminal.html">Ansicht SSH-Terminal</a></li>
+   <li><a href="build_upload.html">Probleme bei Build, Upload und Syntaxprüfung</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

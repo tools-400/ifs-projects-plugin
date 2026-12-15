@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Benutzervorgaben</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Benutzervorgaben</h1>
+
+<p class="shortdesc">Unter <i>Fenster &gt; Benutzervorgaben &gt; IFS Projects</i> stellen Sie ein, wo
+Builds laufen, und legen die Standardbefehle der Projekte fest. Die Unterseiten <i>SSH-Terminal</i>,
+<i>Migration</i> und <i>Export in Bibliothek</i> enthalten die Einstellungen der Terminals, der
+Migration und des Exports.</p>
+
+<p>Die Benutzervorgaben gelten für den Arbeitsbereich. Jede Seite hat <i>Standardwerte
+wiederherstellen</i> und <i>Anwenden</i>. Der Titel der Seite <i>IFS Projects</i> nennt die Version des
+Plug-ins, z. B. <i>IFS Projects - 1.4.0.r</i>.</p>
+
+<h2>Seite IFS Projects</h2>
+
+<table>
+   <tr><th>Feld</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td><i>Build- und Kompilierbefehle ausführen</i></td><td><i>Im SSH-Terminal des
+      Projekts</i></td><td>Wo <i>Build</i> und <i>Build auf IBM i</i> laufen: <i>Im SSH-Terminal des
+      Projekts</i> zeigt die Ausgabe im Terminal, <i>In einem Job der RSE-Verbindung (Ausgabe in der View
+      Commands Log)</i> im <i>Befehlsprotokoll</i>, ohne SSH-Anmeldung. Siehe
+      <a href="../introduction/build.html">Wie ein Build abläuft</a>.</td></tr>
+   <tr><td><i>Terminal eines Projekts für den Build wiederverwenden</i></td><td>ein</td><td>Builds eines
+      Projekts laufen im selben Terminal, solange dort kein Build des Plug-ins mehr läuft. Ohne Haken
+      öffnet jeder Build ein neues Terminal. Nur aktiv im SSH-Terminal.</td></tr>
+   <tr><td colspan="3">Gruppe <i>Standardeinstellungen der IFS-Projekte</i>, für Projekte, deren
+      <code>iproj.json</code> keinen eigenen Befehl nennt:</td></tr>
+   <tr><td><i>Voreinstellung:</i></td><td><i>TOBi (makei)</i></td><td><i>gmake</i> setzt
+      <code>gmake</code> und <code>gmake {filename}</code>, <i>TOBi (makei)</i> setzt <code>makei
+      build</code> und <code>makei compile -f {filename}</code>. Weichen die Befehle davon ab, zeigt die
+      Liste <i>Benutzerdefiniert</i>.</td></tr>
+   <tr><td><i>Build-Befehl:</i></td><td><code>makei build</code></td><td>Baut ein Projekt. Darf nicht
+      leer sein.</td></tr>
+   <tr><td><i>Kompilierbefehl:</i></td><td><code>makei compile -f {filename}</code></td><td>Kompiliert eine
+      Datei. Darf nicht leer sein. Platzhalter siehe <a href="iproj_json.html#placeholders">iproj.json und
+      Platzhalter</a>.</td></tr>
+   <tr><td><i>Umgebungsvariablen:</i></td><td>leer</td><td>Variablen für alle Projekte, eine je Zeile:
+      <code>NAME=Wert</code>, z. B. <code>ENVCMD=CHGSYSLIBL LIB(MYLIB) OPTION(*REMOVE)</code>. Zeilen mit
+      <code>#</code> am Anfang übergeht das Plug-in; anders als auf der Seite <i>Umgebung</i> eines
+      Projekts bleiben sie hier erhalten. Eine Variable eines Projekts geht der gleichnamigen hier
+      vor.</td></tr>
+</table>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th></tr>
+   <tr><td><i>Das Feld enthält einen ungültigen Wert.</i></td><td><i>Build-Befehl:</i> oder
+      <i>Kompilierbefehl:</i> ist leer.</td></tr>
+   <tr><td><i>Zeile ... ist ungültig. Erwartet: NAME=Wert mit eindeutigem Namen aus Buchstaben, Ziffern
+      und Unterstrichen.</i></td><td>Eine Zeile der Umgebungsvariablen hat kein <code>=</code>, einen
+      ungültigen oder einen doppelten Namen.</td></tr>
+</table>
+
+<h2>Seite SSH-Terminal</h2>
+
+<p>Die Einstellungen gelten für Terminals, die Sie danach öffnen. Ein Terminal, das schon offen ist,
+verbindet sich auch neu mit den Werten, mit denen Sie es geöffnet haben. SSH-Schlüssel stellen Sie
+unter <i>Allgemein &gt; Netzverbindungen &gt; SSH2</i> ein, siehe <a href="../howto/ssh_terminal.html">Mit
+dem SSH-Terminal arbeiten</a>.</p>
+
+<table>
+   <tr><th>Feld</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td colspan="3">Gruppe <i>Verbindung</i></td></tr>
+   <tr><td><i>SSH-Port:</i></td><td>22</td><td>Port des SSH-Servers der IBM i, 1 bis 65535. Den Port
+      der RSE-Verbindung verwendet das Terminal nicht.</td></tr>
+   <tr><td><i>Verbindungs-Timeout (Sekunden):</i></td><td>30</td><td>Höchstzeit für den Aufbau der
+      Verbindung, 1 bis 3600.</td></tr>
+   <tr><td><i>Keep-Alive-Intervall (Sekunden):</i></td><td>300</td><td>Abstand der Keep-Alive-Nachrichten,
+      damit eine unbenutzte Verbindung nicht getrennt wird, 1 bis 3600.</td></tr>
+   <tr><td><i>Codierung:</i></td><td>UTF-8</td><td>Zeichencodierung der Terminals. Darf nicht leer
+      sein.</td></tr>
+   <tr><td colspan="3">Gruppe <i>Anmeldung</i></td></tr>
+   <tr><td><i>Benutzer-ID in Kleinbuchstaben umwandeln</i></td><td>ein</td><td>Meldet sich z. B. als
+      <code>jsmith</code> statt <code>JSMITH</code> an.</td></tr>
+   <tr><td><i>Für die RSE-Verbindung gespeichertes Kennwort verwenden</i></td><td>aus</td><td>Meldet sich
+      mit dem Kennwort an, das RDi für die Verbindung gespeichert hat, z. B. ohne SSH-Schlüssel. Das
+      wirkt nur, wenn die Verbindung eine Benutzer-ID hat und RDi ein Kennwort dazu gespeichert hat, und
+      nicht für Terminals, die nach einem Neustart wiederhergestellt wurden.</td></tr>
+   <tr><td><i>Terminals nach einem Neustart wiederherstellen (getrennt)</i></td><td>aus</td><td>Behält die
+      Terminals beim Beenden von RDi und zeigt sie nach dem Neustart getrennt wieder an. Ohne Haken
+      schließt RDi sie beim Beenden.</td></tr>
+</table>
+
+<p>Bei einem Wert außerhalb des Bereichs meldet die Seite <i>Der Wert muss eine ganze Zahl zwischen
+... und ... sein.</i>, bei leerer Codierung <i>Das Feld enthält einen ungültigen Wert.</i></p>
+
+<h2>Seite Migration</h2>
+
+<p>Die Gruppe <i>Header der Build-Tools</i> listet die Build-Tools, deren Header die Migration liest,
+mit den Spalten <i>Build-Tool</i> und <i>ID</i>. Ein Header nennt die Art des Objekts, das aus einer
+Teildatei entsteht, und die Quelldatei ihrer <code>EXEC SQL INCLUDE</code>-Anweisungen, siehe
+<a href="include_conversion.html">Umsetzung der Include-Anweisungen</a>.</p>
+
+<table>
+   <tr><th>Build-Tool</th><th>Feature</th></tr>
+   <tr><td><i>STRPREPRC</i></td><td><i>IFS Projects STRPREPRC Headers</i></td></tr>
+   <tr><td><i>BUILD (Scott Klement)</i></td><td><i>IFS Projects BUILD Headers</i></td></tr>
+   <tr><td><i>COMPILE (Alan Campin)</i></td><td><i>IFS Projects COMPILE Headers</i></td></tr>
+   <tr><td><i>CPLCAS (Denis Robitaille)</i></td><td><i>IFS Projects CPLCAS Headers</i></td></tr>
+</table>
+
+<p>Die Liste enthält nur die installierten Build-Tools. Alle sind angekreuzt, auch eines, das Sie
+später installieren. Wählen Sie eines ab, wenn seine Header veraltet sind, z. B. weil die Teildateien
+nicht mehr damit gebaut werden. Ist keines installiert, steht dort statt der Liste <i>Es ist kein
+Build-Tool installiert, dessen Header gelesen werden könnten. ...</i></p>
+
+<h2>Seite Export in Bibliothek</h2>
+
+<table>
+   <tr><th>Feld</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td><i>CCSID neuer Quelldateien:</i></td><td>1141</td><td>CCSID der Quelldateien, die der Export
+      anlegt: eine EBCDIC-CCSID mit einem Byte je Zeichen. Die Liste enthält die CCSIDs mit und ohne
+      Eurozeichen für Deutschland und Österreich, die USA und Kanada sowie International und weitere mit
+      Eurozeichen. Andere CCSIDs geben Sie als Zahl ein.</td></tr>
+   <tr><td><i>Satzlänge neuer Quelldateien:</i></td><td>112</td><td>Mindestsatzlänge einschließlich
+      Folgenummer und Datum (12 Zeichen), 13 bis 32766.</td></tr>
+</table>
+
+<p>Die Werte gelten für den ersten Export eines Projekts; danach zeigt der Export die Werte seines
+letzten Exports. Die CCSID ist auch der Standard der Migration für Quelldateien mit CCSID 65535.</p>
+
+<h2>Markierung der Projekte</h2>
+
+<p>IFS Projects markiert Projekte mit einem kleinen <i>i</i> oben rechts am Symbol:</p>
+
+<ul>
+   <li>ein lokales IFS-Projekt im <i>Projektexplorer</i> und an seinem Verzeichnis unter <i>Local Files</i>, dazu mit der Verbindung in Klammern, z. B. <code>demo [DEMO400]</code>,</li>
+   <li>das Projektverzeichnis eines IFS-Projekts unter <i>IFS-Dateien</i> und in anderen Projekten, auch
+      ein Filter, der genau dieses Verzeichnis listet. Weicht der Name des Projekts vom Namen des
+      Verzeichnisses ab, folgt er in Klammern, z. B. <code>src [Mein Projekt]</code>.</li>
+</ul>
+
+<p>Die IFS-Projekte im Subsystem <i>IFS Projects</i> tragen keine Markierung; sie haben ein eigenes
+Symbol. Ausschalten können Sie die Markierung unter <i>Fenster &gt; Benutzervorgaben &gt; Allgemein &gt;
+Darstellung &gt; Dekorationen für Bezeichnungen</i>, Eintrag <i>IFS-Projekt</i>.</p>
+
+<h2>Seite iAgentBridge &gt; IFS Projects</h2>
+
+<p>Mit dem Feature <i>IFS Projects iAgentBridge</i> gibt es unter <i>Fenster &gt; Benutzervorgaben &gt;
+iAgentBridge</i> die Seite <i>IFS Projects</i>. Sie erlaubt KI-Agenten, auf der IBM i zu kompilieren,
+siehe <a href="../howto/ai_agents.html">KI-Agenten auf der IBM i kompilieren lassen</a>.<span> Die Seite
+beschreibt <a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Benutzervorgaben:
+IFS Projects</a> in der Hilfe von iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span></p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="properties.html">Eigenschaftsseiten</a></li>
+   <li><a href="ssh_terminal.html">Ansicht SSH-Terminal</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

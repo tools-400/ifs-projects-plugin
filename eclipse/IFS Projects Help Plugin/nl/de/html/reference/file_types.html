@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Dateiendungen und Quellentypen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Dateiendungen und Quellentypen</h1>
+
+<p class="shortdesc">Eine Stream-Datei <code>name.art</code> entspricht der Teildatei <code>NAME</code>
+mit der Quellenart <code>ART</code>. Diese Seite nennt die Quellenarten, die IFS Projects kennt, die
+Endungen der Copybooks und die Regeln für Export, Migration und Syntaxprüfung.</p>
+
+<h2>Quellenarten von TOBi</h2>
+
+<p>Die Quellenart einer Datei ist ihre Endung nach dem letzten Punkt, ohne Unterschied von Groß- und
+Kleinschreibung: <code>hello.pgm.rpgle</code> hat die Quellenart <code>RPGLE</code>. IFS Projects kennt
+die Quellenarten von TOBi. Die Tabelle nennt auch die Standard-Quelldatei, in die der Export eine Datei
+<i>nach Quellenart</i> schreibt:</p>
+
+<table>
+   <tr><th>Standard-Quelldatei</th><th>Quellenarten</th></tr>
+   <tr><td><code>QRPGLESRC</code></td><td>RPGLE, SQLRPGLE</td></tr>
+   <tr><td><code>QRPGSRC</code></td><td>RPG, SQLRPG</td></tr>
+   <tr><td><code>QCLSRC</code></td><td>CLLE, CLP</td></tr>
+   <tr><td><code>QCBLLESRC</code></td><td>CBLLE, SQLCBLLE</td></tr>
+   <tr><td><code>QCBLSRC</code></td><td>CBL</td></tr>
+   <tr><td><code>QCSRC</code></td><td>C, SQLC</td></tr>
+   <tr><td><code>QCPPSRC</code></td><td>CPP, SQLCPP</td></tr>
+   <tr><td><code>QDDSSRC</code></td><td>DSPF, PRTF, PF, LF</td></tr>
+   <tr><td><code>QMNUSRC</code></td><td>MENU, MENUSRC, MNUDDS, MNUCMD</td></tr>
+   <tr><td><code>QCMDSRC</code></td><td>CMD, CMDSRC</td></tr>
+   <tr><td><code>QPNLSRC</code></td><td>PNLGRP, PNLGRPSRC</td></tr>
+   <tr><td><code>QSRVSRC</code></td><td>BND, ILESRVPGM</td></tr>
+   <tr><td><code>QSQLSRC</code></td><td>SQL, TABLE, PFSQL, VIEW, INDEX, SQLPRC, SQLUDF, SQLUDT, SQLTRG,
+      SQLSEQ, SQLALIAS, SQLVAR</td></tr>
+   <tr><td><code>QQMQRYSRC</code></td><td>QMQRY</td></tr>
+   <tr><td><code>QTXTSRC</code></td><td>TXT</td></tr>
+   <tr><td><code>QSRC</code></td><td>MODULE, ILEPGM, FILE, BNDDIR, DTAARA, DTAQ, SYSTRG, MSGF, WSCSTSRC und
+      alle weiteren Quellentypen</td></tr>
+</table>
+
+<h2>Copybooks</h2>
+
+<p>Ein Copybook hat die Endung seiner Quellenart, gefolgt von <code>inc</code>, und diese Quellenart:</p>
+
+<table>
+   <tr><th>Endung</th><th>Quellenart</th></tr>
+   <tr><td><code>.rpgleinc</code></td><td>RPGLE</td></tr>
+   <tr><td><code>.sqlrpgleinc</code></td><td>SQLRPGLE</td></tr>
+   <tr><td><code>.clleinc</code></td><td>CLLE</td></tr>
+   <tr><td><code>.clinc</code> (Code for IBM i)</td><td>CLLE</td></tr>
+   <tr><td>jede andere Quellenart mit <code>inc</code>, z. B. <code>.cblleinc</code></td><td>die
+      Quellenart</td></tr>
+</table>
+
+<p><code>.inc</code> allein ist keine Quellenart.</p>
+
+<h2>Export</h2>
+
+<ul>
+   <li>Exportiert werden Dateien mit einer Quellenart von TOBi und Dateien mit einem <i>weiteren
+      Quellentyp</i> aus den Einstellungen des Exports. Bei diesen wird die Endung in Großbuchstaben die
+      Quellenart, z. B. <code>qddssrc/table.tbl</code> die Teildatei <code>TABLE</code> der Art
+      <code>TBL</code>.</li>
+   <li>Die Teildatei heißt wie die Datei bis zum ersten Punkt, in Großbuchstaben: bis zu 10 Zeichen aus
+      <code>A-Z</code>, <code>0-9</code>, <code>$</code>, <code>#</code>, <code>@</code> und
+      <code>_</code>, nicht mit Ziffer oder <code>_</code> am Anfang. <code>$util_1.rpgleinc</code> wird
+      zu <code>$UTIL_1</code>; <code>1hello.rpgle</code>, <code>my-pgm.rpgle</code> und
+      <code>änderung.rpgle</code> ergeben keinen gültigen Namen.</li>
+   <li>Nicht exportiert werden versteckte Dateien, also Pfade mit einem Teil, der mit einem Punkt
+      beginnt, z. B. <code>.github/release.cmd</code>, und die Dateien, die auch der Upload auslässt,
+      siehe <a href="../howto/deployignore.html">Dateien vom Upload ausschließen</a>.</li>
+   <li>Bei <i>Name des Verzeichnisses, sonst nach Quellenart</i> zählt nur das letzte Verzeichnis des
+      Pfads: <code>src/rpg/utils.rpgle</code> kommt nach <code>RPG</code>.</li>
+</ul>
+
+<p>Die Endungen, die wahrscheinlich Quellentypen sind, und die, die der Export nie vorschlägt, nennt
+<a href="export_wizard.html">Assistent In Bibliothek exportieren</a>.</p>
+
+<h2>Migration</h2>
+
+<ul>
+   <li>Die Teildatei <code>NAME</code> der Art <code>ART</code> in der Quelldatei <code>QXXXSRC</code> wird
+      <code>qxxxsrc/name.art</code>, alles in Kleinbuchstaben; <code>$</code> und <code>#</code> bleiben.
+      <code>QRPGLESRC(HELLO)</code> wird <code>qrpglesrc/hello.rpgle</code>.</li>
+   <li>Ein Copybook bekommt <code>.&lt;art&gt;inc</code>, wenn TOBi die Quellenart kennt, z. B.
+      <code>qcpysrc/consts.rpgleinc</code>; CL-Copybooks bekommen <code>.clleinc</code>. Bei einer
+      Quellenart, die TOBi nicht kennt, bleibt die Endung die Quellenart, z. B.
+      <code>qcpysrc/old.rpg38</code>.</li>
+   <li>Copybook wird eine Teildatei, wenn eine andere Teildatei sie mit einer Include-Anweisung
+      einbindet, welche die Migration umsetzt. Sind mehr als die Hälfte der Teildateien einer Quellenart in einer Quelldatei Copybooks,
+      werden auch die übrigen dieser Art Copybooks, außer solchen, deren Header ein Objekt erstellt.</li>
+   <li>Eine Teildatei ohne Quellenart migriert der Assistent nicht.</li>
+</ul>
+
+<p><b>Kodierung.</b> Die Migration schreibt die Dateien in UTF-8 (CCSID 1208). Eine XML-Datei, deren
+Deklaration eine andere Kodierung nennt, schreibt sie in dieser Kodierung, wenn sie unterstützt wird und
+alle Zeichen enthält:</p>
+
+<table>
+   <tr><th>Kodierung</th><th>CCSID</th></tr>
+   <tr><td>UTF-8</td><td>1208</td></tr>
+   <tr><td>ISO-8859-1</td><td>819</td></tr>
+   <tr><td>ISO-8859-15</td><td>923</td></tr>
+   <tr><td>windows-1252</td><td>1252</td></tr>
+   <tr><td>US-ASCII</td><td>367</td></tr>
+</table>
+
+<p>Dieselben CCSIDs bekommen beim Upload neue Stream-Dateien lokaler IFS-Projekte nach ihrer Codierung im
+Arbeitsbereich; jede andere Codierung ergibt 1208.</p>
+
+<h2>Syntaxprüfung</h2>
+
+<p><i>Syntax prüfen</i> prüft Dateien mit der Endung <code>.rpgle</code> oder <code>.sqlrpgle</code>
+nach dem letzten Punkt, ohne Unterschied von Groß- und Kleinschreibung, z. B.
+<code>hello.pgm.rpgle</code> oder <code>DSPSRCR1.RPGLE</code>. Copybooks wie
+<code>consts.rpgleinc</code> prüft sie nicht. Das Objekt der Prüfung heißt wie die Datei bis zum ersten
+Punkt, in Großbuchstaben; ist das kein gültiger Name, heißt es <code>IFSCHECK</code>.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/members.html">Von Teildateien zu Stream-Dateien und zurück</a></li>
+   <li><a href="include_conversion.html">Umsetzung der Include-Anweisungen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

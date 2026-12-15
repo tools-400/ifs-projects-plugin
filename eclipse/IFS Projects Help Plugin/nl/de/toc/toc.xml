@@ -20,10 +20,10 @@
    <topic label="Anleitungen" href="html/howto/index.html">
       <anchor id="howto" />
    </topic>
-   <topic label="Referenz">
+   <topic label="Referenz" href="html/reference/index.html">
       <anchor id="reference" />
    </topic>
-   <topic label="Problembehandlung">
+   <topic label="Problembehandlung" href="html/troubleshooting/index.html">
       <anchor id="troubleshooting" />
    </topic>
 </toc>

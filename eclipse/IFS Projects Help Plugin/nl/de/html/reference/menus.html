@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Menüpunkte</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Menüpunkte</h1>
+
+<p class="shortdesc">IFS Projects fügt Menüpunkte in die Kontextmenüs von <i>Ferne Systeme</i> und
+<i>Projektexplorer</i> ein und Assistenten in das Menü <i>Datei</i>. Die Tabellen nennen für jedes
+Objekt die Menüpunkte und was sie tun.</p>
+
+<p>Die Menüpunkte für Objekte der IBM i und für <i>Local Files</i> stehen in den Kontextmenüs der
+Sichten von RSE, also auch in <i>Details zum fernen System</i> und <i>Fernüberwachung</i>. Sie stehen
+in einer eigenen Gruppe vor den Menüpunkten der Teamarbeit. Im <i>Projektexplorer</i> stehen sie direkt
+vor <i>Eigenschaften</i>. Außer <i>In IFS-Projekt migrieren...</i> auf Quelldateien erscheinen sie nur,
+wenn genau ein Element ausgewählt ist. Ein Menüpunkt, der für ein Objekt nicht passt, fehlt; er wird
+nicht grau angezeigt.</p>
+
+<h2>Ferne Systeme: Objekte der IBM i</h2>
+
+<table>
+   <tr><th>Rechtsklick auf</th><th>Menüpunkt</th><th>Funktion</th></tr>
+   <tr><td rowspan="2">IBM i-Verbindung</td><td><i>SSH-Terminal öffnen</i></td><td>Öffnet ein
+      SSH-Terminal im Home-Verzeichnis. Ist schon ein Terminal derselben Verbindung und desselben
+      Verzeichnisses offen, zeigt es dieses an.</td></tr>
+   <tr><td><i>Neues SSH-Terminal öffnen</i></td><td>Öffnet immer ein weiteres Terminal im
+      Home-Verzeichnis.</td></tr>
+   <tr><td>Subsystem <i>IFS Projects</i></td><td><i>Neu &gt; IFS-Projekt...</i></td><td>Öffnet den
+      Assistenten <a href="wizards.html#new_ifs_project">Neues IFS-Projekt</a>. Er ersetzt <i>Neu &gt;
+      Filter...</i> des Subsystems.</td></tr>
+   <tr><td rowspan="4">IFS-Projekt (unter <i>IFS Projects</i>)</td><td><i>SSH-Terminal im
+      Projektverzeichnis öffnen</i>, <i>Neues SSH-Terminal im Projektverzeichnis öffnen</i></td><td>Wie
+      oben, im Projektverzeichnis.</td></tr>
+   <tr><td><i>Build</i></td><td>Führt <code>buildCommand</code> aus <code>iproj.json</code> aus, ohne ihn
+      den Standard-Build-Befehl der Benutzervorgaben, im SSH-Terminal oder in einem Job der
+      RSE-Verbindung. Danach zeigt die <i>Fehlerliste</i> die Fehler.</td></tr>
+   <tr><td><i>In Bibliothek exportieren...</i></td><td>Öffnet den Assistenten
+      <a href="export_wizard.html">In Bibliothek exportieren</a>.</td></tr>
+   <tr><td><i>Eigenschaften &gt; IFS-Projekt</i>, <i>&gt; Umgebung</i></td><td>Bearbeitet
+      <code>iproj.json</code> und die Umgebungsvariablen, siehe
+      <a href="properties.html">Eigenschaftsseiten</a>.</td></tr>
+   <tr><td rowspan="2">IFS-Verzeichnis (unter <i>IFS-Dateien</i> oder in einem IFS-Projekt)</td><td><i>Neu
+      &gt; IFS-Projekt...</i></td><td>Öffnet <a href="wizards.html#new_ifs_project">Neues IFS-Projekt</a>
+      mit dem Verzeichnis.</td></tr>
+   <tr><td><i>SSH-Terminal hier öffnen</i>, <i>Neues SSH-Terminal hier öffnen</i></td><td>Öffnet ein
+      Terminal im Verzeichnis.</td></tr>
+   <tr><td>IFS-Datei</td><td><i>SSH-Terminal hier öffnen</i>, <i>Neues SSH-Terminal hier
+      öffnen</i></td><td>Öffnet ein Terminal im Verzeichnis der Datei.</td></tr>
+   <tr><td>Filter von <i>IFS-Dateien</i> mit einer Filterzeichenfolge</td><td><i>SSH-Terminal hier
+      öffnen</i>, <i>Neues SSH-Terminal hier öffnen</i></td><td>Öffnet ein Terminal im Verzeichnis des
+      Filters, z. B. <code>/home/user</code> für <code>/home/user/*.rpgle</code>.</td></tr>
+   <tr><td rowspan="2">IFS-Datei in einem IFS-Projekt derselben Verbindung</td><td><i>Build</i></td><td>Führt
+      <code>compileCommand</code> aus <code>iproj.json</code> aus, ohne ihn den
+      Standard-Kompilierbefehl, mit der Datei für <code>{filename}</code>. Liegen Projekte ineinander,
+      gilt das innerste.</td></tr>
+   <tr><td><i>Syntax prüfen</i> (nur <code>.rpgle</code> und <code>.sqlrpgle</code>)</td><td>Kompiliert
+      die Datei, ohne ein Objekt zu erstellen, und zeigt die Fehler in der <i>Fehlerliste</i>, siehe
+      <a href="../introduction/syntax_check.html">Wie die Syntaxprüfung arbeitet</a>.</td></tr>
+   <tr><td>Bibliothek</td><td><i>In IFS-Projekt migrieren...</i></td><td>Öffnet den Assistenten
+      <a href="migration_wizard.html">In IFS-Projekt migrieren</a> mit allen Quelldateien der
+      Bibliothek.</td></tr>
+   <tr><td>Eine oder mehrere Quelldateien</td><td><i>In IFS-Projekt migrieren...</i></td><td>Wie oben, mit
+      den ausgewählten Quelldateien. Stammen sie aus mehreren Bibliotheken, übernimmt der Assistent nur
+      die aus der Bibliothek der ersten.</td></tr>
+</table>
+
+<p>Die Endung für <i>Syntax prüfen</i> ist der Teil nach dem letzten Punkt, ohne Unterschied von Groß-
+und Kleinschreibung: <code>hello.pgm.rpgle</code> ja, <code>consts.rpgleinc</code> nein.</p>
+
+<h2>Ferne Systeme: Local Files</h2>
+
+<p>Unter <i>Local Files</i> einer lokalen Verbindung stehen die Menüpunkte lokaler IFS-Projekte am
+Verzeichnis des Projekts, an einem Filter mit einer Filterzeichenfolge, die dieses Verzeichnis listet,
+und an den Dateien des Projekts.</p>
+
+<table>
+   <tr><th>Rechtsklick auf</th><th>Menüpunkt</th><th>Funktion</th></tr>
+   <tr><td>Verzeichnis oder Verzeichnisfilter, das nicht Speicherort eines offenen Projekts ist</td><td><i>Als
+      lokales IFS-Projekt importieren...</i></td><td>Öffnet den Assistenten
+      <a href="wizards.html#import_local_project">Lokales IFS-Projekt importieren</a> mit dem
+      Verzeichnis.</td></tr>
+   <tr><td>Speicherort eines offenen Projekts mit <code>iproj.json</code>, das noch kein lokales
+      IFS-Projekt ist</td><td><i>Als IFS-Projekt einrichten...</i></td><td>Wie im <i>Projektexplorer</i>,
+      siehe unten.</td></tr>
+   <tr><td>Speicherort eines lokalen IFS-Projekts</td><td><i>Build auf IBM i</i>, <i>Änderungen in das
+      IFS hochladen</i>, <i>Alles in das IFS hochladen</i>, <i>In Bibliothek exportieren...</i></td><td>Wie
+      im <i>Projektexplorer</i>, siehe unten.</td></tr>
+   <tr><td>Datei eines lokalen IFS-Projekts</td><td><i>Build auf IBM i</i>, <i>Syntax prüfen</i> (nur
+      <code>.rpgle</code> und <code>.sqlrpgle</code>)</td><td>Wie im <i>Projektexplorer</i>, siehe
+      unten.</td></tr>
+</table>
+
+<h2>Projektexplorer</h2>
+
+<table>
+   <tr><th>Rechtsklick auf</th><th>Menüpunkt</th><th>Funktion</th></tr>
+   <tr><td>Offenes Projekt mit <code>iproj.json</code>, das noch kein lokales IFS-Projekt
+      ist</td><td><i>Als IFS-Projekt einrichten...</i></td><td>Öffnet die Eigenschaften des Projekts nur
+      mit der Seite <i>IFS-Projekt</i>. Dort schalten Sie <i>Das Projekt auf einer IBM i bauen</i> ein
+      und wählen die Verbindung, siehe <a href="../howto/local_project.html">Ein vorhandenes Projekt als
+      lokales IFS-Projekt einrichten</a>.</td></tr>
+   <tr><td rowspan="5">Lokales IFS-Projekt</td><td><i>Build auf IBM i</i></td><td>Sichert nach Rückfrage
+      die Editoren des Projekts, lädt die Änderungen in das Verzeichnis im IFS hoch und baut das
+      Projekt dort wie ein IFS-Projekt. Die Fehler der <i>Fehlerliste</i> zeigen auf die lokalen
+      Dateien.</td></tr>
+   <tr><td><i>Änderungen in das IFS hochladen</i></td><td>Lädt neue und geänderte Dateien hoch und
+      löscht im IFS die Dateien, die Sie lokal gelöscht haben. Am Ende meldet es, wie viele Dateien
+      hochgeladen, gelöscht und unverändert sind.</td></tr>
+   <tr><td><i>Alles in das IFS hochladen</i></td><td>Wie <i>Änderungen in das IFS hochladen</i>, lädt
+      aber alle Dateien hoch und ersetzt Dateien, die im IFS geändert wurden, ohne Rückfrage.</td></tr>
+   <tr><td><i>In Bibliothek exportieren...</i></td><td>Sichert nach Rückfrage die Editoren und öffnet
+      <a href="export_wizard.html">In Bibliothek exportieren</a> mit den Dateien des Arbeitsbereichs.
+      Das Verzeichnis im IFS wird dafür nicht verwendet.</td></tr>
+   <tr><td><i>Eigenschaften &gt; IFS-Projekt</i>, <i>&gt; Umgebung</i></td><td>Verbindung, Verzeichnis
+      im IFS, <code>iproj.json</code> und Umgebungsvariablen, siehe
+      <a href="properties.html">Eigenschaftsseiten</a>.</td></tr>
+   <tr><td rowspan="2">Datei eines lokalen IFS-Projekts</td><td><i>Build auf IBM i</i></td><td>Lädt alle
+      Änderungen des Projekts hoch, damit auch geänderte Copybooks gelten, und kompiliert die Datei.
+      Schließen <code>.deployignore</code> oder <code>.gitignore</code> die Datei vom Upload aus, bricht
+      es ab.</td></tr>
+   <tr><td><i>Syntax prüfen</i> (nur <code>.rpgle</code> und <code>.sqlrpgle</code>)</td><td>Lädt die
+      Änderungen hoch und prüft die Datei.</td></tr>
+</table>
+
+<p>Ein geschlossenes Projekt hat keine dieser Menüpunkte.</p>
+
+<h2>Hauptmenü</h2>
+
+<table>
+   <tr><th>Menüpunkt</th><th>Funktion</th></tr>
+   <tr><td><i>Datei &gt; Neu &gt; Projekt... &gt; IFS Projects &gt; Lokales IFS-Projekt</i></td><td>Öffnet
+      den Assistenten <a href="wizards.html#new_local_project">Neues lokales IFS-Projekt</a>. In den
+      Perspektiven <i>Remote System Explorer</i> und <i>Ressource</i> steht <i>Lokales IFS-Projekt</i>
+      auch direkt unter <i>Datei &gt; Neu</i>, nachdem Sie die Perspektive mit <i>Fenster &gt;
+      Perspektive &gt; Perspektive zurücksetzen...</i> zurückgesetzt haben.</td></tr>
+   <tr><td><i>Datei &gt; Importieren... &gt; IFS Projects &gt; Vorhandenes lokales
+      IFS-Projekt</i></td><td>Öffnet den Assistenten <a href="wizards.html#import_local_project">Lokales
+      IFS-Projekt importieren</a>.</td></tr>
+   <tr><td><i>Fenster &gt; Ansicht anzeigen &gt; Andere... &gt; IFS Projects &gt;
+      SSH-Terminal</i></td><td>Öffnet die Ansicht <a href="ssh_terminal.html">SSH-Terminal</a>, z. B.
+      nachdem Sie sie geschlossen haben.</td></tr>
+   <tr><td><i>Fenster &gt; Benutzervorgaben &gt; IFS Projects</i></td><td>Die Einstellungen der Builds,
+      der Terminals, der Migration und des Exports, siehe <a href="preferences.html">Benutzervorgaben</a>.</td></tr>
+</table>
+
+<h2>Befehle für Tastenbelegungen</h2>
+
+<p>Die Menüpunkte gibt es auch als Befehle der Kategorie <i>IFS Projects</i>. Unter <i>Fenster &gt;
+Benutzervorgaben &gt; Allgemein &gt; Tasten</i> können Sie ihnen Tasten zuordnen; von sich aus hat
+keiner eine Taste. Ein Befehl wirkt auf das Element, das in der Sicht ausgewählt ist. Seine Namen
+weichen von den Menüpunkten ab:</p>
+
+<table>
+   <tr><th>Befehl</th><th>Menüpunkt</th></tr>
+   <tr><td><i>SSH-Terminal öffnen</i>, <i>Neues SSH-Terminal öffnen</i></td><td>dieselben</td></tr>
+   <tr><td><i>SSH-Terminal hier öffnen</i>, <i>Neues SSH-Terminal hier öffnen</i></td><td>dieselben und
+      <i>(Neues) SSH-Terminal im Projektverzeichnis öffnen</i></td></tr>
+   <tr><td><i>IFS-Projekt erstellen</i></td><td><i>Build</i> eines IFS-Projekts</td></tr>
+   <tr><td><i>Datei eines IFS-Projekts erstellen</i></td><td><i>Build</i> einer Datei</td></tr>
+   <tr><td><i>Syntax einer Datei eines IFS-Projekts prüfen</i></td><td><i>Syntax prüfen</i> in
+      <i>Ferne Systeme</i></td></tr>
+   <tr><td><i>IFS-Projekt in Bibliothek exportieren</i></td><td><i>In Bibliothek exportieren...</i>
+      eines IFS-Projekts</td></tr>
+   <tr><td><i>Quelldateien in IFS-Projekt migrieren</i></td><td><i>In IFS-Projekt
+      migrieren...</i></td></tr>
+   <tr><td><i>Lokales IFS-Projekt erstellen</i></td><td><i>Build auf IBM i</i> eines Projekts</td></tr>
+   <tr><td><i>Datei eines lokalen IFS-Projekts erstellen</i></td><td><i>Build auf IBM i</i> einer
+      Datei</td></tr>
+   <tr><td><i>Syntax einer Datei eines lokalen IFS-Projekts prüfen</i></td><td><i>Syntax prüfen</i> im
+      <i>Projektexplorer</i></td></tr>
+   <tr><td><i>Änderungen eines lokalen IFS-Projekts hochladen</i></td><td><i>Änderungen in das IFS
+      hochladen</i></td></tr>
+   <tr><td><i>Alle Dateien eines lokalen IFS-Projekts hochladen</i></td><td><i>Alles in das IFS
+      hochladen</i></td></tr>
+   <tr><td><i>Lokales IFS-Projekt in Bibliothek exportieren</i></td><td><i>In Bibliothek
+      exportieren...</i> eines lokalen IFS-Projekts</td></tr>
+   <tr><td><i>Lokales IFS-Projekt einrichten</i></td><td><i>Als IFS-Projekt einrichten...</i></td></tr>
+   <tr><td><i>Verzeichnis als lokales IFS-Projekt importieren</i></td><td><i>Als lokales IFS-Projekt
+      importieren...</i></td></tr>
+</table>
+
+<p>Für die Syntaxprüfung im LPEX-Editor gibt es statt eines Befehls eine Benutzeraktion, siehe
+<a href="../howto/syntax_key.html">Die Syntaxprüfung auf eine Taste legen</a>.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/projects.html">IFS-Projekte und lokale IFS-Projekte</a></li>
+   <li><a href="preferences.html">Benutzervorgaben</a>: die Markierung der Projekte in den Sichten</li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

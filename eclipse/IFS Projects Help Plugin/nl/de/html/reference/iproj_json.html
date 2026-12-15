@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>iproj.json und Platzhalter</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>iproj.json und Platzhalter</h1>
+
+<p class="shortdesc"><code>iproj.json</code> im Projektverzeichnis beschreibt ein Projekt für TOBi. IFS
+Projects liest daraus die Befehle für Build und Kompilieren und die Einstellungen der Syntaxprüfung.
+Diese Seite nennt die Einträge, die Platzhalter des Kompilierbefehls und die Umgebungsvariablen.</p>
+
+<p>Bei einem IFS-Projekt liegt <code>iproj.json</code> im Verzeichnis im IFS, bei einem lokalen
+IFS-Projekt im Projektverzeichnis auf dem PC. Fehlt sie, gelten für alle Einträge die Vorgaben. Ist sie
+kein gültiges JSON, bricht jeder Menüpunkt, der sie braucht, mit <i>Die Datei iproj.json ist ungültig
+und kann nicht geändert werden: ...</i> ab.</p>
+
+<h2>Einträge</h2>
+
+<table>
+   <tr><th>Eintrag</th><th>Verwendet IFS Projects für</th></tr>
+   <tr><td><code>buildCommand</code></td><td>Befehl von <i>Build</i> eines IFS-Projekts und von <i>Build
+      auf IBM i</i> eines lokalen IFS-Projekts. Fehlt er, gilt der Standard-Build-Befehl der
+      Benutzervorgaben, ab Werk <code>makei build</code>.</td></tr>
+   <tr><td><code>compileCommand</code></td><td>Befehl von <i>Build</i> und <i>Build auf IBM i</i> einer
+      Datei und des Tools <code>ifs_projects_compile</code>. Fehlt er, gilt der Standard-Kompilierbefehl,
+      ab Werk <code>makei compile -f {filename}</code>. Platzhalter siehe unten.</td></tr>
+   <tr><td><code>objlib</code></td><td>Bibliothek, deren Datei <code>EVFEVENT</code> das Plug-in nach einem
+      Build liest, wenn <code>.evfevent</code> im Projektverzeichnis keine neuen Events-Dateien hat, z. B.
+      bei gmake. Vorgabe der Bibliothek beim ersten Export.</td></tr>
+   <tr><td><code>curlib</code></td><td>Ersatz für <code>objlib</code>, wenn es sie nicht gibt. In der
+      Syntaxprüfung die aktuelle Bibliothek: <code>CHGCURLIB</code> mit der ersten Bibliothek des
+      Werts.</td></tr>
+   <tr><td><code>includePath</code></td><td>Include-Verzeichnisse der Syntaxprüfung
+      (<code>INCDIR</code>) und Suchverzeichnisse der <a href="include_conversion.html">Umsetzung der
+      Include-Anweisungen</a> beim Export. Relative Verzeichnisse gelten ab dem
+      Projektverzeichnis.</td></tr>
+   <tr><td><code>preUsrlibl</code>, <code>postUsrlibl</code></td><td>Bibliotheken, die die Syntaxprüfung
+      an den Anfang bzw. das Ende des Benutzerteils der Bibliotheksliste stellt.</td></tr>
+   <tr><td><code>setIBMiEnvCmd</code></td><td>CL-Befehle, die die Syntaxprüfung zu Beginn ihres Jobs
+      ausführt.</td></tr>
+   <tr><td><code>description</code>, <code>version</code>, <code>repository</code></td><td>Nur zum
+      Anzeigen und Bearbeiten auf der Seite <i>IFS-Projekt</i>.</td></tr>
+</table>
+
+<p>Für <code>objlib</code> und <code>curlib</code> ersetzt das Plug-in Variablen wie <code>&amp;LIB</code>
+und schreibt den Wert groß. Ist das Ergebnis kein gültiger Name, z. B. <code>*CURLIB</code>, übergeht
+es den Eintrag. Für Builds liest TOBi <code>iproj.json</code> selbst.</p>
+
+<p>Ob ein Projekt mit TOBi oder gmake gebaut wird, entscheidet <code>buildCommand</code>, ohne ihn
+<code>compileCommand</code>: <code>makei</code> als ganzes Wort heißt TOBi, <code>gmake</code> heißt GNU
+Make. Danach richten sich die Auswahl unter <i>Build-Werkzeug:</i> in den Assistenten und die Dateien
+für TOBi bei der Migration.</p>
+
+<h2>Neue iproj.json</h2>
+
+<p>Die Assistenten schreiben nur die Felder, die nicht leer sind, in dieser Reihenfolge:
+<code>description</code>, <code>repository</code>, <code>buildCommand</code>,
+<code>compileCommand</code>. Mit den Standardbefehlen und ohne Beschreibung und Repository sieht die
+Datei so aus:</p>
+
+<pre><code>{
+  "buildCommand": "makei build",
+  "compileCommand": "makei compile -f {filename}"
+}</code></pre>
+
+<p>Im IFS bekommt eine neue Datei CCSID 1208, ein lokales Projekt schreibt sie in seiner Codierung.
+Eine vorhandene <code>iproj.json</code> ersetzen die Assistenten nie. Was beim Speichern auf der Seite
+<i>IFS-Projekt</i> geschieht, beschreibt <a href="properties.html">Eigenschaftsseiten</a>.</p>
+
+<h2 id="placeholders">Platzhalter des Kompilierbefehls</h2>
+
+<p>Platzhalter ersetzt das Plug-in nur im Kompilierbefehl, nicht im Build-Befehl:</p>
+
+<table>
+   <tr><th>Platzhalter</th><th>Wert</th></tr>
+   <tr><td><code>{filename}</code>, <code>{files}</code></td><td>Name der Datei ohne Verzeichnis, z. B.
+      <code>hello.pgm.rpgle</code> für <code>qrpglesrc/hello.pgm.rpgle</code>. Enthält er andere Zeichen
+      als Buchstaben, Ziffern und <code>. _ + @ % -</code>, steht er in einfachen Hochkommas, z. B.
+      <code>'my file.rpgle'</code>.</td></tr>
+   <tr><td><code>{host}</code></td><td>Hostname der RSE-Verbindung.</td></tr>
+   <tr><td><code>{usrprf}</code></td><td>Benutzerprofil in Großbuchstaben.</td></tr>
+</table>
+
+<p>Jedes Vorkommen wird ersetzt; ein unbekannter Platzhalter bleibt stehen. Der Befehl läuft im
+Projektverzeichnis, bei einem lokalen IFS-Projekt im Verzeichnis im IFS.</p>
+
+<h2 id="environment">Umgebungsvariablen</h2>
+
+<p>Umgebungsvariablen enthalten Werte, die je System verschieden sind, z. B. Bibliotheksnamen. Sie
+stehen in den <a href="preferences.html">Benutzervorgaben</a> für alle Projekte und auf der Seite
+<a href="properties.html">Umgebung</a> je Projekt; eine Variable des Projekts geht der gleichnamigen
+der Benutzervorgaben vor. Eine Zeile hat das Format <code>NAME=Wert</code>.</p>
+
+<p><b>Vor Build und Kompilieren</b> exportiert das Plug-in die Variablen in der Shell, in beiden
+Ausführungsarten. Die Werte stehen in einfachen Hochkommas, die Shell ersetzt darin also nichts:</p>
+
+<pre><code>ENVCMD='CHGSYSLIBL LIB(MYLIB) OPTION(*REMOVE)' LIB='DSPSRC' &amp;&amp; export ENVCMD LIB &amp;&amp; makei build</code></pre>
+
+<p>Im SSH-Terminal bleiben die Variablen danach in der Shell gesetzt. Im Job der RSE-Verbindung
+verwendet das Plug-in <code>/QOpenSys/pkgs/bin/bash</code>, wenn es das gibt, sonst
+<code>/QOpenSys/usr/bin/sh</code>. Es liest vorher <code>/QOpenSys/etc/profile</code> und Ihr Profil:
+bei bash das erste von <code>.bash_profile</code>, <code>.bash_login</code> und <code>.profile</code>,
+bei sh <code>.profile</code>.</p>
+
+<p><b>In iproj.json</b> ersetzt TOBi <code>&amp;NAME</code> durch den Wert der Variablen, z. B.
+<code>"setIBMiEnvCmd": ["&amp;ENVCMD"]</code>. Wo das Plug-in <code>iproj.json</code> selbst auswertet,
+ersetzt es die Variablen ebenso, aber nur in <code>objlib</code>, <code>curlib</code>,
+<code>preUsrlibl</code>, <code>postUsrlibl</code>, <code>includePath</code> und
+<code>setIBMiEnvCmd</code>:</p>
+
+<ul>
+   <li>Eine Variable ist ein Wort, das mit <code>&amp;</code> beginnt; Wörter trennen Leerzeichen und
+      <code>/</code>. <code>CALL &amp;LIB/SETUP</code> wird mit <code>LIB=DSPSRC</code> zu <code>CALL
+      DSPSRC/SETUP</code>, <code>ADDLIBLE LIB(&amp;LIB)</code> bleibt unverändert.</li>
+   <li>Eine Variable ohne Wert bleibt stehen. Eine Variable mit leerem Wert wird durch nichts
+      ersetzt.</li>
+   <li>Die Syntaxprüfung exportiert keine Variablen, weil sie keine Shell startet. Sie ersetzt nur die
+      Variablen in diesen Einträgen.</li>
+</ul>
+
+<p>Variablen, die <code>iproj.json</code> verwendet, ergänzt die Seite <i>Umgebung</i> mit leerem Wert,
+damit TOBi nicht an einer undefinierten Variablen abbricht. Ein Beispiel zeigt
+<a href="../howto/environment.html">Bibliotheksnamen je System mit Umgebungsvariablen setzen</a>.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="properties.html">Eigenschaftsseiten</a></li>
+   <li><a href="../introduction/build.html">Wie ein Build abläuft</a></li>
+   <li><a href="../introduction/syntax_check.html">Wie die Syntaxprüfung arbeitet</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

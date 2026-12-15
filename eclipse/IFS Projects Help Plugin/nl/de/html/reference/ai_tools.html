@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>KI-Werkzeuge</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>KI-Werkzeuge</h1>
+
+<p class="shortdesc">Das optionale Feature <i>IFS Projects iAgentBridge</i> fügt dem MCP-Server von
+iAgentBridge zwei Tools hinzu: <code>ifs_projects_compile</code> und
+<code>ifs_projects_check_syntax</code>. Diese Seite beschreibt ihre Argumente, ihr Ergebnis und wie
+sie ablaufen.</p>
+
+<h2>Voraussetzungen</h2>
+
+<ul>
+   <li>iAgentBridge ab Version 1.1.0 und das Feature <i>IFS Projects iAgentBridge</i>, siehe
+      <a href="../installation/install.html">Voraussetzungen und Installation</a>.</li>
+   <li>Zwei Freigaben: unter <i>Fenster &gt; Benutzervorgaben &gt; iAgentBridge &gt; IFS Projects</i>
+      für den Arbeitsbereich und unter <i>Projekt &gt; Eigenschaften &gt; IFS-Projekt &gt;
+      iAgentBridge</i> für jedes Projekt, siehe <a href="../howto/ai_agents.html">KI-Agenten auf der
+      IBM i kompilieren lassen</a>.<span> Die Seiten beschreibt
+      <a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Benutzervorgaben:
+      IFS Projects</a> in der Hilfe von iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span></li>
+   <li>Die Tools arbeiten nur mit lokalen IFS-Projekten, nicht mit IFS-Projekten in <i>Ferne
+      Systeme</i>.</li>
+</ul>
+
+<p>Ein Agent sieht die Tools unter dem Namen des Eintrags, mit dem er mit RDi verbunden ist, in
+Claude Code z. B. als <code>mcp__rdi098__ifs_projects_compile</code>.</p>
+
+<h2>Die Tools</h2>
+
+<table>
+   <tr><th>Tool</th><th>Entspricht</th><th>Funktion</th></tr>
+   <tr><td><code>ifs_projects_compile</code></td><td><i>Build auf IBM i</i> einer Datei</td><td>Lädt die
+      Änderungen des Projekts in sein Verzeichnis im IFS hoch und führt dort den Kompilierbefehl aus
+      <code>iproj.json</code> aus, ohne ihn den Standard-Kompilierbefehl der Benutzervorgaben, z. B.
+      <code>makei compile -f hello.pgm.rpgle</code>. Die Objekte entstehen wie bei einem Build, den Sie
+      selbst starten. Kompiliert der Befehl weitere Objekte, kommen deren Meldungen ebenfalls
+      zurück.</td></tr>
+   <tr><td><code>ifs_projects_check_syntax</code></td><td><i>Syntax prüfen</i></td><td>Lädt die
+      Änderungen des Projekts hoch und kompiliert eine RPGLE- oder SQLRPGLE-Datei mit der
+      Bibliotheksliste und den Include-Verzeichnissen aus <code>iproj.json</code>, ohne ein Objekt zu
+      erstellen. Eine SQLRPGLE-Quelle ohne Fehler hinterlässt ein Modul in QTEMP des Jobs, in dem sie
+      geprüft wurde. Wie die Prüfung arbeitet, erklärt <a href="../introduction/syntax_check.html">Wie
+      die Syntaxprüfung arbeitet</a>.</td></tr>
+</table>
+
+<h2>Argumente</h2>
+
+<table>
+   <tr><th>Argument</th><th>Tool</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td><code>file</code></td><td>beide</td><td>Pflicht</td><td>Absoluter Pfad einer Datei eines
+      lokalen IFS-Projekts, z. B. <code>C:/git/demo/qrpglesrc/hello.pgm.rpgle</code> oder
+      <code>C:\git\demo\qrpglesrc\hello.pgm.rpgle</code>. Einen Pfad aus Git Bash wie
+      <code>/c/git/demo/qrpglesrc/hello.pgm.rpgle</code> setzt das Tool unter Windows um, einen Pfad
+      aus WSL wie <code>/mnt/c/git/...</code> nicht.</td></tr>
+   <tr><td><code>minSeverity</code></td><td>beide</td><td>10</td><td>Niedrigster Schweregrad der
+      Meldungen, die das Tool zurückgibt, ab 0: 0 liefert alle Meldungen, 20 nur Fehler.</td></tr>
+   <tr><td><code>maxMessages</code></td><td>beide</td><td>100</td><td>Höchstzahl der Meldungen, ab 1.
+      Gibt es mehr, ist <code>truncated</code> <code>true</code>.</td></tr>
+   <tr><td><code>timeoutSeconds</code></td><td><code>ifs_projects_compile</code></td><td>600</td><td>Zeit
+      in Sekunden, ab 1, nach der das Tool den Upload oder den Kompilierbefehl abbricht wie
+      <i>Abbrechen</i> in RDi. Sie schließt das Warten auf andere Builds des Projekts und den Upload
+      ein. Das Tool antwortet erst, wenn Upload oder Befehl beendet sind; das kann bis etwa 30 Sekunden
+      länger dauern. <code>ifs_projects_check_syntax</code> hat kein Zeitlimit und übergeht das
+      Argument.</td></tr>
+</table>
+
+<h2>Ergebnis</h2>
+
+<p>Das Ergebnis ist ein JSON-Objekt. Ein Kompilierbefehl, der fehlschlägt, ist ein Ergebnis mit
+<code>"success": false</code>, kein Fehler des Tools. Fehler des Tools sind Meldungen in Textform,
+siehe <a href="../troubleshooting/ai_messages.html">Meldungen der KI-Werkzeuge</a>.</p>
+
+<table>
+   <tr><th>Feld</th><th>Vorhanden</th><th>Inhalt</th></tr>
+   <tr><td><code>file</code></td><td>immer</td><td>Lokaler Pfad der Datei mit <code>/</code>, z. B.
+      <code>C:/git/demo/qrpglesrc/hello.pgm.rpgle</code>.</td></tr>
+   <tr><td><code>command</code></td><td>immer</td><td>Bei <code>ifs_projects_compile</code> der
+      Kompilierbefehl mit ersetzten Platzhaltern, ohne die Umgebungsvariablen. Bei
+      <code>ifs_projects_check_syntax</code> der CL-Befehl des Compilers mit dem Pfad der Datei im
+      IFS.</td></tr>
+   <tr><td><code>exitCode</code></td><td>nur <code>ifs_projects_compile</code>, wenn bekannt</td><td>Exit-Code
+      des Kompilierbefehls. Er fehlt, wenn die Shell nicht starten konnte.</td></tr>
+   <tr><td><code>success</code></td><td>immer</td><td><code>ifs_projects_compile</code>: Exit-Code 0 und
+      keine Meldung mit Schweregrad 30 oder höher. <code>ifs_projects_check_syntax</code>: keine Meldung
+      mit Schweregrad über 10.</td></tr>
+   <tr><td><code>highestSeverity</code></td><td>immer</td><td>Höchster Schweregrad aller Meldungen,
+      unabhängig von <code>minSeverity</code>; 0 ohne Meldungen.</td></tr>
+   <tr><td><code>counts</code></td><td>immer</td><td>Anzahl der Meldungen je Schweregrad, z. B.
+      <code>{"30": 2, "00": 1}</code>. Gezählt werden nur Meldungen ab <code>minSeverity</code>.</td></tr>
+   <tr><td><code>truncated</code></td><td>immer</td><td><code>true</code>, wenn es mehr Meldungen ab
+      <code>minSeverity</code> gibt als <code>maxMessages</code>.</td></tr>
+   <tr><td><code>messages</code></td><td>immer</td><td>Die Meldungen der Compiler aus den
+      Events-Dateien, jede mit <code>file</code>, <code>line</code>, <code>column</code>,
+      <code>id</code>, <code>severity</code> und <code>text</code>, sortiert nach Schweregrad
+      (absteigend), Datei und Zeile. <code>line</code> und <code>column</code> fehlen bei Meldungen
+      ohne Zeile, z. B. <code>RNS9308</code>.</td></tr>
+   <tr><td><code>output</code></td><td>nur ohne Erfolg</td><td>Die letzten 30 Zeilen der Ausgabe als
+      Liste: bei <code>ifs_projects_compile</code> die Ausgabe des Befehls und die Meldungen des
+      Plug-ins, z. B. <code>Beendet mit Exit-Code 2.</code>, bei <code>ifs_projects_check_syntax</code>
+      die Meldungen der CL-Befehle.</td></tr>
+</table>
+
+<p>Ein Beispiel für eine RPGLE-Quelle mit einem Fehler:</p>
+
+<pre><code>{
+  "file": "C:/git/demo/qrpglesrc/hello.pgm.rpgle",
+  "command": "makei compile -f hello.pgm.rpgle",
+  "exitCode": 2,
+  "success": false,
+  "highestSeverity": 30,
+  "counts": {
+    "30": 1
+  },
+  "truncated": false,
+  "messages": [
+    {
+      "file": "C:/git/demo/qrpglesrc/hello.pgm.rpgle",
+      "line": 5,
+      "column": 7,
+      "id": "RNF7030",
+      "severity": 30,
+      "text": "..."
+    }
+  ],
+  "output": [
+    "...",
+    "Beendet mit Exit-Code 2."
+  ]
+}</code></pre>
+
+<p><b>Pfade der Meldungen.</b> Dateien des Projekts stehen mit ihrem lokalen Pfad in
+<code>messages</code>, andere Dateien mit ihrem Pfad im IFS, z. B. ein Copybook in einem
+Verzeichnis von <code>includePath</code> außerhalb des Projekts oder eine Include-Datei des Systems.
+Bei einer SQLRPGLE-Quelle sind die Zeilen die der Quelle und ihrer Copybooks, nicht die der
+vorübersetzten Quelle.</p>
+
+<p><b>Sprache.</b> Die Texte der Compiler-Meldungen kommen von der IBM i. Die Meldungen des Plug-ins
+in <code>output</code> stehen in der Sprache von RDi, z. B. <code>Beendet mit Exit-Code 2.</code> in
+einem deutschen RDi.</p>
+
+<p><b>Keine Events-Dateien.</b> Findet <code>ifs_projects_compile</code> nach einem Exit-Code 0 keine
+Events-Datei, ist das Ergebnis erfolgreich und hat keine Meldungen. Der Hinweis des Plug-ins
+<i>Keine Events-Dateien gefunden ...</i> steht nur in <code>output</code>, wenn der Befehl
+fehlgeschlagen ist. Wann das vorkommt, beschreibt <a href="../troubleshooting/build_upload.html">Probleme
+bei Build, Upload und Syntaxprüfung</a>.</p>
+
+<h2>Ablauf</h2>
+
+<p>Die Tools laden die Änderungen des Projekts hoch wie die Menüpunkte, in dasselbe Verzeichnis im
+IFS. Anders als die Menüpunkte</p>
+
+<ul>
+   <li>stellen sie keine Verbindung her, weil RDi dafür nach dem Kennwort fragen würde,</li>
+   <li>sichern sie keine Editoren: Hat eine Datei des Projekts ungesicherte Änderungen, brechen sie ab,
+      weil sie die Dateien hochladen, wie sie auf der Festplatte stehen,</li>
+   <li>fragen sie nicht, bevor sie Dateien ersetzen, die seit dem letzten Upload im IFS geändert
+      wurden, sondern brechen ab,</li>
+   <li>kompiliert <code>ifs_projects_compile</code> immer in einem Job der RSE-Verbindung, nie im
+      SSH-Terminal, unabhängig von der Benutzervorgabe <i>Build- und Kompilierbefehle
+      ausführen</i>,</li>
+   <li>zeigen sie die Fehler nicht in der <i>Fehlerliste</i>.</li>
+</ul>
+
+<p>Vor dem Kompilierbefehl exportiert <code>ifs_projects_compile</code> die Umgebungsvariablen des
+Projekts und der Benutzervorgaben, wie ein Build.</p>
+
+<p><b>Nacheinander.</b> Solange ein Tool läuft, beantwortet der Server von iAgentBridge keinen anderen
+Aufruf. Uploads desselben Projekts laufen nacheinander, auch wenn Sie und der Agent gleichzeitig
+hochladen. <code>ifs_projects_compile</code> wartet auf Builds desselben Projekts, die in einem Job
+der RSE-Verbindung laufen, und umgekehrt; Builds im SSH-Terminal warten nicht.</p>
+
+<h2>Fortschritt und Abbrechen</h2>
+
+<p>Ein laufendes Tool steht in der Ansicht <i>Fortschritt</i> als <i>iAgentBridge: hello.pgm.rpgle
+übersetzen</i> oder <i>iAgentBridge: Syntax von hello.pgm.rpgle prüfen</i>. Mit <i>Abbrechen</i>
+dort brechen Sie es ab; der Agent bekommt dann eine Meldung statt eines Ergebnisses.</p>
+
+<ul>
+   <li><code>ifs_projects_compile</code>: Das Abbrechen beendet den Upload nach der Datei, die gerade
+      hochgeladen wird, oder den laufenden Kompilierbefehl mit allen Prozessen seiner Shell. Endet der
+      Befehl nicht innerhalb von 30 Sekunden, beendet das Plug-in den Job, in dem er läuft. Jobs, die
+      der Befehl selbst gestartet hat, können weiterlaufen.</li>
+   <li><code>ifs_projects_check_syntax</code>: Das Abbrechen wirkt erst nach dem CL-Befehl, der gerade
+      läuft. Einen laufenden Compiler bricht es nicht ab.</li>
+</ul>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/ai_agents.html">KI-Agenten und Sicherheit</a></li>
+   <li><a href="../howto/ai_agents.html">KI-Agenten auf der IBM i kompilieren lassen</a></li>
+   <li><a href="../troubleshooting/ai_messages.html">Meldungen der KI-Werkzeuge</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

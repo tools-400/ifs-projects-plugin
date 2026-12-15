@@ -53,7 +53,8 @@ dieses Terminal nach vorn. Das gilt auch für das Terminal, in dem IFS Projects 
 
 <ul>
    <li>Ein Klick in der Liste zeigt ein Terminal, ein Doppelklick verbindet ein getrenntes Terminal
-      wieder. Ein getrenntes Terminal hat den Zusatz <code>[getrennt]</code>.</li>
+      wieder. Ein getrenntes Terminal hat in der Liste ein graues Symbol. Ist es das aktive Terminal,
+      zeigt der Titel der Ansicht den Zusatz <code>[getrennt]</code>.</li>
    <li>Das Kontextmenü der Liste bietet <i>Verbinden</i>, <i>Trennen</i>, <i>Umbenennen...</i> und
       <i>Schließen</i>. Das Ansichtsmenü bietet <i>Alle verbinden</i>, <i>Alle trennen</i> und <i>Alle
       schließen</i>.</li>
@@ -90,7 +91,9 @@ entfällt das:</p>
    <li>Hängen Sie den öffentlichen Schlüssel auf der IBM i an die Datei
       <code>~/.ssh/authorized_keys</code> an.</li>
    <li>Tragen Sie den privaten Schlüssel in RDi ein: <i>Fenster &gt; Benutzervorgaben &gt; Allgemein
-      &gt; Netzverbindungen &gt; SSH2</i>.</li>
+      &gt; Netzverbindungen &gt; SSH2</i>, Registerkarte <i>Allgemein</i>, Schaltfläche <i>Privaten
+      Schlüssel hinzufügen...</i>. Von sich aus lädt RDi nur die Schlüssel <code>id_dsa</code> und
+      <code>id_rsa</code> aus der <i>SSH2-Ausgangsposition</i>.</li>
 </ol>
 
 <p>Ohne Schlüssel können Sie das Kennwort verwenden, das RDi für die Verbindung gespeichert hat: Wählen

@@ -2,4 +2,17 @@
 <?NLS TYPE="org.eclipse.help.toc"?>
 
 <toc label="Referenz" link_to="toc/toc.xml#reference">
+   <topic label="Menüpunkte" href="html/reference/menus.html" />
+   <topic label="Ansicht SSH-Terminal" href="html/reference/ssh_terminal.html" />
+   <topic label="Assistenten" href="html/reference/wizards.html">
+      <topic label="In Bibliothek exportieren" href="html/reference/export_wizard.html" />
+      <topic label="In IFS-Projekt migrieren" href="html/reference/migration_wizard.html" />
+   </topic>
+   <topic label="Eigenschaftsseiten" href="html/reference/properties.html" />
+   <topic label="Benutzervorgaben" href="html/reference/preferences.html" />
+   <topic label="iproj.json und Platzhalter" href="html/reference/iproj_json.html" />
+   <topic label="Dateiendungen und Quellentypen" href="html/reference/file_types.html" />
+   <topic label="Umsetzung der Include-Anweisungen" href="html/reference/include_conversion.html" />
+   <topic label="Dateien auf der IBM i" href="html/reference/ibmi_files.html" />
+   <topic label="KI-Werkzeuge" href="html/reference/ai_tools.html" />
 </toc>

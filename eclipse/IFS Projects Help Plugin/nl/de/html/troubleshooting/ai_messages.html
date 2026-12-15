@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Meldungen der KI-Werkzeuge</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Meldungen der KI-Werkzeuge</h1>
+
+<p class="shortdesc">Statt eines Ergebnisses antworten die Tools <code>ifs_projects_compile</code> und
+<code>ifs_projects_check_syntax</code> mit einer Meldung, wenn sie nicht laufen können. Die Meldungen
+sind englisch, weil sie sich an den Agenten richten. Diese Seite nennt ihre Ursachen und was Sie in
+RDi tun.</p>
+
+<p>Ein Kompilierbefehl, der fehlschlägt, ist keine solche Meldung, sondern ein Ergebnis mit
+<code>"success": false</code>, siehe <a href="../reference/ai_tools.html">KI-Werkzeuge</a>. In den
+Meldungen steht „...“ für einen Pfad, einen Namen oder einen Text.</p>
+
+<h2>Freigaben</h2>
+
+<p><span>Die Meldungen <i>Compiling on the IBM i is not allowed for AI agents in this RDi
+workspace. ...</i> und <i>Project ... is not approved for AI agents. ...</i> beschreibt die Seite
+<a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Benutzervorgaben:
+IFS Projects</a> in der Hilfe von iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span><span>Die Meldungen zu den Freigaben beschreibt die Hilfe von iAgentBridge,
+sobald das Feature <i>IFS Projects iAgentBridge</i> installiert ist.<enablement>
+   <not>
+      <with variable="platform">
+         <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+      </with>
+   </not>
+</enablement></span></p>
+
+<h2>Aufruf und Projekt</h2>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><i>Argument 'file' is missing.</i>, <i>Argument '...' must be an integer.</i>, <i>Argument
+      '...' must be at least 1.</i> und ähnliche</td><td>Ein Argument fehlt oder hat einen ungültigen
+      Wert. Die Tools prüfen die Argumente vor allem anderen.</td><td>Der Agent korrigiert den Aufruf,
+      siehe <a href="../reference/ai_tools.html">KI-Werkzeuge</a>.</td></tr>
+   <tr><td><i>...: File not found.</i></td><td>Die Datei gibt es nicht, oder der Pfad ist ein
+      Verzeichnis. Pfade aus WSL wie <code>/mnt/c/...</code> setzen die Tools nicht um.</td><td>Der
+      Agent gibt den absoluten Windows-Pfad an, z. B. <code>C:/git/demo/...</code>.</td></tr>
+   <tr><td><i>...: The file does not belong to an open project of the RDi workspace ...;
+      import_projects imports a project.</i></td><td>Die Datei liegt in keinem Projekt des
+      Arbeitsbereichs oder nur in einem geschlossenen.</td><td>Öffnen Sie das Projekt, oder importieren
+      Sie das Verzeichnis als lokales IFS-Projekt, siehe <a href="../howto/local_project.html">Ein
+      vorhandenes Projekt als lokales IFS-Projekt einrichten</a>.</td></tr>
+   <tr><td><i>...: Project ... is not configured as local IFS project in RDi. ...</i> oder
+      <i>Project ... is not configured as local IFS project. ...</i></td><td>Das Projekt ist kein
+      lokales IFS-Projekt.</td><td>Richten Sie es ein: <i>Als IFS-Projekt einrichten...</i> im
+      Kontextmenü des Projekts.</td></tr>
+   <tr><td><i>The RSE connection ... of project ... does not exist in RDi.</i></td><td>Die Verbindung,
+      die das Projekt nennt, gibt es nicht mehr, z. B. weil sie umbenannt oder gelöscht
+      wurde.</td><td>Wählen Sie unter <i>Projekt &gt; Eigenschaften &gt; IFS-Projekt</i> eine
+      Verbindung aus.</td></tr>
+   <tr><td><i>The RSE connection ... is not connected. Connect it in RDi first.</i></td><td>Die
+      Verbindung des Projekts ist nicht hergestellt. Die Tools stellen sie nicht her, weil RDi dafür
+      nach dem Kennwort fragen würde.</td><td>Stellen Sie die Verbindung in <i>Ferne Systeme</i> her.</td></tr>
+   <tr><td><i>The file iproj.json of project ... is invalid: ...</i> oder <i>... could not be read:
+      ...</i></td><td><code>iproj.json</code> ist kein gültiges JSON oder kann nicht gelesen
+      werden.</td><td>Korrigieren Sie <code>iproj.json</code>.</td></tr>
+   <tr><td><i>The syntax check supports RPGLE and SQLRPGLE sources, not ...</i></td><td><code>ifs_projects_check_syntax</code>
+      wurde mit einer Datei aufgerufen, deren Endung nicht <code>.rpgle</code> oder
+      <code>.sqlrpgle</code> ist, z. B. einem Copybook.</td><td>Der Agent prüft die Quelle, die das
+      Copybook einbindet, oder verwendet <code>ifs_projects_compile</code>.</td></tr>
+</table>
+
+<h2>Editoren und Upload</h2>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><i>Files of project ... have unsaved changes in an RDi editor: .... The tool uploads the
+      files on disk. ...</i></td><td>Eine Datei des Projekts hat in einem Editor von RDi ungesicherte
+      Änderungen. Die Tools laden die Dateien hoch, wie sie auf der Festplatte stehen.</td><td>Sichern
+      oder verwerfen Sie die Änderungen in RDi.</td></tr>
+   <tr><td><i>Files of the deploy directory ... have been changed in the IFS since the last upload,
+      e.g. by someone else: .... They are not replaced. ...</i></td><td>Die genannten Dateien im
+      Verzeichnis des Projekts im IFS haben sich seit dem letzten Upload geändert, z. B. durch Code for
+      IBM i. Die Tools ersetzen sie nicht und fragen nicht.</td><td>Prüfen Sie die Dateien. Sollen die
+      lokalen Dateien gelten, laden Sie das Projekt in RDi hoch: <i>Alles in das IFS hochladen</i>
+      ersetzt sie ohne Rückfrage, bei <i>Änderungen in das IFS hochladen</i> antworten Sie auf die Frage
+      mit <i>Ja</i>.</td></tr>
+   <tr><td><i>The file ... is not uploaded, because it is excluded, e.g. by .deployignore or .gitignore
+      of the project.</i></td><td>Die Datei wird nicht hochgeladen, weil <code>.deployignore</code>,
+      ohne sie <code>.gitignore</code>, sie ausschließt, oder weil das Plug-in sie nie hochlädt, z. B.
+      Dateien in <code>.git</code> und <code>.settings</code>.</td><td>Ändern Sie die Datei mit den
+      Ausschlüssen, siehe <a href="../howto/deployignore.html">Dateien vom Upload
+      ausschließen</a>.</td></tr>
+   <tr><td><i>The upload of project ... failed: ...</i></td><td>Der Upload ist aus einem anderen Grund
+      fehlgeschlagen. Der Text danach kann deutsch sein, z. B. <i>Das Verzeichnis ... konnte nicht
+      angelegt werden.</i></td><td>Laden Sie das Projekt in RDi mit <i>Änderungen in das IFS
+      hochladen</i> hoch; die Meldung dort nennt die Ursache.</td></tr>
+</table>
+
+<h2>Kompilieren und Prüfen</h2>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><i>The syntax check failed: ...</i></td><td>Der Job der Syntaxprüfung konnte nicht
+      eingerichtet werden oder der Compiler hat keine Events-Datei erstellt. Der Text danach steht in
+      der Sprache von RDi, z. B. <i>Der Befehl ... ist fehlgeschlagen:</i> mit den CL-Meldungen oder
+      <i>Der Compiler hat keine Events-Datei erstellt.</i></td><td>Prüfen Sie <code>curlib</code>,
+      <code>preUsrlibl</code>, <code>postUsrlibl</code>, <code>setIBMiEnvCmd</code> und die
+      Umgebungsvariablen. Die CL-Meldungen nennen den Befehl, der fehlschlug.</td></tr>
+   <tr><td><i>The compile command could not be run: ...</i></td><td>Der Kompilierbefehl konnte nicht
+      gestartet werden, z. B. weil temporäre Dateien nicht geschrieben werden konnten.</td><td>Starten
+      Sie <i>Build auf IBM i</i> für die Datei in RDi; die Meldung dort nennt die Ursache.</td></tr>
+</table>
+
+<h2>Abbruch</h2>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><i>The tool was cancelled after ... seconds, see the argument timeoutSeconds.</i></td><td><code>ifs_projects_compile</code>
+      hat länger gedauert als <code>timeoutSeconds</code>, Standard 600 Sekunden. Die Zeit schließt
+      den Upload und das Warten auf andere Builds des Projekts ein.</td><td>Der Agent ruft das Tool mit
+      einem größeren Wert auf.</td></tr>
+   <tr><td><i>The tool was cancelled in RDi.</i></td><td>Jemand hat das Tool in der Ansicht
+      <i>Fortschritt</i> abgebrochen.</td><td>–</td></tr>
+</table>
+
+<h2>Unerwartete Fehler</h2>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><i>The tool failed: ...</i>, <i>java.io.IOException: The events file could not be parsed:
+      ...</i> oder ein anderer Klassenname mit Text</td><td>Ein Fehler im Plug-in oder in RDi, z. B.
+      beim Lesen der Events-Datei.</td><td>Die Ansicht <i>Fehlerprotokoll</i> von RDi enthält die
+      Einzelheiten.</td></tr>
+</table>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../reference/ai_tools.html">KI-Werkzeuge</a></li>
+   <li><a href="../howto/ai_agents.html">KI-Agenten auf der IBM i kompilieren lassen</a></li>
+   <li><a href="build_upload.html">Probleme bei Build, Upload und Syntaxprüfung</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Eigenschaftsseiten</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Eigenschaftsseiten</h1>
+
+<p class="shortdesc">Ein IFS-Projekt und ein lokales IFS-Projekt haben unter <i>Eigenschaften</i> die
+Seiten <i>IFS-Projekt</i> und <i>Umgebung</i>. Auf ihnen bearbeiten Sie <code>iproj.json</code>, die
+Verbindung eines lokalen Projekts und die Umgebungsvariablen.</p>
+
+<table>
+   <tr><th>Seite</th><th>Gibt es für</th></tr>
+   <tr><td><i>IFS-Projekt</i></td><td>Jedes IFS-Projekt in <i>Ferne Systeme</i> und jedes offene Projekt
+      im Arbeitsbereich. Bei einem Projekt, das noch kein lokales IFS-Projekt ist, richten Sie es hier
+      ein.</td></tr>
+   <tr><td><i>IFS-Projekt &gt; Umgebung</i></td><td>Jedes IFS-Projekt und jedes lokale
+      IFS-Projekt.</td></tr>
+   <tr><td><i>IFS-Projekt &gt; iAgentBridge</i></td><td>Jedes lokale IFS-Projekt, wenn das Feature
+      <i>IFS Projects iAgentBridge</i> installiert ist, siehe <a href="../howto/ai_agents.html">KI-Agenten
+      auf der IBM i kompilieren lassen</a>.</td></tr>
+</table>
+
+<p>Die Seiten haben nur <i>Anwenden und schließen</i> und <i>Abbrechen</i>.</p>
+
+<h2>Seite IFS-Projekt</h2>
+
+<h3>Kopf bei einem IFS-Projekt</h3>
+
+<p>Der Kopf zeigt <i>Name:</i>, <i>Verbindung:</i> und <i>Verzeichnis:</i> des Projekts. Ändern können
+Sie sie hier nicht. Die Seite liest <code>iproj.json</code> aus dem IFS und schreibt sie dorthin
+zurück; dafür stellt sie die Verbindung her.</p>
+
+<h3>Kopf bei einem Projekt im Arbeitsbereich</h3>
+
+<table>
+   <tr><th>Feld</th><th>Inhalt</th></tr>
+   <tr><td><i>Name:</i></td><td>Name des Projekts.</td></tr>
+   <tr><td><i>Das Projekt auf einer IBM i bauen</i></td><td>Macht das Projekt zu einem lokalen
+      IFS-Projekt. Ohne Haken ist es ein gewöhnliches Projekt: Seine Menüpunkte für die IBM i und die
+      Seite <i>Umgebung</i> verschwinden. Verzeichnis, Umgebungsvariablen und Exporteinstellungen je
+      Verbindung bleiben gespeichert und gelten wieder, wenn Sie dieselbe Verbindung erneut
+      wählen. Im IFS ändert sich nichts.</td></tr>
+   <tr><td><i>Verbindung:</i>, <i>Neu...</i></td><td>Die IBM i-Verbindung, auf der das Projekt gebaut wird.
+      Wechseln Sie die Verbindung, zeigt <i>Verzeichnis im IFS:</i> das Verzeichnis, das für diese
+      Verbindung gespeichert ist.</td></tr>
+   <tr><td><i>Verzeichnis im IFS:</i></td><td>Verzeichnis, in das die Dateien vor jedem Build hochgeladen
+      werden. Leer heißt <code>&lt;home&gt;/.ifsprojects/builds/&lt;projekt&gt;</code>; die Zeile darunter
+      nennt es. <code>&lt;home&gt;</code> ist das Home-Verzeichnis des Benutzerprofils der
+      Verbindung.</td></tr>
+</table>
+
+<p>Diese Einstellungen speichert RDi im Arbeitsbereich, nicht in den Dateien des Projekts. Ein Klon
+desselben Repositorys in einem anderen Arbeitsbereich ist deshalb erst eingerichtet, wenn Sie es dort
+tun. Gibt es die gespeicherte Verbindung nicht mehr, warnt die Seite: <i>Die Verbindung ... des Projekts
+... existiert nicht.</i></p>
+
+<h3>iproj.json</h3>
+
+<p>Unter dem Kopf zeigt die Seite, welche Datei sie bearbeitet: <i>Datei: ... (CCSID ...)</i>. Bei
+einem lokalen Projekt ist die CCSID die, die die Datei beim Upload im IFS bekommt, z. B. 1208 für
+UTF-8. Fehlt die Datei, steht dort <i>Die Datei ... existiert nicht. Sie wird beim Speichern der
+Änderungen angelegt.</i> Angelegt wird sie nur, wenn Sie ein Feld ändern.</p>
+
+<p>Die Felder heißen wie die Einträge von <code>iproj.json</code>; was jeder bedeutet, beschreibt
+<a href="iproj_json.html">iproj.json und Platzhalter</a>:</p>
+
+<table>
+   <tr><th>Feld</th><th>Art</th></tr>
+   <tr><td><i>description:</i>, <i>version:</i>, <i>repository:</i>, <i>objlib:</i>, <i>curlib:</i>,
+      <i>buildCommand:</i>, <i>compileCommand:</i></td><td>eine Zeile; leer entfernt den Eintrag</td></tr>
+   <tr><td><i>includePath:</i>, <i>preUsrlibl:</i>, <i>postUsrlibl:</i>,
+      <i>setIBMiEnvCmd:</i></td><td>ein Wert je Zeile; leere Zeilen entfallen</td></tr>
+</table>
+
+<p>Beim Speichern behält die Seite die Einträge, die sie nicht kennt, und deren Reihenfolge. Neue
+Einträge hängt sie an. Die Formatierung behält sie nicht: Sie schreibt die ganze Datei neu, mit zwei
+Leerzeichen Einzug. Ein Wert, den Sie nicht ändern, bleibt, wie er ist, z. B. eine Zahl bei
+<code>version</code>.</p>
+
+<ul>
+   <li>Hat ein Eintrag einen Wert, den das Feld nicht darstellen kann, z. B. eine Zeichenkette bei
+      <code>includePath</code> statt einer Liste, zeigt die Seite ihn als JSON und schreibgeschützt.</li>
+   <li>Ist die Datei kein gültiges JSON, zeigt die Seite <i>Die Datei iproj.json ist ungültig und kann
+      nicht geändert werden: ...</i> und alle Felder schreibgeschützt.</li>
+   <li>Hat jemand die Datei geändert, seit die Seite sie gelesen hat, fragt sie: <i>Die Datei ... wurde
+      zwischenzeitlich geändert. Soll sie überschrieben werden?</i> Bei <i>Nein</i> bleibt der Dialog
+      offen.</li>
+</ul>
+
+<h2>Seite Umgebung</h2>
+
+<p>Die Seite enthält die Umgebungsvariablen des Projekts, eine je Zeile im Format
+<code>NAME=Wert</code>. Bei einem lokalen IFS-Projekt nennt die erste Zeile die Verbindung, denn die
+Variablen gelten je Verbindung.</p>
+
+<ul>
+   <li>Ein Name besteht aus Buchstaben, Ziffern und <code>_</code> und beginnt nicht mit einer Ziffer.
+      Jeder Name darf nur einmal vorkommen. Der Wert ist alles nach dem ersten <code>=</code>, auch
+      Leerzeichen, <code>=</code> und <code>#</code>.</li>
+   <li>Zeilen, die mit <code>#</code> beginnen, und leere Zeilen übergeht das Plug-in. Beim Speichern
+      entfallen sie.</li>
+   <li>Unter dem Feld steht, welche Variablen <code>iproj.json</code> verwendet, z. B. <i>In iproj.json
+      verwendete Variablen: ENVCMD</i>. Darunter stehen die Standard-Umgebungsvariablen der
+      Benutzervorgaben, die gelten, soweit das Projekt sie nicht selbst festlegt.</li>
+   <li>Verwendet <code>iproj.json</code> eine Variable, die weder hier noch in den Benutzervorgaben
+      steht, fügt die Seite sie beim Öffnen mit leerem Wert an und meldet <i>In iproj.json verwendete,
+      aber nicht definierte Variablen wurden mit leerem Wert ergänzt: ...</i> Mit <i>Anwenden und
+      schließen</i> werden sie gespeichert.</li>
+</ul>
+
+<p>Die Variablen eines IFS-Projekts speichert RDi im Filter des Projekts, die eines lokalen
+IFS-Projekts im Arbeitsbereich, nicht in den Dateien des Projekts. Eine Variable des Projekts geht der
+gleichnamigen Variablen der Benutzervorgaben vor, auch mit leerem Wert. Wie die Variablen wirken,
+beschreibt
+<a href="iproj_json.html#environment">iproj.json und Platzhalter</a>.</p>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th></tr>
+   <tr><td><i>Zeile ... ist ungültig. Erwartet: NAME=Wert mit eindeutigem Namen aus Buchstaben, Ziffern
+      und Unterstrichen.</i></td><td>Die Zeile hat kein <code>=</code>, einen ungültigen Namen oder einen
+      Namen, der schon vorkommt.</td></tr>
+   <tr><td><i>In iproj.json verwendete Variablen, die nicht als Umgebungsvariablen exportiert werden
+      können: ...</i></td><td><code>iproj.json</code> verwendet einen Namen, der kein gültiger Name einer
+      Umgebungsvariablen ist.</td></tr>
+   <tr><td><i>Die Umgebungsvariablen konnten nicht gespeichert werden: ...</i></td><td>Speichern
+      fehlgeschlagen. Bei einem lokalen IFS-Projekt darf der Text höchstens 2048 Zeichen lang
+      sein.</td></tr>
+</table>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../howto/environment.html">Bibliotheksnamen je System mit Umgebungsvariablen
+      setzen</a></li>
+   <li><a href="../howto/local_project.html">Ein vorhandenes Projekt als lokales IFS-Projekt
+      einrichten</a></li>
+   <li><a href="preferences.html">Benutzervorgaben</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

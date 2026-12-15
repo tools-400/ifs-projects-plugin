@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Umsetzung der Include-Anweisungen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Umsetzung der Include-Anweisungen</h1>
+
+<p class="shortdesc">Export und Migration setzen die Include-Anweisungen um, damit die Quellen nach dem
+Kopieren weiter kompilieren: Der Export macht aus Pfaden von Stream-Dateien Teildateien, die Migration
+aus Teildateien Pfade. Diese Seite nennt die Regeln und was nicht umgesetzt wird.</p>
+
+<p>Umgesetzt werden die Anweisungen in Quellen der Arten RPGLE, SQLRPGLE und CLLE, auch in ihren
+Copybooks: <code>/COPY</code>, <code>/INCLUDE</code>, <code>EXEC SQL INCLUDE</code> und
+<code>INCLUDE</code> von CL. Alle anderen Zeilen und Quellenarten bleiben unverändert. Eine Anweisung,
+die nicht umgesetzt wird, meldet die Vorschau als Warnung; die Datei wird trotzdem kopiert.</p>
+
+<h2>RPG-Formate</h2>
+
+<ul>
+   <li><b>Freies Format</b>: Die erste Zeile beginnt mit <code>**FREE</code>. Die Anweisung muss das erste
+      Wort der Zeile sein.</li>
+   <li><b>Festes Format</b>: Spalte 6 ist leer, und die Anweisung ist der erste Text ab Spalte 7. Die
+      Spalten 1 bis 5 dürfen eine Folgenummer enthalten. Ab Spalte 81 steht ein Kommentar, der seine
+      Position behält. Passt die umgesetzte Zeile nicht in Spalte 80, setzt die Umsetzung sie nicht um
+      und meldet <i>Zeile ...: Die umgesetzte Anweisung für ... passt nicht in die Spalten 7 bis
+      80.</i></li>
+   <li>Ab der ersten Zeile, die mit <code>**</code> beginnt, außer <code>**FREE</code> in Zeile 1, folgen
+      Daten zur Kompilierzeit; sie bleiben unverändert.</li>
+   <li><code>EXEC SQL INCLUDE</code> erkennt die Umsetzung im freien Format, auch in
+      <code>/FREE</code>-Blöcken, und im festen Format zwischen <code>C/EXEC SQL</code> und
+      <code>C/END-EXEC</code> mit Folgezeilen <code>C+</code>. Geht eine Anweisung über mehrere Zeilen,
+      ändert sie nur die Zeile mit dem Namen.</li>
+</ul>
+
+<h2>Export: von der Stream-Datei zur Teildatei</h2>
+
+<p>Der Export setzt die Anweisungen immer um. Das Ergebnis nennt Quelldatei und Teildatei ohne
+Bibliothek. Die Schreibweise folgt dem Schlüsselwort: <code>/copy</code> ergibt <code>inc,consts</code>,
+<code>/COPY</code> ergibt <code>INC,CONSTS</code>.</p>
+
+<table>
+   <tr><th>Anweisung</th><th>Ergebnis</th></tr>
+   <tr><td><code>/copy 'inc/consts.rpgleinc'</code></td><td><code>/copy inc,consts</code></td></tr>
+   <tr><td><code>/copy consts</code>, wenn <code>inc</code> in <code>includePath</code> steht und es
+      <code>inc/consts.rpgleinc</code> gibt</td><td><code>/copy inc,consts</code></td></tr>
+   <tr><td><code>/COPY QSYSINC/QRPGLESRC,QUSEC</code></td><td>unverändert: schon eine Teildatei</td></tr>
+   <tr><td><code>exec sql include 'inc/hostvars.sqlrpgleinc';</code></td><td><code>exec sql include
+      HOSTVARS;</code></td></tr>
+   <tr><td><code>INCLUDE SRCSTMF('vars.clinc')</code></td><td><code>INCLUDE SRCMBR(VARS)
+      SRCFILE(QCLSRC)</code></td></tr>
+</table>
+
+<h3>RPG: /COPY und /INCLUDE</h3>
+
+<ul>
+   <li>Ein Name in Hochkommas oder mit <code>/</code> oder <code>.</code> ist ein Pfad. Ein Name mit Komma
+      ist eine Teildatei und bleibt. Ein einfacher Name wird umgesetzt, wenn er eine Datei des Projekts
+      ist; sonst bleibt er als Name einer Teildatei stehen, ohne Warnung.</li>
+   <li>Gesucht wird wie vom Compiler: im Projektverzeichnis, in den Verzeichnissen von
+      <code>includePath</code> in ihrer Reihenfolge und im Verzeichnis der einbindenden Datei, jeweils mit
+      dem Namen selbst, mit <code>.rpgleinc</code> und mit <code>.rpgle</code>. Groß- und
+      Kleinschreibung zählt nicht, <code>..</code> ist erlaubt.</li>
+   <li>Ein absoluter Pfad wird gefunden, wenn er im Projektverzeichnis liegt. Verzeichnisse von
+      <code>includePath</code> außerhalb des Projekts übergeht der Export. Bei einem lokalen IFS-Projekt
+      ist das Projektverzeichnis sein Verzeichnis im IFS.</li>
+</ul>
+
+<h3>RPG: EXEC SQL INCLUDE</h3>
+
+<ul>
+   <li>Ein Pfad in Hochkommas wird der Name der Teildatei. Ein Name ohne Hochkommas ist schon eine
+      Teildatei und bleibt.</li>
+   <li>Gesucht wird nur im Projektverzeichnis und im Verzeichnis der einbindenden Datei, ohne
+      <code>includePath</code> und ohne angehängte Endungen.</li>
+   <li>Die Anweisung nennt nur die Teildatei. Ihre Quelldatei ist der Parameter <code>INCFILE</code> des
+      Compilers, ohne Angabe die Quelldatei der kompilierten Teildatei. Kommt das Copybook in eine andere
+      Quelldatei, setzt der Export die Anweisung um und warnt: <i>Zeile ...: ... liegt in einer anderen
+      Quelldatei, die mit INCFILE angegeben werden muss.</i></li>
+</ul>
+
+<h3>CL: INCLUDE</h3>
+
+<ul>
+   <li>Umgesetzt wird <code>INCLUDE SRCSTMF('...')</code>, wenn es allein auf einer Zeile steht; eine
+      Marke davor und ein Kommentar dahinter sind erlaubt.</li>
+   <li>Gesucht wird im Verzeichnis der einbindenden Datei, dann in den Verzeichnissen von
+      <code>includePath</code>, ohne angehängte Endungen.</li>
+</ul>
+
+<h3>Was der Export nicht umsetzt</h3>
+
+<table>
+   <tr><th>Fall</th><th>Warnung</th></tr>
+   <tr><td>Das Copybook ist keine Datei des Projekts, z. B. liegt es außerhalb.</td><td><i>Zeile ...: ... ist
+      keine Datei des Projekts und wird nicht umgesetzt.</i></td></tr>
+   <tr><td>Das Copybook wird nicht exportiert, z. B. weil es abgewählt ist oder einen Fehler
+      hat.</td><td><i>Zeile ...: ... wird nicht exportiert und nicht umgesetzt.</i></td></tr>
+   <tr><td><code>INCLUDE</code> von CL mit weiteren Parametern oder über mehrere Zeilen, eine
+      <code>EXEC SQL</code>-Anweisung ohne Ende oder mit dem Namen über mehrere Zeilen.</td><td><i>Zeile
+      ...: ... kann nicht umgesetzt werden.</i></td></tr>
+   <tr><td>Die umgesetzte Zeile im festen Format ist zu lang.</td><td><i>Zeile ...: Die umgesetzte
+      Anweisung für ... passt nicht in die Spalten 7 bis 80.</i></td></tr>
+</table>
+
+<h2>Migration: von der Teildatei zur Stream-Datei</h2>
+
+<p>Die Migration schreibt Pfade in Kleinbuchstaben, relativ zu dem Verzeichnis, in dem der Compiler
+sucht.</p>
+
+<table>
+   <tr><th>Anweisung</th><th>Ergebnis</th></tr>
+   <tr><td><code>/copy QCPYSRC,CONSTS</code></td><td><code>/copy 'qcpysrc/consts.rpgleinc'</code></td></tr>
+   <tr><td><code>/COPY CONSTS</code> (Quelldatei <code>QRPGLESRC</code>)</td><td><code>/COPY
+      'qrpglesrc/consts.rpgleinc'</code></td></tr>
+   <tr><td><code>exec sql include HOSTVARS;</code></td><td><code>exec sql include
+      'qcpysrc/hostvars.sqlrpgleinc';</code></td></tr>
+   <tr><td><code>INCLUDE SRCMBR(VARS)</code> in <code>QCLSRC(START)</code></td><td><code>INCLUDE
+      SRCSTMF('vars.clleinc')</code></td></tr>
+   <tr><td><code>include srcmbr(clvars) srcfile(qcpysrc)</code> in
+      <code>QCLSRC</code></td><td><code>include srcstmf('../qcpysrc/clvars.clleinc')</code></td></tr>
+</table>
+
+<h3>RPG: /COPY und /INCLUDE</h3>
+
+<ul>
+   <li>Umgesetzt werden <code>DATEI,TEIL</code>, <code>BIB/DATEI,TEIL</code> und <code>TEIL</code> allein;
+      ohne Quelldatei sucht der Compiler in <code>QRPGLESRC</code>. Der Pfad ist relativ zum
+      Projektverzeichnis, in dem TOBi kompiliert.</li>
+   <li>Eine Bibliothek muss fehlen, <code>*LIBL</code> oder <code>*CURLIB</code> sein oder die migrierte
+      Bibliothek.</li>
+   <li>Ein Name in Hochkommas und ein Name mit <code>/</code> oder <code>.</code> ohne Komma ist schon ein
+      Pfad und bleibt.</li>
+</ul>
+
+<h3>RPG: EXEC SQL INCLUDE</h3>
+
+<p>Die Anweisung nennt nur die Teildatei; in welcher Quelldatei sie liegt, bestimmt die Migration je
+Teildatei für alle ihre <code>EXEC SQL INCLUDE</code>:</p>
+
+<ol>
+   <li><code>INCFILE</code> des Befehls im Header der Teildatei, wenn das Feature ihres Build-Tools
+      installiert und auf der Seite <i>Migration</i> der Benutzervorgaben eingeschaltet ist.
+      <code>*SRCFILE</code> zählt als keine Angabe.</li>
+   <li>Sonst die Quelldatei, die die Teildateien aller dieser Anweisungen enthält: die eigene, wenn sie
+      alle enthält, sonst die einzige andere migrierte Quelldatei, die alle enthält.</li>
+   <li>Enthalten keine oder mehrere sie alle, setzt die Migration die Anweisungen dieser Teildatei nicht
+      um: <i>Zeile ...: Die Quelldatei der Teildatei ... kann nicht bestimmt werden, ... wird nicht
+      umgestellt.</i></li>
+</ol>
+
+<p><code>SQLCA</code> und <code>SQLDA</code> bleiben unverändert.</p>
+
+<h3>RPG: Den Build aus Teildateien erhalten</h3>
+
+<p>Mit der Option <i>RPG-Direktiven der Teildateien für den Build aus Teildateien behalten</i> schreibt
+die Migration für <code>/COPY</code>, <code>/INCLUDE</code> und <code>EXEC SQL INCLUDE</code> einen
+bedingten Block:</p>
+
+<pre><code>/if defined(MBR_BUILD)
+/copy QCPYSRC,CONSTS
+/else
+/copy 'qcpysrc/consts.rpgleinc'
+/endif</code></pre>
+
+<p>Im festen Format beginnen die Zeilen in Spalte 7, und ein Kommentar ab Spalte 81 kommt in die Zeile
+von <code>/ENDIF</code>. Wie Sie den Build aus Teildateien dann aufrufen, beschreibt
+<a href="../howto/mbr_build.html">Den Build aus Teildateien nach der Migration erhalten</a>. Für CL gibt
+es keinen solchen Block.</p>
+
+<h3>CL: INCLUDE</h3>
+
+<ul>
+   <li>Umgesetzt wird <code>INCLUDE</code> mit den Parametern <code>SRCMBR</code> und, wenn angegeben,
+      <code>SRCFILE</code> auf einer Zeile. Ohne <code>SRCFILE</code> oder mit
+      <code>SRCFILE(*INCFILE)</code> liegt die Teildatei in der Quelldatei der einbindenden.</li>
+   <li>Der Pfad ist relativ zum Verzeichnis der einbindenden Datei, in dem CL sucht.</li>
+</ul>
+
+<h3>Was die Migration nicht umsetzt</h3>
+
+<table>
+   <tr><th>Fall</th><th>Warnung</th></tr>
+   <tr><td>Die Teildatei steht in einer anderen Bibliothek.</td><td><i>Zeile ...: Teildatei ... ist in einer
+      anderen Bibliothek und wird nicht umgestellt.</i></td></tr>
+   <tr><td>Die Quelldatei wird nicht migriert, oder die Teildatei wird nicht migriert, z. B. ohne
+      Quellenart.</td><td><i>Zeile ...: Teildatei ... wird nicht migriert und wird nicht
+      umgestellt.</i></td></tr>
+   <tr><td>Die Teildatei gibt es in der migrierten Quelldatei nicht.</td><td><i>Zeile ...: Teildatei ...
+      wurde nicht gefunden und wird nicht umgestellt.</i></td></tr>
+   <tr><td>Die Quelldatei einer <code>EXEC SQL INCLUDE</code>-Anweisung ist nicht eindeutig.</td><td><i>Zeile
+      ...: Die Quelldatei der Teildatei ... kann nicht bestimmt werden, ... wird nicht
+      umgestellt.</i></td></tr>
+   <tr><td>Die umgesetzte Zeile im festen Format ist zu lang.</td><td><i>Zeile ...: Die umgesetzte
+      Anweisung für ... passt nicht in die Spalten 7 bis 80.</i></td></tr>
+   <tr><td><code>INCLUDE</code> von CL mit Parametern ohne Schlüsselwort, mit weiteren Parametern oder
+      über mehrere Zeilen; eine <code>EXEC SQL</code>-Anweisung ohne erkennbaren Namen.</td><td><i>Zeile
+      ...: ... kann nicht umgesetzt werden.</i></td></tr>
+</table>
+
+<h2>Header der Build-Tools</h2>
+
+<p>Ein Header ist ein Kommentar am Anfang einer Teildatei mit dem Befehl, der sie umwandelt. Die
+Migration liest ihn für die Art des Objekts im Entwurf von <code>Rules.mk</code> und für
+<code>INCFILE</code>. Sie sucht ihn in den ersten 100 Zeilen; es gilt das erste Build-Tool, das einen
+Befehl findet, in der Reihenfolge der Tabelle.</p>
+
+<table>
+   <tr><th>Build-Tool</th><th>Befehl im Header</th></tr>
+   <tr><td>STRPREPRC</td><td>nach <code>&gt;&gt;CRTCMD&lt;&lt;</code> bis zu einem <code>;</code></td></tr>
+   <tr><td>BUILD (Scott Klement)</td><td>nach <code>*&gt;</code>, bis <code>&lt;*</code> oder zum Ende der
+      Zeile</td></tr>
+   <tr><td>COMPILE (Alan Campin)</td><td>nach <code>*_&gt;</code></td></tr>
+   <tr><td>CPLCAS (Denis Robitaille)</td><td>nach <code>*%%%</code></td></tr>
+</table>
+
+<p>Maßgeblich ist der letzte Befehl, dessen Name mit <code>CRT</code> beginnt. Endet er auf
+<code>MOD</code> oder hat er <code>OBJTYPE(*MODULE)</code>, entsteht ein Modul.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="export_wizard.html">Assistent In Bibliothek exportieren</a></li>
+   <li><a href="migration_wizard.html">Assistent In IFS-Projekt migrieren</a></li>
+   <li><a href="file_types.html">Dateiendungen und Quellentypen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

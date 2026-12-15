@@ -52,9 +52,9 @@ Terminal schließen. Deshalb ist die Befehlszeile im Terminal länger als der Bu
 abzubrechen beendet nur das Warten, nicht den Build. Läuft im Terminal noch ein Befehl des Plug-ins,
 öffnet der nächste Build ein neues Terminal.</p>
 
-<p>Ein Build-Befehl mit einem Kommentar (<code>#</code>) oder mit <code>&amp;</code> oder
-<code>|</code> am Ende läuft unverändert im Terminal, ohne Unterschale. Dann zeigt RDi danach keine
-Fehler in der <i>Fehlerliste</i>.</p>
+<p>Ein Build-Befehl mit einem Kommentar (ein Wort, das mit <code>#</code> beginnt) oder mit
+<code>&amp;</code>, <code>|</code> oder <code>\</code> am Ende läuft unverändert im Terminal, ohne
+Unterschale. Dann zeigt RDi danach keine Fehler in der <i>Fehlerliste</i>.</p>
 
 <h2>In einem Job der RSE-Verbindung</h2>
 
@@ -100,7 +100,7 @@ durch den Wert der Variablen <code>NAME</code>. Ein Beispiel:</p>
 
 <p>mit der Umgebungsvariablen</p>
 
-<pre><code>ENVCMD=CHGSYSLIBL LIB(UBMSYS) OPTION(*REMOVE)</code></pre>
+<pre><code>ENVCMD=CHGSYSLIBL LIB(MYLIB) OPTION(*REMOVE)</code></pre>
 
 <p>Die Variablen eines Projekts stehen auf seiner Eigenschaftsseite <i>IFS-Projekt &gt;
 Umgebung</i>. Vorgaben für alle Projekte stehen unter <i>Fenster &gt; Benutzervorgaben &gt; IFS

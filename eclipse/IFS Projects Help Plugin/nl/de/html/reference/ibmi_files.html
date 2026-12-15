@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Dateien auf der IBM i</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Dateien auf der IBM i</h1>
+
+<p class="shortdesc">IFS Projects legt seine Dateien im Ordner <code>.ifsprojects</code> Ihres
+Home-Verzeichnisses ab. Dazu kommen eine Datei in jedem Verzeichnis eines lokalen IFS-Projekts und die
+Dateien, die die Migration in ein neues Projekt schreibt.</p>
+
+<p>Ihr Home-Verzeichnis ist das Home-Verzeichnis Ihres Benutzerprofils. Kann das Plug-in es nicht
+lesen oder ist es leer, verwendet es <code>/home/&lt;benutzer&gt;</code> mit dem Benutzerprofil in
+Kleinbuchstaben.</p>
+
+<h2>Der Ordner .ifsprojects</h2>
+
+<table>
+   <tr><th>Ordner</th><th>Inhalt</th></tr>
+   <tr><td><code>tmp</code></td><td>Temporäre Dateien von Builds, Syntaxprüfungen, Exporten und
+      Migrationen, siehe unten, und das Skript <code>ifsprojects.sh</code>.</td></tr>
+   <tr><td><code>builds/&lt;projekt&gt;</code></td><td>Die Standardverzeichnisse lokaler IFS-Projekte.
+      Zeichen des Projektnamens außer Buchstaben, Ziffern, <code>.</code>, <code>_</code> und
+      <code>-</code> werden <code>_</code>, z. B. <code>my project#1</code> zu
+      <code>my_project_1</code>.</td></tr>
+</table>
+
+<h3>Temporäre Dateien</h3>
+
+<p>Temporäre Dateien heißen <code>ifsprojects_&lt;zeit&gt;_&lt;zufallszahl&gt;</code> mit einer
+Endung:</p>
+
+<table>
+   <tr><th>Endung</th><th>Von</th><th>Inhalt</th></tr>
+   <tr><td><code>.log</code>, <code>.rc</code>, <code>.pid</code></td><td>Build im Job der
+      RSE-Verbindung</td><td>Ausgabe, Exit-Code und Prozessnummer der Shell.</td></tr>
+   <tr><td><code>.start</code>, <code>.rc</code>, <code>.gone</code></td><td>Build im SSH-Terminal</td><td>Die
+      Markierungsdateien: <code>.start</code> schreibt die Unterschale beim Start, <code>.rc</code> mit
+      dem Exit-Code am Ende, auch nach <b>Strg+C</b> (130) und wenn das Terminal geschlossen wird (129).
+      <code>.gone</code> schreibt das Plug-in, wenn die Unterschale ohne Exit-Code verschwunden
+      ist.</td></tr>
+   <tr><td><code>.member</code></td><td>Lesen von Teildateien</td><td>Kopie einer Teildatei, z. B. einer
+      Events-Datei, für die Syntaxprüfung oder die Migration.</td></tr>
+   <tr><td><code>.export</code></td><td>Export</td><td>Inhalt einer Datei vor dem Kopieren in die
+      Teildatei.</td></tr>
+</table>
+
+<p>Jeder Job löscht seine temporären Dateien, wenn er endet, auch nach einem Fehler. Bleiben Dateien
+liegen, z. B. weil RDi beendet wurde oder die Verbindung abbrach, löscht der nächste Job, der
+<code>tmp</code> verwendet, alle <code>ifsprojects_*</code>-Dateien, die älter als 24 Stunden sind.
+<code>ifsprojects.sh</code> bleibt liegen: Die Unterschale jedes Builds im Terminal liest es. Das
+Plug-in schreibt es neu, wenn es fehlt oder sich geändert hat.</p>
+
+<h2>Im Verzeichnis eines lokalen IFS-Projekts</h2>
+
+<p>Beim Upload schreibt das Plug-in die Datei <code>.ifsprojects-deploy</code> in das Verzeichnis im
+IFS. Sie enthält eine Kennung, die auch der Arbeitsbereich speichert. Stimmen beide überein, weiß das
+Plug-in, welche Dateien es zuletzt hochgeladen hat, und kann fragen, bevor es im IFS geänderte Dateien
+ersetzt. Hat ein anderer Arbeitsbereich in das Verzeichnis hochgeladen, lädt es alle Dateien hoch. Eine
+Datei <code>.ifsprojects-deploy</code> des Projekts selbst lädt das Plug-in nie hoch und exportiert sie
+nie.</p>
+
+<p>Andere Dateien des Verzeichnisses, z. B. die Ausgabe von TOBi in <code>.logs</code>,
+<code>.evfevent</code> und <code>.deps</code>, lässt der Upload stehen. Er löscht nur Dateien, die er
+selbst hochgeladen hat und die es lokal nicht mehr gibt.</p>
+
+<h2>Events-Dateien</h2>
+
+<p>Das Plug-in liest die Events-Dateien der Compiler, schreibt aber selbst keine. Nach einem Build liest
+es die Dateien in <code>.evfevent</code> des Projektverzeichnisses, die TOBi schreibt, und nur wenn
+es dort keine neuen gibt, die Teildateien der Datei <code>EVFEVENT</code> in <code>objlib</code> oder
+<code>curlib</code>. Die Syntaxprüfung liest die Teildatei in <code>QTEMP/EVFEVENT</code> ihres Jobs.</p>
+
+<h2>Dateien der Migration</h2>
+
+<p>Außer den Stream-Dateien der Teildateien schreibt die Migration bei einem Projekt mit TOBi in jedes
+Verzeichnis mit migrierten Teildateien <code>.ibmi.json</code> und einen Entwurf von
+<code>Rules.mk</code>, dazu <code>Rules.mk</code> in das Projektverzeichnis. <code>.gitignore</code>
+schreibt sie immer.</p>
+
+<h3>.ibmi.json</h3>
+
+<pre><code>{
+    "version": "0.0.1",
+    "build": {
+        "tgtCcsid": "273"
+    }
+}</code></pre>
+
+<p><code>tgtCcsid</code> ist die CCSID der Quelldatei, bei CCSID 65535 die CCSID, die Sie auf der
+ersten Seite der Migration angegeben haben.</p>
+
+<h3>Rules.mk im Projektverzeichnis</h3>
+
+<pre><code># Rules of TOBi (The Object Builder for i), created by the migration of IFS Projects.
+# The objects are defined in the Rules.mk files of the directories.
+
+SUBDIRS = qclsrc qcpysrc qrpglesrc</code></pre>
+
+<h3>Rules.mk in den Verzeichnissen</h3>
+
+<p>Der Entwurf beginnt mit einem Kommentar, der Sie bittet, die Arten der Objekte und die Parameter
+zu prüfen, weil die Vorgaben von TOBi von den CL-Befehlen abweichen, z. B. bei <code>DBGVIEW</code> und
+<code>ACTGRP</code>. Danach folgt eine Regel je Teildatei:</p>
+
+<table>
+   <tr><th>Quellenart</th><th>Ziel</th></tr>
+   <tr><td>RPGLE, SQLRPGLE, CLLE</td><td><code>.PGM</code>, oder <code>.MODULE</code>, wenn der Header
+      ein Modul erstellt oder es eine Binderquelle mit demselben Namen gibt</td></tr>
+   <tr><td>BND</td><td><code>.SRVPGM</code>, mit dem Modul desselben Namens als Voraussetzung, z. B.
+      <code>UTILS.SRVPGM: utils.bnd UTILS.MODULE</code>; ohne ein solches Modul mit einem Hinweis, die
+      Module zu ergänzen</td></tr>
+   <tr><td>DSPF, PRTF, PF, LF</td><td><code>.FILE</code></td></tr>
+   <tr><td>CMD</td><td><code>.CMD</code></td></tr>
+   <tr><td>PNLGRP</td><td><code>.PNLGRP</code></td></tr>
+</table>
+
+<ul>
+   <li>Copybooks bekommen keine Regel. Sie sind Voraussetzungen der Regeln, die sie einbinden, mit ihrem
+      Pfad im Projekt, z. B. <code>HELLO.PGM: hello.rpgle qcpysrc/consts.rpgleinc</code>.</li>
+   <li>Für alle anderen Quellenarten, z. B. TABLE, SQL oder CLP, schreibt die Migration keine Regel,
+      sondern listet die Dateien am Ende unter <code># No rule created for:</code>.</li>
+   <li>Regeln von CL-Quellen setzen das Verzeichnis der Quelle als <code>INCDIR</code>. CL-Programme und
+      Panelgruppen bekommen die Zeile mit dem Rezept von TOBi.</li>
+   <li>Eine SQLRPGLE-Quelle mit <code>EXEC SQL INCLUDE</code> einer Stream-Datei bekommt
+      <code>DBGVIEW := *LIST</code>, weil das <code>*SOURCE</code> von TOBi dafür scheitert
+      (<code>SQL8009</code>).</li>
+   <li>Regeln von Teildateien mit <code>$</code> oder <code>#</code> im Namen stehen als Kommentar da,
+      <code>#</code> als <code>\#</code>, mit einem Hinweis: TOBi 3.4 und neuer nehmen die Zeichen an,
+      aber TOBi 3.5 baut die Ziele mit einem Rezept nicht, wenn ein Ziel mit <code>$</code> oder
+      <code>#</code> keines hat, und meldet trotzdem Erfolg. Copybooks mit diesen Zeichen können keine
+      Voraussetzung sein; ein Kommentar nennt sie.</li>
+</ul>
+
+<h3>.gitignore</h3>
+
+<pre><code># Output of TOBi (makei build)
+.logs
+.evfevent
+.deps
+.Rules.mk.build
+
+# Environment variables of Code for IBM i, e.g. the library of the build
+.env
+
+# Log directory, that IBM i Project Explorer ignores, too
+.itest
+
+# Project file of RDi (Import as Local IFS Project)
+.project</code></pre>
+
+<p>Ohne TOBi fehlt die erste Gruppe. Die Einträge stehen ohne <code>/</code> am Ende, wie IBM i Project
+Explorer sie schreibt. Eine vorhandene <code>.gitignore</code> ergänzt die Migration nur um die
+fehlenden Einträge, ohne Kommentare.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../introduction/build.html">Wie ein Build abläuft</a></li>
+   <li><a href="../introduction/upload.html">Wie lokale Projekte ins IFS kommen</a></li>
+   <li><a href="migration_wizard.html">Assistent In IFS-Projekt migrieren</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

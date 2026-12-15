@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Probleme bei Build, Upload und Syntaxprüfung</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Probleme bei Build, Upload und Syntaxprüfung</h1>
+
+<p class="shortdesc">Was Sie tun, wenn die <i>Fehlerliste</i> nach einem Build leer bleibt, wenn der
+Upload eines lokalen IFS-Projekts eine Meldung zeigt oder wenn die Syntaxprüfung nicht läuft.</p>
+
+<p>Ob ein Build im SSH-Terminal oder in einem Job der RSE-Verbindung läuft, legt <i>Fenster &gt;
+Benutzervorgaben &gt; IFS Projects</i>, <i>Build- und Kompilierbefehle ausführen</i> fest. Davon hängt
+ab, wo Meldungen erscheinen: Im SSH-Terminal zeigt das Terminal die Ausgabe, im Job der RSE-Verbindung
+die Ansicht <i>Befehlsprotokoll</i>. Hinweise, die keinen Dialog bekommen, schreibt das Plug-in in die
+Ansicht <i>Fehlerprotokoll</i> von RDi.</p>
+
+<h2>Die Fehlerliste bleibt leer</h2>
+
+<p>Nach einem Build liest das Plug-in die Events-Dateien, die die Compiler mit
+<code>OPTION(*EVENTF)</code> schreiben: zuerst die Dateien in <code>.evfevent</code> des
+Projektverzeichnisses, die TOBi schreibt, sonst die Teildateien von <code>EVFEVENT</code> in der
+Bibliothek <code>objlib</code> aus <code>iproj.json</code>, ohne sie <code>curlib</code>. Es zählen nur
+Events-Dateien, die sich seit dem Start des Befehls geändert haben. Wie das abläuft, erklärt
+<a href="../introduction/build.html">Wie ein Build abläuft</a>.</p>
+
+<table>
+   <tr><th>Symptom</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td>Im <i>Befehlsprotokoll</i> steht <i>Keine Events-Dateien gefunden. Die Objekte müssen mit
+      OPTION(*EVENTF) kompiliert werden. Geben Sie für gmake-Builds die Objektbibliothek als objlib in
+      iproj.json an.</i> Im SSH-Terminal fehlt der Hinweis; die <i>Fehlerliste</i> ändert sich
+      nicht.</td><td>Der Build hat keine Events-Datei geschrieben oder geändert:
+      <ul>
+         <li>Die Befehle kompilieren ohne <code>OPTION(*EVENTF)</code>, z. B. in einem eigenen
+            Makefile.</li>
+         <li>Ein Build mit gmake legt die Objekte in eine Bibliothek, die <code>iproj.json</code> weder als
+            <code>objlib</code> noch als <code>curlib</code> nennt.</li>
+         <li>Es gab nichts zu kompilieren, weil alle Objekte aktuell waren.</li>
+      </ul></td><td>Kompilieren Sie mit <code>OPTION(*EVENTF)</code>; TOBi tut das von sich aus. Tragen
+      Sie bei gmake die Objektbibliothek als <code>objlib</code> in <code>iproj.json</code> ein.</td></tr>
+   <tr><td>Der Build läuft im SSH-Terminal, aber die <i>Fehlerliste</i> ändert sich nie. Im
+      <i>Fehlerprotokoll</i> steht <i>The errors of the command are not shown in the Error List,
+      because it cannot be wrapped: ...</i></td><td>Der Build-Befehl lässt sich nicht in die Unterschale
+      einbetten, die das Ende des Builds meldet. Das Plug-in führt ihn deshalb unverändert aus. Das ist
+      der Fall, wenn er leer ist, ein Wort mit <code>#</code> beginnt (ein Kommentar der Shell) oder er
+      mit <code>&amp;</code>, <code>|</code> oder <code>\</code> endet.</td><td>Entfernen Sie den
+      Kommentar oder das Zeichen am Ende. Ein <code>#</code> innerhalb eines Wortes, z. B.
+      <code>LIB#1</code>, stört nicht.</td></tr>
+   <tr><td>Der Build läuft im SSH-Terminal nicht an, die <i>Fehlerliste</i> ändert sich nicht. Im
+      <i>Fehlerprotokoll</i> steht <i>The command in the terminal has not started in time, e.g. because
+      the directory does not exist: ...</i></td><td>Die Shell hat den Befehl nach 60 Sekunden noch nicht
+      gestartet, z. B. weil das Verzeichnis fehlt, in der Eingabezeile des Terminals schon Text stand
+      oder die Zeile mit <b>Strg+C</b> verworfen wurde.</td><td>Prüfen Sie das Verzeichnis des Projekts
+      und leeren Sie die Eingabezeile des Terminals. Starten Sie den Build erneut.</td></tr>
+   <tr><td>Nach einem Build im SSH-Terminal erscheint der Dialog <i>Die Fehler konnten nicht in der
+      Error List angezeigt werden: ...</i>; im <i>Befehlsprotokoll</i> steht stattdessen <i>... konnte
+      nicht gelesen werden: ...</i></td><td>Eine Events-Datei konnte nicht gelesen oder angezeigt
+      werden.</td><td>Der Text nach dem Doppelpunkt nennt die Ursache.</td></tr>
+   <tr><td>Nach <i>Abbrechen</i> in der Ansicht <i>Fortschritt</i> bleibt die <i>Fehlerliste</i>
+      leer.</td><td>Ein abgebrochener Build im Job der RSE-Verbindung zeigt keine Fehler. Im SSH-Terminal
+      beendet <i>Abbrechen</i> nur das Warten auf das Ende des Builds, nicht den Build.</td><td>Starten Sie
+      den Build erneut. Im SSH-Terminal unterbrechen Sie einen Build mit <b>Strg+C</b>.</td></tr>
+</table>
+
+<p>Ein Doppelklick auf einen Fehler eines lokalen IFS-Projekts öffnet die lokale Datei, wenn sie im
+Verzeichnis des Projekts im IFS liegt. Copybooks außerhalb davon, z. B. in einem Verzeichnis von
+<code>includePath</code>, öffnet er als Stream-Datei im IFS.</p>
+
+<h2>Abbrechen im Job der RSE-Verbindung</h2>
+
+<p><i>Abbrechen</i> in der Ansicht <i>Fortschritt</i> beendet die Shell des Builds mit allen ihren
+Prozessen und wartet bis zu 30 Sekunden. Das <i>Befehlsprotokoll</i> zeigt danach:</p>
+
+<table>
+   <tr><th>Meldung</th><th>Bedeutung</th></tr>
+   <tr><td><i>Abgebrochen.</i></td><td>Der Build ist beendet.</td></tr>
+   <tr><td><i>Abgebrochen. Der Befehl konnte nicht beendet werden und läuft eventuell auf dem Server
+      weiter.</i></td><td>Der Build lief nach 30 Sekunden noch. Das Plug-in hat den Job beendet, in dem
+      er lief; Jobs, die der Build gestartet hat, können weiterlaufen. Prüfen Sie auf der IBM i, ob
+      Jobs Ihres Benutzers noch laufen, z. B. mit <code>WRKUSRJOB</code>.</td></tr>
+</table>
+
+<h2>Meldungen beim Upload lokaler IFS-Projekte</h2>
+
+<p>Die Menüpunkte <i>Build auf IBM i</i>, <i>Syntax prüfen</i>, <i>Änderungen in das IFS
+hochladen</i> und <i>Alles in das IFS hochladen</i> laden zuerst die Änderungen hoch, siehe
+<a href="../introduction/upload.html">Wie lokale Projekte ins IFS kommen</a>. Dabei können diese
+Meldungen kommen:</p>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><i>Das Projekt ... ist nicht als IFS-Projekt eingerichtet.</i></td><td>Das Projekt ist kein
+      lokales IFS-Projekt (mehr).</td><td>Richten Sie es ein: <i>Als IFS-Projekt einrichten...</i> im
+      Kontextmenü des Projekts.</td></tr>
+   <tr><td><i>Die Verbindung ... des Projekts ... existiert nicht.</i></td><td>Die RSE-Verbindung des
+      Projekts wurde umbenannt oder gelöscht.</td><td>Wählen Sie unter <i>Projekt &gt; Eigenschaften
+      &gt; IFS-Projekt</i> eine Verbindung aus.</td></tr>
+   <tr><td><i>Die Verbindung zu ... konnte nicht hergestellt werden.</i></td><td>RDi konnte die
+      Verbindung nicht herstellen, z. B. weil die Anmeldung abgebrochen wurde.</td><td>Stellen Sie die
+      Verbindung in <i>Ferne Systeme</i> her und wiederholen Sie den Befehl.</td></tr>
+   <tr><td><i>Die Datei ... wird nicht hochgeladen, weil sie ausgeschlossen oder ignoriert
+      ist.</i></td><td>Sie haben eine Datei gebaut oder geprüft, die <code>.deployignore</code>, ohne
+      sie <code>.gitignore</code>, vom Upload ausschließt, oder die das Plug-in nie hochlädt, z. B. in
+      <code>.settings</code>.</td><td>Ändern Sie die Ausschlüsse, siehe
+      <a href="../howto/deployignore.html">Dateien vom Upload ausschließen</a>.</td></tr>
+   <tr><td><i>Die folgenden Dateien wurden seit dem letzten Upload im IFS geändert: ... Sollen sie durch
+      die lokalen Dateien ersetzt werden? Dateien, die lokal nicht mehr existieren, werden
+      gelöscht.</i></td><td>Jemand hat Dateien im Verzeichnis des Projekts im IFS geändert, z. B. mit
+      Code for IBM i. Geändert heißt: Größe oder Änderungszeit weichen vom Stand nach dem letzten
+      Upload ab.</td><td><i>Ja</i> ersetzt die Dateien durch die lokalen und löscht im IFS die Dateien,
+      die Sie lokal gelöscht haben. <i>Nein</i> bricht ab, bevor sich im IFS etwas ändert; der Build
+      oder die Prüfung läuft dann nicht.</td></tr>
+   <tr><td><i>... konnte nicht hochgeladen werden: ...</i></td><td>Der Upload ist fehlgeschlagen. Der
+      Text danach nennt die Ursache, z. B. <i>Das Verzeichnis ... konnte nicht angelegt
+      werden.</i></td><td>Beheben Sie die Ursache. Das Verzeichnis im IFS ändern Sie unter <i>Projekt
+      &gt; Eigenschaften &gt; IFS-Projekt</i>.</td></tr>
+   <tr><td><i>Die Datei iproj.json ist ungültig und kann nicht geändert werden: ...</i></td><td><code>iproj.json</code>
+      ist kein gültiges JSON. Die Meldung kommt auch, wenn ein Build oder eine Syntaxprüfung die Datei
+      nur liest.</td><td>Korrigieren Sie <code>iproj.json</code>.</td></tr>
+</table>
+
+<p>Die Frage nach geänderten Dateien kommt nur, wenn zuletzt dieser Arbeitsbereich in das Verzeichnis
+hochgeladen hat. Hat ein anderer Arbeitsbereich hochgeladen, z. B. ein zweites RDi mit demselben
+Projekt und demselben Verzeichnis im IFS, lädt das Plug-in alle Dateien ohne Frage hoch. <i>Alles in das
+IFS hochladen</i> fragt nie.</p>
+
+<h2>Meldungen der Syntaxprüfung</h2>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th><th>Abhilfe</th></tr>
+   <tr><td><i>... enthält ungesicherte Änderungen. Sollen die Änderungen vor der Syntaxprüfung gesichert
+      werden? Bei Nein wird die gesicherte Version geprüft.</i></td><td>Die Datei hat in einem Editor
+      ungesicherte Änderungen.</td><td><i>Ja</i> sichert und prüft, <i>Nein</i> prüft die gesicherte
+      Fassung, <i>Abbrechen</i> prüft nicht. Bei einem lokalen IFS-Projekt fragt die Prüfung nur nach der
+      geprüften Datei: Ungesicherte Änderungen anderer Dateien, z. B. eines Copybooks, lädt sie nicht
+      hoch. Sichern Sie diese vorher.</td></tr>
+   <tr><td><i>... konnte nicht gesichert werden.</i></td><td>Der Editor hat nach dem Sichern noch
+      ungesicherte Änderungen.</td><td>Sichern Sie die Datei im Editor und prüfen Sie erneut.</td></tr>
+   <tr><td><i>Die Datei ... gehört zu keinem IFS-Projekt.</i></td><td>Die Stream-Datei liegt in
+      keinem Verzeichnis eines IFS-Projekts. Die Prüfung braucht <code>iproj.json</code> des
+      Projekts.</td><td>Legen Sie für das Verzeichnis ein IFS-Projekt an, siehe
+      <a href="../reference/wizards.html">Assistenten</a>.</td></tr>
+   <tr><td><i>Der Editor bearbeitet weder eine Stream-Datei einer IBM i-Verbindung noch eine Datei eines
+      lokalen IFS-Projekts.</i></td><td>Die Benutzeraktion <code>ifsCheckSyntax</code> wurde in einem
+      Editor aufgerufen, dessen Datei weder eine Stream-Datei einer IBM i-Verbindung noch eine Datei
+      eines lokalen IFS-Projekts ist.</td><td>Prüfen Sie nur Dateien von IFS-Projekten und lokalen
+      IFS-Projekten.</td></tr>
+   <tr><td><i>... wurde nicht auf den Server übertragen. Die Syntaxprüfung wurde abgebrochen.</i></td><td>Bei
+      einem IFS-Projekt hat RDi die gesicherte Datei nicht innerhalb von 60 Sekunden auf die IBM i
+      übertragen.</td><td>Prüfen Sie die Verbindung und sichern Sie die Datei erneut.</td></tr>
+   <tr><td><i>Der Befehl ... ist fehlgeschlagen:</i> mit CL-Meldungen</td><td>Ein Befehl zum Einrichten
+      des Jobs ist fehlgeschlagen, z. B. ein Befehl aus <code>setIBMiEnvCmd</code> oder
+      <code>CHGCURLIB</code> für <code>curlib</code>.</td><td>Prüfen Sie <code>curlib</code>,
+      <code>preUsrlibl</code>, <code>postUsrlibl</code>, <code>setIBMiEnvCmd</code> und die
+      Umgebungsvariablen, die darin vorkommen.</td></tr>
+   <tr><td><i>Der Compiler hat keine Events-Datei erstellt.</i> mit dem Befehl und den
+      CL-Meldungen</td><td>Der Compiler ist abgebrochen, bevor er die Events-Datei schrieb.</td><td>Die
+      CL-Meldungen nennen die Ursache.</td></tr>
+   <tr><td><i>Unerwarteter Fehler: ...</i></td><td>Ein Fehler im Plug-in.</td><td>Die Ansicht
+      <i>Fehlerprotokoll</i> enthält die Einzelheiten.</td></tr>
+</table>
+
+<h2>Verzeichnisse mit $ oder #</h2>
+
+<p>make deutet <code>$</code> und <code>#</code>. Der Assistent <i>Neues IFS-Projekt</i> lehnt deshalb
+ein Verzeichnis mit diesen Zeichen ab: <i>Das Verzeichnis darf kein $ und kein # enthalten, weil make
+sie interpretiert.</i> Für ein lokales IFS-Projekt ersetzt das Plug-in im vorgeschlagenen Verzeichnis
+<code>&lt;home&gt;/.ifsprojects/builds/&lt;projekt&gt;</code> alle Zeichen des Projektnamens außer
+Buchstaben, Ziffern, <code>.</code>, <code>_</code> und <code>-</code> durch <code>_</code>. Ein
+Verzeichnis, das Sie selbst eintragen, prüft es nicht auf <code>$</code> und <code>#</code>; vermeiden
+Sie die Zeichen dort.</p>
+
+<h2>Die Gliederung findet keine Copybooks</h2>
+
+<p>Die Ansicht <i>Gliederung</i> des LPEX-Editors findet Copybooks in den Verzeichnissen von
+<code>includePath</code> aus <code>iproj.json</code> nicht. IFS Projects ändert an der Gliederung
+nichts. Builds und Syntaxprüfung finden die Copybooks, weil sie <code>includePath</code> an die
+Compiler übergeben.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="ssh_terminal.html">Probleme mit dem SSH-Terminal</a></li>
+   <li><a href="../introduction/build.html">Wie ein Build abläuft</a></li>
+   <li><a href="../introduction/upload.html">Wie lokale Projekte ins IFS kommen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

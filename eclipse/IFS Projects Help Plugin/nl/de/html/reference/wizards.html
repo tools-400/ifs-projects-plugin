@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Assistenten</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Assistenten</h1>
+
+<p class="shortdesc">Mit drei Assistenten legen Sie Projekte an: <i>Neues IFS-Projekt</i>, <i>Neues
+lokales IFS-Projekt</i> und <i>Lokales IFS-Projekt importieren</i>. Diese Seite beschreibt ihre Felder.
+Die Assistenten für Teildateien haben eigene Seiten.</p>
+
+<table>
+   <tr><th>Assistent</th><th>Legt an</th></tr>
+   <tr><td><a href="#new_ifs_project">Neues IFS-Projekt</a></td><td>Ein IFS-Projekt in <i>Ferne
+      Systeme</i> für ein Verzeichnis im IFS.</td></tr>
+   <tr><td><a href="#new_local_project">Neues lokales IFS-Projekt</a></td><td>Ein neues Projekt im
+      Arbeitsbereich, das auf der IBM i gebaut wird.</td></tr>
+   <tr><td><a href="#import_local_project">Lokales IFS-Projekt importieren</a></td><td>Ein lokales
+      IFS-Projekt aus einem vorhandenen Verzeichnis, z. B. einer Git-Arbeitskopie.</td></tr>
+   <tr><td><a href="export_wizard.html">In Bibliothek exportieren</a></td><td>Teildateien aus den
+      Dateien eines Projekts.</td></tr>
+   <tr><td><a href="migration_wizard.html">In IFS-Projekt migrieren</a></td><td>Ein IFS-Projekt aus den
+      Teildateien einer Bibliothek.</td></tr>
+</table>
+
+<h2 id="new_ifs_project">Neues IFS-Projekt</h2>
+
+<p>Sie öffnen den Assistenten in <i>Ferne Systeme</i> mit <i>Neu &gt; IFS-Projekt...</i> im
+Kontextmenü des Subsystems <i>IFS Projects</i> einer Verbindung oder eines Verzeichnisses unter
+<i>IFS-Dateien</i>. Beim Verzeichnis ist es schon eingetragen. Der Assistent hat eine Seite.</p>
+
+<table>
+   <tr><th>Feld</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td><i>Verzeichnis:</i>, <i>Durchsuchen...</i></td><td>leer oder das ausgewählte
+      Verzeichnis</td><td>Absoluter Pfad des Projektverzeichnisses im IFS, z. B.
+      <code>/home/user/git/projekt</code>, ohne <code>*</code>, <code>?</code>, <code>$</code> und
+      <code>#</code>. <i>Durchsuchen...</i> wählt es aus den Verzeichnissen der Verbindung. Verlassen
+      Sie das Feld, liest der Assistent <code>iproj.json</code> des Verzeichnisses; dafür stellt er die
+      Verbindung her.</td></tr>
+   <tr><td><i>Name:</i></td><td>Name des Verzeichnisses</td><td>Name des IFS-Projekts in <i>Ferne
+      Systeme</i>. Er folgt dem Verzeichnis, bis Sie ihn ändern, und muss in der Verbindung eindeutig
+      sein.</td></tr>
+   <tr><td><i>Verzeichnis anlegen, falls es nicht existiert</i></td><td>ein</td><td>Ohne Haken muss das
+      Verzeichnis existieren.</td></tr>
+   <tr><td colspan="3">Gruppe <i>iproj.json</i></td></tr>
+   <tr><td><i>iproj.json anlegen, falls sie nicht existiert</i></td><td>ein</td><td>Legt
+      <code>iproj.json</code> mit den folgenden Feldern an. Eine vorhandene Datei ersetzt der Assistent
+      nie.</td></tr>
+   <tr><td><i>Beschreibung:</i></td><td>leer</td><td>Wird <code>description</code>.</td></tr>
+   <tr><td><i>Build-Werkzeug:</i> <i>gmake</i>, <i>TOBi (makei)</i></td><td>das Werkzeug der
+      Standardbefehle, ab Werk <i>TOBi (makei)</i></td><td>Setzt Build- und Kompilierbefehl des
+      Werkzeugs: <code>gmake</code> und <code>gmake {filename}</code> oder <code>makei build</code> und
+      <code>makei compile -f {filename}</code>. Passen die Befehle zu keinem Werkzeug, ist keines
+      ausgewählt.</td></tr>
+   <tr><td><i>Build-Befehl:</i></td><td>der Standard-Build-Befehl der Benutzervorgaben</td><td>Wird
+      <code>buildCommand</code>.</td></tr>
+   <tr><td><i>Kompilierbefehl:</i></td><td>der Standard-Kompilierbefehl der Benutzervorgaben</td><td>Wird
+      <code>compileCommand</code>. Platzhalter siehe <a href="iproj_json.html">iproj.json und
+      Platzhalter</a>.</td></tr>
+   <tr><td><i>Repository:</i></td><td>leer</td><td>URL des Repositorys, wird
+      <code>repository</code>.</td></tr>
+</table>
+
+<p>Leere Felder schreibt der Assistent nicht in <code>iproj.json</code>. Enthält das Verzeichnis schon
+eine <code>iproj.json</code>, meldet die Seite <i>Das Verzeichnis enthält eine Datei iproj.json. Die
+Datei wird unverändert übernommen.</i> und zeigt deren Werte schreibgeschützt. Ist die Datei kein
+gültiges JSON, meldet sie <i>Das Verzeichnis enthält eine ungültige Datei iproj.json. Die Datei wird
+unverändert übernommen: ...</i></p>
+
+<p><b>Fertig stellen</b> stellt die Verbindung her, legt das Verzeichnis an, wenn es fehlt und der Haken
+gesetzt ist, und schreibt <code>iproj.json</code> mit CCSID 1208. Dann legt es im Subsystem <i>IFS
+Projects</i> einen Filter mit dem Namen des Projekts und der Filterzeichenfolge
+<code>&lt;Verzeichnis&gt;/*</code> an. Dieser Filter ist das IFS-Projekt; im Arbeitsbereich entsteht
+nichts.</p>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th></tr>
+   <tr><td><i>Geben Sie ein absolutes IFS-Verzeichnis ohne Platzhalter ein, z. B.
+      /home/user/project.</i></td><td>Das Verzeichnis beginnt nicht mit <code>/</code> oder enthält
+      <code>*</code> oder <code>?</code>.</td></tr>
+   <tr><td><i>Das Verzeichnis darf kein $ und kein # enthalten, weil make sie
+      interpretiert.</i></td><td>Das Verzeichnis enthält <code>$</code> oder <code>#</code>.</td></tr>
+   <tr><td><i>Der Name darf nicht leer sein.</i></td><td>Das Feld <i>Name:</i> ist leer.</td></tr>
+   <tr><td><i>Ein IFS-Projekt mit dem Namen ... existiert bereits.</i></td><td>Die Verbindung hat schon
+      ein IFS-Projekt mit diesem Namen.</td></tr>
+   <tr><td><i>Das Verzeichnis ... existiert nicht.</i></td><td>Das Verzeichnis fehlt, und <i>Verzeichnis
+      anlegen, falls es nicht existiert</i> ist ausgeschaltet.</td></tr>
+</table>
+
+<h2 id="new_local_project">Neues lokales IFS-Projekt</h2>
+
+<p>Sie öffnen den Assistenten mit <i>Datei &gt; Neu &gt; Projekt... &gt; IFS Projects &gt; Lokales
+IFS-Projekt</i>. Er hat zwei Seiten.</p>
+
+<p><b>Seite 1</b> ist die Seite von Eclipse für neue Projekte: <i>Projektname:</i>,
+<i>Standardposition verwenden</i> mit <i>Position:</i> und die Gruppe <i>Arbeitssets</i>. Das
+Projektverzeichnis ist die Position mit dem Projektnamen, ohne <i>Standardposition verwenden</i> die
+Position selbst.</p>
+
+<p><b>Seite 2</b> hat dieselben Felder wie die zweite Seite von <i>Lokales IFS-Projekt
+importieren</i>:</p>
+
+<table id="local_settings">
+   <tr><th>Feld</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td><i>Das Projekt auf einer IBM i bauen</i></td><td>ein</td><td>Richtet das Projekt als lokales
+      IFS-Projekt ein. Ohne Haken entsteht ein gewöhnliches Projekt; <i>Verbindung:</i> und
+      <i>Verzeichnis im IFS:</i> sind dann gesperrt.</td></tr>
+   <tr><td><i>Verbindung:</i>, <i>Neu...</i></td><td>–</td><td>Die IBM i-Verbindung, auf der das Projekt
+      gebaut wird. <i>Neu...</i> legt eine Verbindung an.</td></tr>
+   <tr><td><i>Verzeichnis im IFS:</i></td><td>leer</td><td>Verzeichnis, in das die Dateien vor jedem
+      Build hochgeladen werden: ein absoluter Pfad ohne <code>*</code> und <code>?</code>, nicht
+      <code>/</code>. Leer heißt das Verzeichnis, das die Zeile darunter nennt, z. B. <i>Leer:
+      &lt;home&gt;/.ifsprojects/builds/demo</i>. Dabei werden alle Zeichen des Projektnamens außer
+      Buchstaben, Ziffern, <code>.</code>, <code>_</code> und <code>-</code> zu <code>_</code>.</td></tr>
+   <tr><td><i>Textdateien in UTF-8 (empfohlen)</i></td><td>ein</td><td>Setzt die Codierung des Projekts
+      auf UTF-8. Die Dateien bekommen im IFS dann CCSID 1208. Eclipse speichert die Einstellung in
+      <code>.settings</code> des Projekts.</td></tr>
+   <tr><td><i>.project in .gitignore eintragen</i></td><td>ein, wenn das Verzeichnis in einer
+      Git-Arbeitskopie liegt</td><td>Trägt <code>.project</code> in <code>.gitignore</code> des
+      Projektverzeichnisses ein, siehe unten.</td></tr>
+   <tr><td colspan="3">Gruppe <i>iproj.json</i> mit denselben Feldern wie bei <a href="#new_ifs_project">Neues
+      IFS-Projekt</a>. Gibt es im Projektverzeichnis schon eine <code>iproj.json</code>, zeigt die Gruppe
+      ihre Werte schreibgeschützt.</td></tr>
+</table>
+
+<p>Eine Git-Arbeitskopie erkennt der Assistent daran, dass das Verzeichnis oder eines seiner
+übergeordneten Verzeichnisse <code>.git</code> enthält.</p>
+
+<p><b>Fertig stellen</b> legt das Projekt an und</p>
+
+<ul>
+   <li>setzt seine Codierung auf UTF-8, wenn <i>Textdateien in UTF-8</i> ausgewählt ist,</li>
+   <li>legt <code>.gitignore</code> mit einem Kommentar und der Zeile <code>.project</code> an oder
+      ergänzt die vorhandene Datei um diese Zeile, wenn ihre Regeln <code>.project</code> noch nicht
+      ausschließen,</li>
+   <li>schreibt <code>iproj.json</code>, wenn das Projekt noch keine hat,</li>
+   <li>speichert Verbindung und Verzeichnis im IFS im Arbeitsbereich, nicht in den Dateien des
+      Projekts.</li>
+</ul>
+
+<p>Hochgeladen wird erst beim ersten Build. Scheitert einer der Schritte nach dem Anlegen, bleibt das
+Projekt bestehen, und eine Warnung nennt den Fehler: <i>Das Projekt ... wurde erstellt, konnte aber
+nicht vollständig eingerichtet werden: ... Ergänzen Sie die Einstellungen in den Eigenschaften des
+Projekts.</i></p>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th></tr>
+   <tr><td><i>Wählen Sie eine IBM i-Verbindung aus oder legen Sie mit Neu eine an.</i></td><td><i>Das
+      Projekt auf einer IBM i bauen</i> ist ausgewählt, aber keine Verbindung.</td></tr>
+   <tr><td><i>Geben Sie ein absolutes IFS-Verzeichnis ohne Platzhalter ein, das nicht das
+      Stammverzeichnis ist, z. B. /home/user/builds/projekt.</i></td><td>Das Verzeichnis im IFS beginnt
+      nicht mit <code>/</code>, enthält <code>*</code> oder <code>?</code>, oder es ist
+      <code>/</code>.</td></tr>
+   <tr><td><i>Das Projekt konnte nicht erstellt werden: ...</i></td><td>Eclipse konnte das Projekt nicht
+      anlegen. Der Assistent bleibt offen.</td></tr>
+</table>
+
+<h2 id="import_local_project">Lokales IFS-Projekt importieren</h2>
+
+<p>Sie öffnen den Assistenten mit <i>Datei &gt; Importieren... &gt; IFS Projects &gt; Vorhandenes
+lokales IFS-Projekt</i> oder in <i>Ferne Systeme</i> mit <i>Als lokales IFS-Projekt
+importieren...</i> im Kontextmenü eines Verzeichnisses unter <i>Local Files</i>. Dann ist das
+Verzeichnis schon eingetragen.</p>
+
+<p><b>Seite 1</b>:</p>
+
+<table>
+   <tr><th>Feld</th><th>Standard</th><th>Inhalt</th></tr>
+   <tr><td><i>Verzeichnis:</i>, <i>Durchsuchen...</i></td><td>leer oder das ausgewählte
+      Verzeichnis</td><td>Das Verzeichnis des Projekts, z. B. eine Git-Arbeitskopie.</td></tr>
+   <tr><td><i>Name:</i></td><td>der Name aus einer vorhandenen <code>.project</code>, sonst der Name des
+      Verzeichnisses</td><td>Name des Projekts im Arbeitsbereich. Er folgt dem Verzeichnis, bis Sie ihn
+      ändern.</td></tr>
+</table>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th></tr>
+   <tr><td><i>Das Verzeichnis ... existiert nicht.</i></td><td>Das Verzeichnis gibt es nicht.</td></tr>
+   <tr><td><i>Der Name darf nicht leer sein.</i></td><td>Das Feld <i>Name:</i> ist leer.</td></tr>
+   <tr><td><i>Im Workspace gibt es bereits ein Projekt mit dem Namen ...</i></td><td>Der Arbeitsbereich hat
+      schon ein Projekt mit diesem Namen.</td></tr>
+   <tr><td>Eine englische Meldung von Eclipse, z. B. <i>... is an invalid character in resource name
+      ...</i></td><td>Der Name enthält Zeichen, die Eclipse nicht erlaubt, oder Eclipse lehnt das
+      Verzeichnis als Ort des Projekts ab.</td></tr>
+</table>
+
+<p><b>Seite 2</b> hat die <a href="#local_settings">Felder von Seite 2 bei Neues lokales
+IFS-Projekt</a>. <i>Fertig stellen</i> arbeitet ebenso. Dazu übernimmt es die Beschreibung einer
+vorhandenen <code>.project</code> des Verzeichnisses mit dem neuen Namen. Das Projekt bleibt im
+Verzeichnis; RDi kopiert nichts in den Arbeitsbereich.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../gettingstarted/first_project.html">Das erste IFS-Projekt anlegen und bauen</a></li>
+   <li><a href="../howto/local_project.html">Ein vorhandenes Projekt als lokales IFS-Projekt
+      einrichten</a></li>
+   <li><a href="properties.html">Eigenschaftsseiten</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Assistent In Bibliothek exportieren</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Assistent In Bibliothek exportieren</h1>
+
+<p class="shortdesc">Der Assistent kopiert die Quellen eines IFS-Projekts oder eines lokalen
+IFS-Projekts in Teildateien einer Bibliothek. Er hat zwei Seiten: die Einstellungen und die Vorschau.
+Den Ablauf beschreibt <a href="../howto/export.html">Ein Projekt in eine Bibliothek
+exportieren</a>.</p>
+
+<p>Sie öffnen ihn mit <i>In Bibliothek exportieren...</i> im Kontextmenü des Projekts, siehe
+<a href="menus.html">Menüpunkte</a>. Bei einem lokalen IFS-Projekt bietet RDi vorher an, ungesicherte
+Editoren zu sichern; exportiert werden die Dateien des Arbeitsbereichs.</p>
+
+<h2>Seite 1: Einstellungen</h2>
+
+<table>
+   <tr><th>Feld</th><th>Standard beim ersten Export</th><th>Inhalt</th></tr>
+   <tr><td><i>Bibliothek:</i></td><td><code>objlib</code> aus <code>iproj.json</code>, ohne sie
+      <code>curlib</code></td><td>Bibliothek der Quelldateien, nicht QTEMP. Fehlt sie, fragt der Export
+      bei <i>Weiter &gt;</i>, ob er sie anlegen soll.</td></tr>
+   <tr><td colspan="3">Gruppe <i>Quelldateien</i>, eine der drei Optionen:</td></tr>
+   <tr><td><i>Name des Verzeichnisses, sonst nach Quellenart</i></td><td>ausgewählt</td><td>Die
+      Quelldatei heißt wie das Verzeichnis der Datei, z. B. <code>qrpglesrc/hello.pgm.rpgle</code> nach
+      <code>QRPGLESRC(HELLO)</code>. Dateien im Projektverzeichnis und in Verzeichnissen, deren Name kein
+      gültiger Name einer Quelldatei ist, gehen in die Quelldatei ihrer Quellenart.</td></tr>
+   <tr><td><i>Nach Quellenart, z. B. QRPGLESRC für RPGLE</i></td><td>–</td><td>Die Standard-Quelldatei des
+      Befehls, der die Quelle umwandelt, siehe <a href="file_types.html">Dateiendungen und
+      Quellentypen</a>.</td></tr>
+   <tr><td><i>Eine Quelldatei:</i></td><td>QSOURCE</td><td>Alle Dateien in die angegebene
+      Quelldatei.</td></tr>
+   <tr><td colspan="3">Gruppe <i>Neue Quelldateien</i>, nur für Quelldateien, die der Export anlegt.
+      Vorhandene Quelldateien behalten CCSID und Satzlänge.</td></tr>
+   <tr><td><i>CCSID:</i></td><td>1141</td><td>Eine EBCDIC-CCSID mit einem Byte je Zeichen. Wählen Sie
+      sie aus der Liste oder geben Sie die Zahl ein.</td></tr>
+   <tr><td><i>Satzlänge:</i></td><td>112</td><td>Mindestsatzlänge einschließlich Folgenummer und Datum
+      (12 Zeichen), 13 bis 32766. Hat eine Datei längere Zeilen, bekommt die neue Quelldatei eine
+      größere Satzlänge.</td></tr>
+   <tr><td><i>Weitere Quellentypen:</i></td><td>leer</td><td>Endungen, die TOBi nicht als Quellentyp
+      kennt, die aber exportiert werden sollen, z. B. <code>tbl, xml</code>. Die Endung in
+      Großbuchstaben wird die Quellenart der Teildatei.</td></tr>
+   <tr><td><i>Text der Teildatei aus %TEXT</i></td><td>ein</td><td>Übernimmt den Kommentar
+      <code>%TEXT</code> am Anfang der Datei als Text der Teildatei und lässt den Kommentarblock in der
+      Teildatei weg.</td></tr>
+</table>
+
+<p>CCSID und Satzlänge des ersten Exports stehen unter <i>Fenster &gt; Benutzervorgaben &gt; IFS
+Projects &gt; Export in Bibliothek</i>. Ab dem zweiten Export zeigt die Seite die Werte des letzten
+Exports des Projekts, bei einem lokalen IFS-Projekt die der aktuellen Verbindung. Gespeichert werden sie
+bei <i>Fertig stellen</i>.</p>
+
+<p>Die Include-Anweisungen setzt der Export immer um, siehe <a href="include_conversion.html">Umsetzung
+der Include-Anweisungen</a>.</p>
+
+<table>
+   <tr><th>Meldung</th><th>Ursache</th></tr>
+   <tr><td><i>Geben Sie einen gültigen Bibliotheksnamen ein.</i></td><td>Der Name ist leer oder kein
+      gültiger Name: bis zu 10 Zeichen aus <code>A-Z</code>, <code>0-9</code>, <code>$</code>,
+      <code>#</code>, <code>@</code>, <code>_</code>, nicht mit Ziffer oder <code>_</code> am
+      Anfang.</td></tr>
+   <tr><td><i>QTEMP ist nicht möglich, weil der Export in einem eigenen Job läuft.</i></td><td>Als
+      Bibliothek ist QTEMP angegeben.</td></tr>
+   <tr><td><i>Geben Sie einen gültigen Namen der Quelldatei ein.</i></td><td>Der Name unter <i>Eine
+      Quelldatei:</i> ist ungültig.</td></tr>
+   <tr><td><i>Geben Sie eine CCSID von 1 bis 65533 ein.</i></td><td>Die CCSID ist keine Zahl in diesem
+      Bereich.</td></tr>
+   <tr><td><i>Die CCSID ... wird nicht unterstützt. ...</i></td><td>Die CCSID ist keine EBCDIC-CCSID mit
+      einem Byte je Zeichen.</td></tr>
+   <tr><td><i>Geben Sie eine Satzlänge von 13 bis 32766 ein.</i></td><td>Die Satzlänge liegt außerhalb
+      des Bereichs.</td></tr>
+   <tr><td><i>Geben Sie die weiteren Quellentypen als Namen mit bis zu 10 Zeichen (A-Z, 0-9, $, #, @, _)
+      ein, getrennt durch Kommas.</i></td><td>Ein weiterer Quellentyp ist kein gültiger Name. Kommas,
+      Semikolons und Leerzeichen trennen; ein Punkt am Anfang ist erlaubt.</td></tr>
+</table>
+
+<p><i>Weiter &gt;</i> liest die Dateien des Projekts und die Bibliothek. Die Dateien liest der
+Assistent nur beim ersten Mal; ändern Sie danach eine Datei, öffnen Sie ihn neu. Fehlt die Bibliothek,
+fragt er: <i>Die Bibliothek ... existiert nicht. Soll der Export sie anlegen?</i> Bei <i>Nein</i> bleibt
+die Seite offen. Angelegt wird die Bibliothek erst bei <i>Fertig stellen</i>.</p>
+
+<h2>Seite 2: Vorschau</h2>
+
+<p>Oben steht die Gruppe <i>Übersicht</i>:</p>
+
+<table>
+   <tr><th>Zeile</th><th>Inhalt</th></tr>
+   <tr><td><i>Dateien:</i></td><td>Wie viele Dateien exportiert werden und wie viele davon vorhandene
+      Teildateien ersetzen.</td></tr>
+   <tr><td><i>Nicht exportiert:</i></td><td>Nur wenn es sie gibt: die Dateien ohne bekannten Quellentyp
+      nach Endung, z. B. <code>mk (12), md (3)</code>, die häufigsten acht.</td></tr>
+   <tr><td><i>Includes:</i></td><td>Wie viele Include-Anweisungen umgesetzt werden.</td></tr>
+   <tr><td><i>Bibliothek:</i></td><td>Nur wenn sie angelegt wird.</td></tr>
+   <tr><td><i>Quelldateien:</i></td><td>Nur wenn welche angelegt werden: ihre Namen mit CCSID und
+      Satzlänge.</td></tr>
+</table>
+
+<p>Darunter listet eine Tabelle jede Datei mit bekanntem oder weiterem Quellentyp, außer versteckten
+Dateien und Dateien in versteckten Verzeichnissen. Spalten:</p>
+
+<table>
+   <tr><th>Spalte</th><th>Inhalt</th></tr>
+   <tr><td>Kontrollkästchen</td><td>Abgewählte Dateien werden nicht exportiert. Include-Anweisungen, die
+      auf sie zeigen, setzt der Export dann nicht um.</td></tr>
+   <tr><td><i>Datei</i></td><td>Pfad im Projekt.</td></tr>
+   <tr><td><i>Teildatei</i></td><td>Quelldatei und Teildatei, z. B. <code>QRPGLESRC(HELLO)</code>.</td></tr>
+   <tr><td><i>Art</i></td><td>Quellenart der Teildatei.</td></tr>
+   <tr><td><i>Status</i></td><td><i>Neu</i>, <i>Ersetzen</i> (die Teildatei gibt es schon), <i>Nicht
+      ausgewählt</i> oder <i>Fehler</i>.</td></tr>
+   <tr><td><i>Hinweis</i></td><td>Das erste Problem der Datei, bei mehreren mit der Anzahl der übrigen,
+      z. B. <i>... (+2)</i>. Der Tooltip der Zeile zeigt alle.</td></tr>
+</table>
+
+<p>Wählen Sie eine Datei aus, zeigt das Feld unter der Tabelle ihre Probleme, die umgesetzten
+Include-Anweisungen und den Text der Teildatei. Ein Doppelklick zeigt die Quelle, wie sie in die
+Teildatei käme: auf der Registerkarte <i>Ergebnis</i> mit Zeilennummern, auf <i>Vergleich</i> neben der
+Datei des Projekts. <i>Vergleich</i> gibt es nur, wenn der Export etwas geändert hat. <i>Suchen...</i>
+und <b>Strg+F</b> öffnen die Suche der Editoren; ersetzen können Sie nichts.</p>
+
+<p>Rechts neben der Tabelle stehen <i>Alle auswählen</i>, <i>Alle abwählen</i> und
+<i>Quellentypen...</i>. Gibt es Dateien, deren Endung wahrscheinlich ein Quellentyp ist, nennt die Seite
+sie im Meldungsbereich.</p>
+
+<h3>Probleme</h3>
+
+<p>Fehler verhindern den Export der Datei, Warnungen nicht.</p>
+
+<table>
+   <tr><th>Problem</th><th>Art</th><th>Ursache</th></tr>
+   <tr><td><i>Der Dateiname ergibt keinen gültigen Teildateinamen (bis zu 10 Zeichen vor dem ersten
+      Punkt).</i></td><td>Fehler</td><td>Der Teil vor dem ersten Punkt ist kein gültiger Name, z. B. weil
+      er länger als 10 Zeichen ist, mit einer Ziffer beginnt oder <code>-</code> enthält.</td></tr>
+   <tr><td><i>Andere Dateien werden in dieselbe Teildatei exportiert.</i></td><td>Fehler</td><td>Mehrere
+      Dateien ergeben dieselbe Teildatei, z. B. <code>hello.pgm.rpgle</code> und
+      <code>hello.rpgle</code> im selben Verzeichnis. Das gilt für alle diese Dateien.</td></tr>
+   <tr><td><i>Die Datei konnte nicht gelesen werden: ...</i></td><td>Fehler</td><td>Lesefehler.</td></tr>
+   <tr><td><i>... existiert, ist aber keine Quelldatei.</i></td><td>Fehler</td><td>Die Bibliothek hat eine
+      Datei mit dem Namen der Quelldatei, die keine Quelldatei ist.</td></tr>
+   <tr><td><i>Zeile ... hat ... Zeichen, die Quelldatei erlaubt ....</i></td><td>Fehler</td><td>Eine
+      Zeile ist länger als die Satzlänge einer vorhandenen Quelldatei ohne die 12 Zeichen für
+      Folgenummer und Datum. Tabulatoren zählen bis zur nächsten Tabulatorposition (Spalte 1, 9, 17,
+      ...).</td></tr>
+   <tr><td><i>Zeile ... enthält Zeichen, die es in CCSID ... nicht gibt.</i></td><td>Warnung</td><td>Die
+      erste Zeile mit Zeichen, die die CCSID der Quelldatei nicht hat.</td></tr>
+   <tr><td><i>Zeile ... enthält Bytes, die in der Kodierung der Datei ungültig sind, ...</i></td><td>Warnung</td><td>Die
+      Datei ist in einer anderen Kodierung geschrieben, als ihre CCSID oder ihre Codierung im
+      Arbeitsbereich sagt.</td></tr>
+   <tr><td><i>Zeile ...: ... ist keine Datei des Projekts und wird nicht umgesetzt.</i></td><td>Warnung</td><td rowspan="5">Eine
+      Include-Anweisung wird nicht umgesetzt, siehe <a href="include_conversion.html">Umsetzung der
+      Include-Anweisungen</a>.</td></tr>
+   <tr><td><i>Zeile ...: ... wird nicht exportiert und nicht umgesetzt.</i></td><td>Warnung</td></tr>
+   <tr><td><i>Zeile ...: ... kann nicht umgesetzt werden.</i></td><td>Warnung</td></tr>
+   <tr><td><i>Zeile ...: Die umgesetzte Anweisung für ... passt nicht in die Spalten 7 bis 80.</i></td><td>Warnung</td></tr>
+   <tr><td><i>Zeile ...: ... liegt in einer anderen Quelldatei, die mit INCFILE angegeben werden
+      muss.</i></td><td>Warnung</td></tr>
+</table>
+
+<p>Ist keine Datei exportierbar, meldet die Seite <i>Es wird keine Datei exportiert.</i>, und
+<i>Fertig stellen</i> ist gesperrt.</p>
+
+<h3>Dialog Weitere Quellentypen</h3>
+
+<p><i>Quellentypen...</i> öffnet eine Liste der Endungen ohne bekannten Quellentyp, mit den Spalten
+<i>Endung</i>, <i>Dateien</i> (Anzahl), <i>Beispiel</i> (die erste Datei) und <i>Hinweis</i>.
+Angekreuzt sind die weiteren Quellentypen der Einstellungen. Oben stehen die Endungen, die
+wahrscheinlich Quellentypen sind; <i>Hinweis</i> sagt, warum:</p>
+
+<ul>
+   <li><i>Quellentyp von IBM, TOBi unbekannt</i>, z. B. <code>TBL</code>,</li>
+   <li><i>Aktion von Code for IBM i (.vscode/actions.json)</i>,</li>
+   <li><i>im Quellverzeichnis ...</i>: die Datei liegt in einem Verzeichnis mit <code>.ibmi.json</code>
+      oder mit Dateien bekannter Quellentypen.</li>
+</ul>
+
+<p><i>Vorschläge auswählen</i> kreuzt diese Endungen an. Dokumente, Skripte, Einstellungen und
+Binärdateien, z. B. <code>md</code>, <code>mk</code>, <code>sh</code> oder <code>pdf</code>, schlägt
+der Dialog nie vor. <i>OK</i> ersetzt die weiteren Quellentypen, auch im Feld auf Seite 1, und
+berechnet die Vorschau neu; dabei sind wieder alle Dateien ausgewählt.</p>
+
+<h2>Fertig stellen</h2>
+
+<p><i>Fertig stellen</i> speichert die Einstellungen, schließt den Assistenten und exportiert im
+Hintergrund. Die Ansicht <i>Fortschritt</i> zeigt <i>... wird nach ... exportiert ...</i>, die Ansicht
+<i>Befehlsprotokoll</i> die Befehle:</p>
+
+<table>
+   <tr><th>Befehl</th><th>Wann</th></tr>
+   <tr><td><code>CRTLIB</code></td><td>Die Bibliothek fehlt.</td></tr>
+   <tr><td><code>CRTSRCPF</code></td><td>Für jede neue Quelldatei, mit Satzlänge und CCSID.</td></tr>
+   <tr><td><code>ADDPFM</code></td><td>Für jede neue Teildatei, mit Quellenart und Text.</td></tr>
+   <tr><td><code>CPYFRMSTMF</code></td><td>Für jede Teildatei, mit <code>MBROPT(*REPLACE)</code> und
+      <code>TABEXPN(*YES)</code>. Tabulatoren werden so zu Leerzeichen.</td></tr>
+   <tr><td><code>CHGPFM</code></td><td>Für jede ersetzte Teildatei: Quellenart und, mit
+      <code>%TEXT</code>, der Text. Ohne <code>%TEXT</code> behält sie ihren Text.</td></tr>
+</table>
+
+<p>Bevor der Export eine vorhandene Teildatei ersetzt, fragt er: <i>Die Teildatei ... existiert
+bereits. Soll sie ersetzt werden?</i> mit <i>Ja</i>, <i>Ja für alle</i>, <i>Nein</i>, <i>Nein für
+alle</i> und <i>Abbrechen</i>. <i>Abbrechen</i> und <i>Abbrechen</i> in der Ansicht <i>Fortschritt</i>
+beenden den Export vor der nächsten Datei. Am Ende meldet ein Dialog <i>Export von ... nach ...: ...
+Teildateien angelegt, ... ersetzt, ... übersprungen.</i>, bei Fehlern als Warnung mit bis zu 20
+Fehlern.</p>
+
+<h2>Siehe auch</h2>
+
+<ul>
+   <li><a href="../howto/export.html">Ein Projekt in eine Bibliothek exportieren</a></li>
+   <li><a href="file_types.html">Dateiendungen und Quellentypen</a></li>
+   <li><a href="include_conversion.html">Umsetzung der Include-Anweisungen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>
