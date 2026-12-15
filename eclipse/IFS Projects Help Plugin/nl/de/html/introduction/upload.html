@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Wie lokale Projekte ins IFS kommen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Wie lokale Projekte ins IFS kommen</h1>
+
+<p class="shortdesc">Ein lokales IFS-Projekt wird auf der IBM i gebaut. Vorher lädt IFS Projects die
+geänderten Dateien in ein Verzeichnis im IFS hoch, immer nur vom PC ins IFS, nie zurück.</p>
+
+<h2>Das Verzeichnis im IFS</h2>
+
+<p>Jedes lokale IFS-Projekt hat ein Verzeichnis im IFS, in das seine Dateien hochgeladen werden und in
+dem der Build läuft. Ohne eigene Angabe ist es
+<code>&lt;home&gt;/.ifsprojects/builds/&lt;projekt&gt;</code> im Home-Verzeichnis Ihres
+Benutzerprofils. Verbindung und Verzeichnis stellen Sie auf der Eigenschaftsseite
+<i>IFS-Projekt</i> des Projekts ein. RDi speichert diese Einstellungen im Arbeitsbereich, nicht im
+Projekt.</p>
+
+<h2>Wann hochgeladen wird</h2>
+
+<table>
+   <tr><th>Menüpunkt</th><th>Was hochgeladen wird</th></tr>
+   <tr><td><i>Build auf IBM i</i> eines Projekts</td><td>Speichert die Editoren des Projekts, wenn
+      Sie zustimmen, lädt die Änderungen hoch und baut das Projekt.</td></tr>
+   <tr><td><i>Build auf IBM i</i> einer Datei</td><td>Lädt alle Änderungen des Projekts hoch, damit
+      auch geänderte Copybooks verwendet werden, und kompiliert die Datei.</td></tr>
+   <tr><td><i>Syntax prüfen</i></td><td>Lädt die Änderungen hoch und prüft die Datei.</td></tr>
+   <tr><td><i>Änderungen in das IFS hochladen</i></td><td>Lädt neue und geänderte Dateien hoch und
+      löscht im IFS die Dateien, die Sie lokal gelöscht haben.</td></tr>
+   <tr><td><i>Alles in das IFS hochladen</i></td><td>Lädt alle Dateien hoch, auch unveränderte, und
+      überschreibt im IFS geänderte Dateien ohne Rückfrage.</td></tr>
+</table>
+
+<h2>Was nicht hochgeladen wird</h2>
+
+<ul>
+   <li>Die Dateien, die <code>.deployignore</code> im Projektverzeichnis nennt, oder, wenn es diese
+      Datei nicht gibt, <code>.gitignore</code>. Beide Dateien folgen der Syntax von Git.</li>
+   <li>Immer <code>.git</code>, <code>.deployignore</code>, <code>.gitignore</code>,
+      <code>.project</code>, <code>.settings</code> und die Ausgabeverzeichnisse von TOBi.</li>
+</ul>
+
+<p>Bauen oder prüfen Sie eine ausgeschlossene Datei, bricht IFS Projects nach dem Upload mit der
+Meldung ab, dass die Datei nicht hochgeladen wird.</p>
+
+<h2>Wenn jemand anderes im IFS geändert hat</h2>
+
+<p>IFS Projects merkt sich Größe und Änderungszeit jeder hochgeladenen Datei. Hat jemand eine Datei im
+Verzeichnis
+im IFS seit dem letzten Upload geändert, z. B. mit Code for IBM i, fragt IFS Projects, ob sie durch
+die lokale Datei ersetzt werden soll. Andere Dateien des Verzeichnisses, z. B. die Ausgabe von TOBi,
+löscht IFS Projects nie.</p>
+
+<h2>Codierung und CCSID</h2>
+
+<p>Die Dateien werden unverändert kopiert. Eine neue Stream-Datei bekommt die CCSID der Codierung der
+lokalen Datei, z. B. 1208 für UTF-8. Deshalb bieten die Assistenten <i>Textdateien in UTF-8
+(empfohlen)</i> an: Die Option setzt die Textdateicodierung des Projekts auf UTF-8. RDi speichert sie
+in <code>.settings</code> im Projektverzeichnis. Dieses Verzeichnis gehört ins Repository, damit
+jeder Klon UTF-8 verwendet.</p>
+
+<h2>Die Datei .project</h2>
+
+<p>RDi legt im Projektverzeichnis die Datei <code>.project</code> an. Ihren Namen wählen Sie beim
+Import, deshalb gehört sie nicht ins Repository. Die Option <i>.project in .gitignore eintragen</i>
+der Assistenten trägt sie in <code>.gitignore</code> ein; eine vorhandene Datei bekommt nur den
+fehlenden Eintrag. Liegt das Verzeichnis in einer Git-Arbeitskopie, ist die Option
+ausgewählt.</p>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="members.html">Von Teildateien zu Stream-Dateien und zurück</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

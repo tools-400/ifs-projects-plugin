@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Das erste IFS-Projekt anlegen und bauen</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Das erste IFS-Projekt anlegen und bauen</h1>
+
+<p class="shortdesc">In diesem Tutorial legen Sie ein IFS-Projekt mit einem RPG-Programm an, bauen
+es mit TOBi, beheben einen Fehler aus der Fehlerliste und bauen es erneut. Es dauert etwa
+15 Minuten.</p>
+
+<h2>Was Sie brauchen</h2>
+
+<ul>
+   <li>RDi mit IFS Projects und einer Verbindung zu einer IBM i in der Ansicht <i>Ferne
+      Systeme</i>.</li>
+   <li>Den laufenden SSH-Server der IBM i und eine SSH-Anmeldung, mit einem SSH-Schlüssel oder
+      Ihrem Kennwort.</li>
+   <li>TOBi. Im SSH-Terminal gibt <code>makei --version</code> die Version aus, z. B.
+      <code>TOBi version 3.5.0</code>. Findet die Shell <code>makei</code> nicht, fehlt
+      <code>/QOpenSys/pkgs/bin</code> in der Variablen <code>PATH</code>.</li>
+   <li>Das Recht, eine Bibliothek anzulegen. Sie können auch eine vorhandene Testbibliothek
+      nehmen.</li>
+</ul>
+
+<p>Die Beispiele zeigen die Verbindung <code>DEMO400</code>, den Benutzer <code>JSMITH</code> mit dem
+Home-Verzeichnis <code>/home/JSMITH</code> und die Bibliothek <code>IFSPTUT</code>. Setzen Sie Ihre
+eigenen Namen ein.</p>
+
+<h2>1. Eine Testbibliothek anlegen</h2>
+
+<p>In der Ansicht <i>Ferne Systeme</i> klicken Sie mit der rechten Maustaste auf die Verbindung
+<code>DEMO400</code> und wählen <i>SSH-Terminal öffnen</i>. Die Ansicht <i>SSH-Terminal</i> öffnet sich
+mit einem Terminal in Ihrem Home-Verzeichnis. Ohne SSH-Schlüssel fragt es nach Ihrem Kennwort.</p>
+
+<p>Geben Sie im Terminal ein:</p>
+
+<pre><code>system "CRTLIB LIB(IFSPTUT) TEXT('Tutorial IFS Projects')"</code></pre>
+
+<p>Das Terminal meldet <code>CPC2102: Library IFSPTUT created.</code> In diese Bibliothek baut TOBi
+später das Programm.</p>
+
+<h2>2. Das IFS-Projekt anlegen</h2>
+
+<ol>
+   <li>Klappen Sie in <i>Ferne Systeme</i> die Verbindung <code>DEMO400</code> auf, klicken Sie mit der
+      rechten Maustaste auf <i>IFS Projects</i> und wählen Sie <i>Neu &gt; IFS-Projekt...</i>. Der
+      Assistent <i>Neues IFS-Projekt</i> öffnet sich.</li>
+   <li>Geben Sie unter <i>Verzeichnis</i> <code>/home/JSMITH/hello</code> ein, und wählen Sie
+      <i>Verzeichnis anlegen, falls es nicht existiert</i> aus.</li>
+   <li>Unter <i>Name</i> steht <code>hello</code>, der Name des Verzeichnisses.</li>
+   <li>In der Gruppe <i>iproj.json</i> ist <i>iproj.json anlegen, falls sie nicht existiert</i>
+      ausgewählt, und unter <i>Build-Werkzeug</i> ist <i>TOBi (makei)</i> gewählt. Lassen Sie beides so,
+      und geben Sie unter <i>Beschreibung</i> <code>Mein erstes IFS-Projekt</code> ein.</li>
+   <li>Klicken Sie auf <i>Fertigstellen</i>.</li>
+</ol>
+
+<p>Unter <i>IFS Projects</i> steht jetzt das Projekt <code>hello</code>. Sein Verzeichnis enthält die
+Datei <code>iproj.json</code> mit der Beschreibung, dem Build-Befehl <code>makei build</code> und dem
+Kompilierbefehl <code>makei compile -f {filename}</code>.</p>
+
+<h2>3. Die Objektbibliothek eintragen</h2>
+
+<ol>
+   <li>Klicken Sie mit der rechten Maustaste auf <code>hello</code> und wählen Sie
+      <i>Eigenschaften</i>.</li>
+   <li>Auf der Seite <i>IFS-Projekt</i> geben Sie unter <i>objlib</i> <code>IFSPTUT</code> ein.</li>
+   <li>Klicken Sie auf <i>Anwenden und schließen</i>.</li>
+</ol>
+
+<p>Die Seite schreibt den Wert in <code>iproj.json</code>. TOBi erstellt die Objekte des Projekts
+jetzt in <code>IFSPTUT</code>.</p>
+
+<h2>4. Die Quelle und die Regeln anlegen</h2>
+
+<p>Klicken Sie mit der rechten Maustaste auf <code>hello</code> und wählen Sie <i>SSH-Terminal im
+Projektverzeichnis öffnen</i>. Kopieren Sie die folgenden Zeilen, fügen Sie sie mit Strg+V in das
+Terminal ein, und drücken Sie, falls nötig, die Eingabetaste:</p>
+
+<pre><code>mkdir qrpglesrc
+cat &gt; Rules.mk &lt;&lt;'EOF'
+SUBDIRS = qrpglesrc
+EOF
+cat &gt; qrpglesrc/Rules.mk &lt;&lt;'EOF'
+HELLO.PGM: hello.pgm.rpgle
+EOF
+cat &gt; qrpglesrc/hello.pgm.rpgle &lt;&lt;'EOF'
+**free
+dsply 'Hallo, IFS Projects!'
+*inlr = *on;
+EOF</code></pre>
+
+<p>Damit hat das Projekt drei neue Dateien:</p>
+
+<table>
+   <tr><th>Datei</th><th>Inhalt</th></tr>
+   <tr><td><code>qrpglesrc/hello.pgm.rpgle</code></td><td>Die Quelle des Programms. In Zeile 2 fehlt
+      mit Absicht das Semikolon.</td></tr>
+   <tr><td><code>qrpglesrc/Rules.mk</code></td><td>Die Regel, dass das Programm <code>HELLO</code> aus
+      <code>hello.pgm.rpgle</code> entsteht.</td></tr>
+   <tr><td><code>Rules.mk</code></td><td>Die Unterverzeichnisse, die TOBi bauen soll.</td></tr>
+</table>
+
+<p>TOBi baut nur, was die Dateien <code>Rules.mk</code> nennen. Ohne sie meldet <code>makei
+build</code> Erfolg, baut aber nichts.</p>
+
+<p>Um die Dateien in <i>Ferne Systeme</i> zu sehen, wählen Sie <code>hello</code> aus und drücken
+F5.</p>
+
+<h2>5. Das Projekt bauen</h2>
+
+<p>Klicken Sie mit der rechten Maustaste auf <code>hello</code> und wählen Sie <i>Build</i>. Das
+SSH-Terminal des Projekts zeigt, wie TOBi das Programm mit <code>CRTBNDRPG</code> umwandelt. Am Ende
+meldet es:</p>
+
+<pre><code>✕ Failed to create HELLO.PGM!
+
+Objects:             1 failed 0 succeed 1 total
+ &gt; Failed objects:    HELLO.PGM
+Build Failed!</code></pre>
+
+<p>Danach zeigt die Ansicht <i>Fehlerliste</i> die Meldungen des Compilers, darunter
+<code>RNF0637</code> zu Zeile 3: Der Compiler erwartet einen Operanden. Er merkt erst in Zeile 3,
+dass der Befehl aus Zeile 2 nicht beendet ist.</p>
+
+<h2>6. Den Fehler beheben</h2>
+
+<ol>
+   <li>Doppelklicken Sie in der <i>Fehlerliste</i> auf die Meldung <code>RNF0637</code>. Der Editor
+      öffnet <code>hello.pgm.rpgle</code> an der Zeile des Fehlers.</li>
+   <li>Setzen Sie ans Ende von Zeile 2 ein Semikolon:
+      <pre><code>dsply 'Hallo, IFS Projects!';</code></pre></li>
+   <li>Sichern Sie die Datei mit Strg+S.</li>
+</ol>
+
+<h2>7. Erneut bauen</h2>
+
+<p>Wählen Sie wieder <i>Build</i> im Kontextmenü von <code>hello</code>. Diesmal meldet das
+Terminal:</p>
+
+<pre><code>✓ HELLO.PGM was created successfully!
+
+Objects:             0 failed 1 succeed 1 total
+Build Successful!</code></pre>
+
+<p>Prüfen Sie im Terminal, dass das Programm in der Bibliothek steht:</p>
+
+<pre><code>ls /QSYS.LIB/IFSPTUT.LIB</code></pre>
+
+<p>Die Ausgabe nennt <code>HELLO.PGM</code> und <code>EVFEVENT.FILE</code>, die Datei, in die der
+Compiler seine Meldungen schreibt.</p>
+
+<h2>Ergebnis</h2>
+
+<p>Sie haben ein IFS-Projekt angelegt, mit TOBi gebaut, einen Fehler über die <i>Fehlerliste</i>
+gefunden und behoben. Genauso arbeiten Sie mit größeren Projekten: Sie bearbeiten die Dateien in RDi,
+bauen mit <i>Build</i> und springen aus der <i>Fehlerliste</i> zu den Fehlern.</p>
+
+<p>Brauchen Sie die Bibliothek nicht mehr, löschen Sie sie im Terminal mit
+<code>system "DLTLIB LIB(IFSPTUT)"</code>.</p>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="../introduction/build.html">Wie ein Build abläuft</a></li>
+   <li><a href="../introduction/projects.html">IFS-Projekte und lokale IFS-Projekte</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>KI-Agenten und Sicherheit</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>KI-Agenten und Sicherheit</h1>
+
+<p class="shortdesc">Mit dem optionalen Feature <i>IFS Projects iAgentBridge</i> kompilieren
+KI-Agenten wie Claude Code die Dateien lokaler IFS-Projekte auf der IBM i und prüfen ihre Syntax.
+Weil ein Agent damit Befehle auf der IBM i ausführen kann, braucht er zwei Freigaben.</p>
+
+<h2>Was das Feature hinzufügt</h2>
+
+<p>Das Plug-in iAgentBridge betreibt in RDi einen Server, über den KI-Agenten Funktionen von RDi als
+Werkzeuge aufrufen. Das Feature <i>IFS Projects iAgentBridge</i> fügt ihm zwei Werkzeuge hinzu:</p>
+
+<table>
+   <tr><th>Werkzeug</th><th>Funktion</th></tr>
+   <tr><td><code>ifs_projects_compile</code></td><td>wie <i>Build auf IBM i</i> einer Datei: lädt die
+      Änderungen des Projekts hoch und führt den Kompilierbefehl aus</td></tr>
+   <tr><td><code>ifs_projects_check_syntax</code></td><td>wie <i>Syntax prüfen</i>: lädt die
+      Änderungen hoch und prüft eine RPGLE- oder SQLRPGLE-Datei, ohne ein Objekt zu
+      erstellen</td></tr>
+</table>
+
+<p>Beide arbeiten nur mit lokalen IFS-Projekten und geben dem Agenten die Meldungen der Compiler
+zurück. Wie Sie einen Agenten mit RDi verbinden, beschreibt die
+<a href="https://tools-400.github.io/iagentbridge/help/">Hilfe von iAgentBridge</a>.</p>
+
+<h2>Warum es zwei Freigaben braucht</h2>
+
+<p>Ein Agent kann die Dateien eines Projekts ändern, z. B. <code>iproj.json</code> und
+<code>Rules.mk</code>, und so beliebige Befehle auf der IBM i ausführen, mit dem Benutzerprofil der
+RSE-Verbindung. Deshalb laufen die Werkzeuge nur, wenn Sie sie zweimal erlauben:</p>
+
+<ol>
+   <li>für den Arbeitsbereich in den Benutzervorgaben von iAgentBridge (ohne Freigabe aus),</li>
+   <li>für jedes Projekt in seinen Eigenschaften.</li>
+</ol>
+
+<p>Beide Einstellungen stehen im Arbeitsbereich, nicht in den Dateien des Projekts. Ein Klon eines
+Repositorys oder eine Änderung der Projektdateien gibt deshalb kein Projekt frei.
+<!-- Eclipse help shows exactly one of the two sentences: the link only works with the feature -->
+<span>Wo Sie die Freigaben erteilen, beschreibt die Seite
+<a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Benutzervorgaben:
+IFS Projects</a> in der Hilfe von iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span>
+<span>Wo Sie die Freigaben erteilen, beschreibt die Hilfe von iAgentBridge, sobald das Feature
+<i>IFS Projects iAgentBridge</i> installiert ist.<enablement>
+   <not>
+      <with variable="platform">
+         <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+      </with>
+   </not>
+</enablement></span></p>
+
+<h2>Was die Werkzeuge nicht tun</h2>
+
+<ul>
+   <li>Sie öffnen keinen Dialog. Statt zu fragen, brechen sie mit einer Meldung für den Agenten
+      ab.</li>
+   <li>Sie stellen keine Verbindung her, weil RDi dafür nach dem Kennwort fragen würde. Die
+      RSE-Verbindung des Projekts muss verbunden sein.</li>
+   <li>Sie laden die Dateien hoch, wie sie auf der Festplatte stehen. Hat eine Datei des Projekts
+      ungesicherte Änderungen in einem Editor, brechen sie ab.</li>
+   <li>Sie ersetzen keine Datei, die jemand seit dem letzten Upload im IFS geändert hat.</li>
+   <li>Sie kompilieren immer in einem Job der RSE-Verbindung, nie im SSH-Terminal, und zeigen die
+      Fehler nicht in der Ansicht <i>Fehlerliste</i>.</li>
+</ul>
+
+<p>Ein laufendes Werkzeug zeigt die Ansicht <i>Fortschritt</i>; <i>Abbrechen</i> dort beendet
+es.</p>
+
+<div class="important"><b>Wichtig:</b> Geben Sie nur Projekte frei, deren Verbindung auf ein
+Testsystem zeigt, und nur für Agenten, denen Sie vertrauen.</div>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="introduction.html">Was ist IFS Projects?</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Wie die Syntaxprüfung arbeitet</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Wie die Syntaxprüfung arbeitet</h1>
+
+<p class="shortdesc"><i>Syntax prüfen</i> lässt den Compiler eine RPGLE- oder SQLRPGLE-Datei
+prüfen, ohne ein Objekt zu erstellen, und zeigt die Fehler in der Ansicht
+<i>Fehlerliste</i>.</p>
+
+<h2>Wann Sie sie nutzen</h2>
+
+<p>Die Syntaxprüfung prüft eine einzelne Quelle und ändert keine Objekte in Ihren Bibliotheken.
+Damit prüfen Sie eine Quelle während der Arbeit, auch wenn andere Teile des Projekts noch nicht
+fertig sind. Sie
+finden <i>Syntax prüfen</i> im Kontextmenü einer RPGLE- oder SQLRPGLE-Datei eines IFS-Projekts oder
+eines lokalen IFS-Projekts.</p>
+
+<h2>Wie der Job eingerichtet wird</h2>
+
+<p>Die Datei wird in einem eigenen Job kompiliert, der wie die Build-Jobs von TOBi eingerichtet
+ist:</p>
+
+<ul>
+   <li>Das aktuelle Verzeichnis ist das Projektverzeichnis.</li>
+   <li>Die Befehle von <code>setIBMiEnvCmd</code> aus <code>iproj.json</code> laufen, und die
+      Bibliotheken von <code>curlib</code>, <code>preUsrlibl</code> und <code>postUsrlibl</code> kommen
+      in die Bibliotheksliste. Variablen wie <code>&amp;ENVCMD</code> werden durch die
+      <a href="build.html#umgebung">Umgebungsvariablen</a> des Projekts ersetzt.</li>
+   <li>Die Verzeichnisse von <code>includePath</code> sind die Include-Verzeichnisse des
+      Compilers.</li>
+</ul>
+
+<h2>Welcher Compiler läuft</h2>
+
+<table>
+   <tr><th>Quelle</th><th>Befehl</th><th>Ergebnis</th></tr>
+   <tr><td>RPGLE</td><td><code>CRTBNDRPG</code>, für <code>NOMAIN</code>-Module
+      <code>CRTRPGMOD</code>, jeweils mit <code>OPTION(*NOGEN)</code></td><td>kein Objekt</td></tr>
+   <tr><td>SQLRPGLE</td><td><code>CRTSQLRPGI</code> mit <code>OBJTYPE(*MODULE)</code></td><td>ein
+      Modul in <code>QTEMP</code>, wenn die Quelle fehlerfrei ist</td></tr>
+</table>
+
+<p>Für SQLRPGLE gibt es kein <code>*NOGEN</code>: Der Vorcompiler würde dann den RPG-Compiler
+überspringen. Deshalb entsteht ein Modul in <code>QTEMP</code> des Jobs. Copybooks werden vor dem
+Vorcompiler aufgelöst (<code>RPGPPOPT(*LVL2)</code>), sodass auch Hostvariablen aus Copybooks bekannt
+sind.</p>
+
+<h2>Was mit den Fehlern geschieht</h2>
+
+<p>Der Compiler läuft mit <code>OPTION(*EVENTF)</code>. IFS Projects liest seine Events-Datei und
+zeigt die Meldungen in der Ansicht <i>Fehlerliste</i>. Ein Doppelklick auf eine Meldung öffnet die
+Quelle oder das Copybook an der Zeile des Fehlers.</p>
+
+<h2>Ungesicherte Änderungen und lokale Projekte</h2>
+
+<ul>
+   <li>Hat die Datei im Editor ungesicherte Änderungen, fragt IFS Projects, ob sie vorher gesichert
+      werden sollen. Bei <i>Nein</i> prüft es die gesicherte Fassung.</li>
+   <li>Bei einem lokalen IFS-Projekt lädt IFS Projects zuerst die Änderungen ins IFS hoch, siehe
+      <a href="upload.html">Wie lokale Projekte ins IFS kommen</a>.</li>
+</ul>
+
+<p>Im LPEX-Editor können Sie die Syntaxprüfung auf eine Taste legen. Dazu richten Sie einmal eine
+Benutzeraktion von LPEX ein.</p>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="upload.html">Wie lokale Projekte ins IFS kommen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

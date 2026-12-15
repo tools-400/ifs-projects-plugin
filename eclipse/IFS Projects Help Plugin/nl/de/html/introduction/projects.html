@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>IFS-Projekte und lokale IFS-Projekte</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>IFS-Projekte und lokale IFS-Projekte</h1>
+
+<p class="shortdesc">IFS Projects kennt zwei Arten von Projekten: IFS-Projekte liegen im IFS der
+IBM i, lokale IFS-Projekte auf Ihrem PC. Gebaut werden beide auf der IBM i.</p>
+
+<h2>Was beide gemeinsam haben: iproj.json</h2>
+
+<p>Ein Projekt ist ein Verzeichnis mit Ihren Quelldateien. Die Datei <code>iproj.json</code> im
+Projektverzeichnis beschreibt es im Format von Code for IBM i, z. B. mit dem Build-Befehl
+(<code>buildCommand</code>), dem Kompilierbefehl (<code>compileCommand</code>) und der Bibliothek
+der Objekte (<code>objlib</code>). Beide Arten von Projekten lesen diese Datei, und die
+Eigenschaftsseite <i>IFS-Projekt</i> bearbeitet sie.</p>
+
+<p>Was von System zu System verschieden ist, z. B. die Namen von Bibliotheken, gehört nicht in
+<code>iproj.json</code>, sondern in die <a href="build.html#umgebung">Umgebungsvariablen</a> des
+Projekts. RDi speichert sie, nicht das Projektverzeichnis.</p>
+
+<h2>IFS-Projekte</h2>
+
+<p>Ein IFS-Projekt ist ein Verzeichnis im IFS. In der Ansicht <i>Ferne Systeme</i> hat jede
+IBM i-Verbindung den Eintrag <i>IFS Projects</i>, der Ihre Projekte auflistet. Jedes Projekt ist dort
+ein Filter auf sein Verzeichnis. Sie öffnen, bearbeiten und vergleichen die Dateien wie gewohnt; RDi
+speichert sie direkt im IFS.</p>
+
+<p>Das Verzeichnis eines IFS-Projekts trägt rechts oben an seinem Symbol ein kleines <i>i</i>, auch
+unter <i>IFS-Dateien</i> und in anderen Projekten. Ebenso markiert ist ein Filter unter
+<i>IFS-Dateien</i>, der das Verzeichnis auflistet. Weicht der Name des Projekts vom Namen des
+Verzeichnisses ab, folgt er in Klammern, z. B. <code>src [Mein Projekt]</code>.</p>
+
+<h2>Lokale IFS-Projekte</h2>
+
+<p>Ein lokales IFS-Projekt ist ein Projekt im Arbeitsbereich von RDi, z. B. eine
+Git-Arbeitskopie mit <code>iproj.json</code>. Es gehört zu einer IBM i-Verbindung. Vor jedem Build
+kopiert IFS Projects die geänderten Dateien in ein Verzeichnis im IFS und baut das Projekt dort,
+siehe <a href="upload.html">Wie lokale Projekte ins IFS kommen</a>. Dateien werden nur vom PC ins
+IFS kopiert, nie zurück.</p>
+
+<p>Im <i>Projektexplorer</i> und an seinem Verzeichnis unter <i>Lokale Dateien</i> trägt ein
+lokales IFS-Projekt das kleine <i>i</i> und dahinter seine RSE-Verbindung in Klammern, z. B.
+<code>demo [DEMO400]</code>. Ein geschlossenes Projekt ist nicht markiert.</p>
+
+<h2>Die Unterschiede</h2>
+
+<table>
+   <tr><th></th><th>IFS-Projekt</th><th>Lokales IFS-Projekt</th></tr>
+   <tr><td>Die Dateien liegen</td><td>im IFS der IBM i</td><td>auf Ihrem PC, z. B. in einer
+      Git-Arbeitskopie</td></tr>
+   <tr><td>Sie finden es</td><td>in der Ansicht <i>Ferne Systeme</i> unter <i>IFS Projects</i> der
+      Verbindung</td><td>im <i>Projektexplorer</i> und unter <i>Lokale Dateien</i> der Ansicht
+      <i>Ferne Systeme</i></td></tr>
+   <tr><td>Sie legen es an mit</td><td><i>Neu &gt; IFS-Projekt...</i> im Kontextmenü von <i>IFS
+      Projects</i> oder eines IFS-Verzeichnisses</td><td><i>Datei &gt; Neu &gt; Projekt... &gt; IFS
+      Projects &gt; Lokales IFS-Projekt</i> oder <i>Datei &gt; Importieren... &gt; IFS Projects &gt;
+      Vorhandenes lokales IFS-Projekt</i></td></tr>
+   <tr><td>Der Build heißt im Kontextmenü</td><td><i>Build</i></td><td><i>Build auf IBM
+      i</i></td></tr>
+   <tr><td>Der Build läuft</td><td>im Projektverzeichnis</td><td>im Verzeichnis im IFS, nachdem die
+      Änderungen hochgeladen sind</td></tr>
+   <tr><td>Die Umgebungsvariablen stehen</td><td>im Filter des IFS-Projekts</td><td>im
+      Arbeitsbereich, für die Verbindung des Projekts</td></tr>
+   <tr><td>Ein Doppelklick in der <i>Fehlerliste</i> öffnet</td><td>die Datei im IFS</td><td>die
+      lokale Datei</td></tr>
+</table>
+
+<h2>Welche Art passt?</h2>
+
+<ul>
+   <li>Liegen die Quellen schon im IFS und sollen dort bleiben, legen Sie ein IFS-Projekt an.</li>
+   <li>Liegen die Quellen in einem Git-Repository, das Sie auf Ihren PC klonen, importieren Sie den
+      Klon als lokales IFS-Projekt. Dann arbeiten Sie mit Git auf dem PC, und die IBM i bekommt bei
+      jedem Build den aktuellen Stand.</li>
+</ul>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="build.html">Wie ein Build abläuft</a></li>
+   <li><a href="upload.html">Wie lokale Projekte ins IFS kommen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

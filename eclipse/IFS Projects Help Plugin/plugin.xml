@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <!--
+     ==========================================================================
+       The help of IFS Projects: one table of contents per chapter, linked to
+       the anchors of the primary table of contents toc/toc.xml. The German
+       pages and tables of contents are in nl/de/.
+     ==========================================================================
+   -->
+
+   <extension
+         point="org.eclipse.help.toc">
+      <toc
+            file="toc/toc.xml"
+            primary="true">
+      </toc>
+      <toc
+            file="toc/toc_installation.xml">
+      </toc>
+      <toc
+            file="toc/toc_gettingstarted.xml">
+      </toc>
+      <toc
+            file="toc/toc_howto.xml">
+      </toc>
+      <toc
+            file="toc/toc_reference.xml">
+      </toc>
+      <toc
+            file="toc/toc_troubleshooting.xml">
+      </toc>
+   </extension>
+
+</plugin>

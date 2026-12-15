@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?NLS TYPE="org.eclipse.help.toc"?>
+
+<toc label="IFS Projects" topic="html/introduction/introduction.html">
+   <topic label="Einführung" href="html/introduction/introduction.html">
+      <topic label="IFS-Projekte und lokale IFS-Projekte" href="html/introduction/projects.html" />
+      <topic label="Wie ein Build abläuft" href="html/introduction/build.html" />
+      <topic label="Wie die Syntaxprüfung arbeitet" href="html/introduction/syntax_check.html" />
+      <topic label="Wie lokale Projekte ins IFS kommen" href="html/introduction/upload.html" />
+      <topic label="Von Teildateien zu Stream-Dateien und zurück" href="html/introduction/members.html" />
+      <topic label="KI-Agenten und Sicherheit" href="html/introduction/ai_agents.html" />
+      <anchor id="introduction" />
+   </topic>
+   <topic label="Installation">
+      <anchor id="installation" />
+   </topic>
+   <topic label="Erste Schritte" href="html/gettingstarted/index.html">
+      <anchor id="gettingstarted" />
+   </topic>
+   <topic label="Anleitungen">
+      <anchor id="howto" />
+   </topic>
+   <topic label="Referenz">
+      <anchor id="reference" />
+   </topic>
+   <topic label="Problembehandlung">
+      <anchor id="troubleshooting" />
+   </topic>
+</toc>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Von Teildateien zu Stream-Dateien und zurück</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Von Teildateien zu Stream-Dateien und zurück</h1>
+
+<p class="shortdesc">Die Migration kopiert Teildateien in ein neues IFS-Projekt, der Export kopiert
+die Dateien eines Projekts zurück in Teildateien. So kommen Programme aus Bibliotheken in Git und
+TOBi, und ein Change-Management-System, das mit Teildateien arbeitet, bekommt sie wieder.</p>
+
+<h2>Die beiden Richtungen</h2>
+
+<table>
+   <tr><th></th><th>Migration</th><th>Export</th></tr>
+   <tr><td>Menüpunkt</td><td><i>In IFS-Projekt migrieren...</i> im Kontextmenü einer Bibliothek
+      oder von Quelldateien in <i>Ferne Systeme</i> oder <i>Details zum fernen System</i></td><td><i>In
+      Bibliothek exportieren...</i> im Kontextmenü eines IFS-Projekts oder eines lokalen
+      IFS-Projekts</td></tr>
+   <tr><td>Von</td><td>Teildateien von Quelldateien</td><td>Stream-Dateien des Projekts, bei einem
+      lokalen IFS-Projekt aus dem Arbeitsbereich</td></tr>
+   <tr><td>Nach</td><td>Stream-Dateien eines neuen IFS-Projekts</td><td>Teildateien von
+      Quelldateien einer Bibliothek</td></tr>
+   <tr><td>Die Quelle</td><td>bleibt unverändert</td><td>bleibt unverändert</td></tr>
+   <tr><td>Wie TOBi</td><td><code>makei cvtsrcpf</code></td><td>die Umkehrung von <code>makei
+      cvtsrcpf</code></td></tr>
+</table>
+
+<h2>Wie Namen umgesetzt werden</h2>
+
+<p>Die Teildatei <code>NAME</code> der Quellenart <code>TYPE</code> in der Quelldatei
+<code>QXXXSRC</code> wird zur Stream-Datei <code>qxxxsrc/name.type</code> und umgekehrt, z. B.
+<code>QRPGLESRC(HELLO)</code> vom Typ <code>RPGLE</code> zu <code>qrpglesrc/hello.rpgle</code>. Ein
+Copybook bekommt die Endung seiner Quellenart mit <code>inc</code> dahinter, wie TOBi es empfiehlt,
+z. B. <code>qcpysrc/consts.rpgleinc</code>.</p>
+
+<h2>Include-Anweisungen</h2>
+
+<p>Teildateien binden Copybooks als Teildateien ein, Stream-Dateien als Stream-Dateien. Beide
+Richtungen setzen die Include-Anweisungen deshalb um, z. B. <code>/copy QCPYSRC,CONSTS</code> in
+<code>/copy 'qcpysrc/consts.rpgleinc'</code> und zurück. So lassen sich die Quellen nach der Migration
+aus dem IFS und nach dem Export aus den Quelldateien kompilieren. Was sich nicht umsetzen lässt, z. B.
+ein Copybook aus einer anderen Bibliothek, zeigt die Vorschau.</p>
+
+<p>Soll nach der Migration auch der bisherige Build aus Teildateien weiter funktionieren, behält die
+Migration auf Wunsch die alten Anweisungen in einem bedingten Block mit
+<code>/if defined(MBR_BUILD)</code>.</p>
+
+<h2>Was die Migration zusätzlich schreibt</h2>
+
+<p>Baut das neue Projekt mit TOBi, schreibt die Migration auch die Dateien, die TOBi braucht:
+<code>.ibmi.json</code> in jedem Verzeichnis mit der CCSID der Quelldatei, <code>Rules.mk</code> im
+Projektverzeichnis und einen Entwurf von <code>Rules.mk</code> in jedem Verzeichnis, mit einer Regel
+je Teildatei. Den Entwurf prüfen Sie danach.</p>
+
+<p>Außerdem schreibt die Migration eine <code>.gitignore</code> mit den Dateien, die nicht in ein
+Repository gehören, z. B. der Ausgabe von TOBi. Eine vorhandene <code>.gitignore</code> bekommt nur
+die fehlenden Einträge.</p>
+
+<h2>Vorschau und Rückfragen</h2>
+
+<p>Beide Assistenten zeigen vor dem Schreiben eine Vorschau: jede Datei oder Teildatei mit ihrem
+Ziel, ihrem Status und ihren Problemen. Dateien mit Fehlern werden nicht geschrieben, Warnungen
+verhindern es nicht. Ein Doppelklick zeigt das Ergebnis, bevor es geschrieben wird, auch im Vergleich
+mit der Quelle. Bevor eine vorhandene Teildatei oder Datei ersetzt wird, fragt IFS Projects nach.
+Geschrieben wird im Hintergrund; am Ende steht eine Übersicht.</p>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="ai_agents.html">KI-Agenten und Sicherheit</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

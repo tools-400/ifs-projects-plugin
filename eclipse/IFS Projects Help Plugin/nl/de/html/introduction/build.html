@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Wie ein Build abläuft</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Wie ein Build abläuft</h1>
+
+<p class="shortdesc">Ein Build läuft immer auf der IBM i: im SSH-Terminal des Projekts oder in
+einem Job der RSE-Verbindung. Danach zeigt RDi die Fehler der Compiler in der Ansicht
+<i>Fehlerliste</i>.</p>
+
+<h2>Projekt und Datei</h2>
+
+<p><i>Build</i> im Kontextmenü eines Projekts führt den Build-Befehl aus: <code>buildCommand</code>
+aus <code>iproj.json</code>, sonst den Standard-Build-Befehl der Benutzervorgaben. <i>Build</i> im
+Kontextmenü einer Datei führt den Kompilierbefehl aus: <code>compileCommand</code> aus
+<code>iproj.json</code>, sonst den Standard-Kompilierbefehl. Bei einem lokalen IFS-Projekt heißen
+beide Menüpunkte <i>Build auf IBM i</i>. Der Befehl läuft im Projektverzeichnis.</p>
+
+<table>
+   <tr><th>Build-Werkzeug</th><th>Build-Befehl</th><th>Kompilierbefehl</th></tr>
+   <tr><td>TOBi (Standard)</td><td><code>makei build</code></td><td><code>makei compile -f
+      {filename}</code></td></tr>
+   <tr><td>GNU Make</td><td><code>gmake</code></td><td><code>gmake {filename}</code></td></tr>
+</table>
+
+<p>Im Kompilierbefehl ersetzt IFS Projects die Platzhalter <code>{filename}</code> und
+<code>{files}</code> durch den Namen der Datei ohne Verzeichnis, <code>{host}</code> durch den
+Hostnamen der IBM i und <code>{usrprf}</code> durch das Benutzerprofil.</p>
+
+<div class="note"><b>Hinweis:</b> TOBi baut nur, was die Dateien <code>Rules.mk</code> des Projekts
+nennen. Fehlen sie, meldet <code>makei build</code> trotzdem Erfolg, baut aber nichts, und
+<code>makei compile -f</code> bricht ab.</div>
+
+<h2>Im SSH-Terminal</h2>
+
+<p>So läuft ein Build ohne weitere Einstellung. IFS Projects öffnet das SSH-Terminal des Projekts im
+Projektverzeichnis, und das Terminal zeigt die Ausgabe. Mit Strg+C im Terminal brechen Sie den Build
+ab.</p>
+
+<p>Damit IFS Projects erfährt, wann der Build endet, läuft der Befehl in einer Unterschale. Sie
+schreibt Markierungsdateien in das Verzeichnis für temporäre Dateien des Plug-ins
+(<code>&lt;home&gt;/.ifsprojects/tmp</code>), auch wenn Sie den Build mit Strg+C abbrechen oder das
+Terminal schließen. Deshalb ist die Befehlszeile im Terminal länger als der Build-Befehl.</p>
+
+<p>Solange IFS Projects auf das Ende wartet, zeigt die Ansicht <i>Fortschritt</i> einen Job. Ihn
+abzubrechen beendet nur das Warten, nicht den Build. Läuft im Terminal noch ein Befehl des Plug-ins,
+öffnet der nächste Build ein neues Terminal.</p>
+
+<p>Ein Build-Befehl mit einem Kommentar (<code>#</code>) oder mit <code>&amp;</code> oder
+<code>|</code> am Ende läuft unverändert im Terminal, ohne Unterschale. Dann zeigt RDi danach keine
+Fehler in der <i>Fehlerliste</i>.</p>
+
+<h2>In einem Job der RSE-Verbindung</h2>
+
+<p>Unter <i>Fenster &gt; Benutzervorgaben &gt; IFS Projects</i> stellen Sie <i>Build- und
+Kompilierbefehle ausführen</i> auf <i>In einem Job der RSE-Verbindung</i> um. Dann läuft der Build im
+Hintergrund in einem Job der Verbindung, die RDi ohnehin zur IBM i hat. Eine SSH-Anmeldung ist nicht
+nötig.</p>
+
+<ul>
+   <li>Die Ausgabe erscheint Zeile für Zeile in der Ansicht <i>Befehlsprotokoll</i>.</li>
+   <li>Bei TOBi zeigt die Ansicht <i>Fortschritt</i> das Objekt, das gerade entsteht, und die Zahl
+      der erstellten und der fehlgeschlagenen Objekte. <i>Abbrechen</i> dort beendet den Build,
+      auch laufende Compiler.</li>
+   <li>Builds desselben Projekts laufen nacheinander.</li>
+   <li>Das SSH-Terminal bleibt frei für Ihre eigene Arbeit.</li>
+</ul>
+
+<h2>Wie die Fehler in die Fehlerliste kommen</h2>
+
+<p>Nach dem Build liest IFS Projects die Events-Dateien der Compiler, die seit dem Start des Builds
+geändert wurden, und zeigt ihre Meldungen in der Ansicht <i>Fehlerliste</i>. Ein Doppelklick auf
+eine Meldung öffnet die Quelle an der Zeile des Fehlers.</p>
+
+<ul>
+   <li>Die Compiler schreiben Events-Dateien nur mit <code>OPTION(*EVENTF)</code>. TOBi setzt die
+      Option selbst.</li>
+   <li>TOBi legt die Events-Dateien im Verzeichnis <code>.evfevent</code> des Projekts ab, z. B.
+      <code>HELLO.PGM.evfevent</code>.</li>
+   <li>Findet IFS Projects dort keine, liest es die Teildateien der Datei <code>EVFEVENT</code> in der
+      Bibliothek <code>objlib</code> von <code>iproj.json</code>, ohne <code>objlib</code> in der
+      Bibliothek <code>curlib</code>. Für Builds mit GNU Make tragen Sie deshalb die Bibliothek der
+      Objekte als <code>objlib</code> ein.</li>
+</ul>
+
+<h2 id="umgebung">Umgebungsvariablen</h2>
+
+<p>Umgebungsvariablen nehmen auf, was von System zu System verschieden ist, z. B. die Namen von
+Bibliotheken. RDi speichert sie, nicht das Projektverzeichnis, und IFS Projects exportiert sie vor
+jedem Build- und Kompilierbefehl. TOBi ersetzt in <code>iproj.json</code> <code>&amp;NAME</code>
+durch den Wert der Variablen <code>NAME</code>. Ein Beispiel:</p>
+
+<pre><code>"setIBMiEnvCmd": ["&amp;ENVCMD"]</code></pre>
+
+<p>mit der Umgebungsvariablen</p>
+
+<pre><code>ENVCMD=CHGSYSLIBL LIB(UBMSYS) OPTION(*REMOVE)</code></pre>
+
+<p>Die Variablen eines Projekts stehen auf seiner Eigenschaftsseite <i>IFS-Projekt &gt;
+Umgebung</i>. Vorgaben für alle Projekte stehen unter <i>Fenster &gt; Benutzervorgaben &gt; IFS
+Projects</i>. Eine Variable des Projekts überschreibt die Vorgabe gleichen Namens.</p>
+
+<h2>Weiter</h2>
+
+<ul>
+   <li><a href="syntax_check.html">Wie die Syntaxprüfung arbeitet</a></li>
+   <li><a href="../gettingstarted/first_project.html">Das erste IFS-Projekt anlegen und
+      bauen</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>
