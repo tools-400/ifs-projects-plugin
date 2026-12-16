@@ -1,0 +1,142 @@
+{
+  "format": "iagentbridge-ui-script/1",
+  "description": "Image html/reference/assets/export_wizard_preview.png: page 2 (preview) of the wizard Export to Library of the IFS project ifspimg, with the row of qrpglesrc/hello.pgm.rpgle selected, so that the details show the converted include directive and the member text. Needs a real IBM i: the connection DEMO400 must exist and be connected, and the IBM i must have the test data of setup-ifspimg.sh (library IFSPIMG, directory /tmp/ifspimg, freshly created, because the rows follow the order of the directory). Run it in a freshly started test instance, or after the scripts in image-scripts/: they create and delete a connection DEMO400 of their own and fail, while this one exists. The script creates the IFS project ifspimg for /tmp/ifspimg, cancels the wizard and deletes the IFS project again (only its filter, the directory stays); the view Remote Systems, which it opens, stays open. The button Delete of 'Delete Confirmation' is clicked by its text, because Cancel is the default button there. The shell is 1060 x 560 pixels: at 1000 pixels the table must be scrolled.",
+  "language": "en",
+  "rendering": {
+    "swt": 4950,
+    "os": "Windows 11 10.0",
+    "dpi": 96,
+    "autoScale": "default",
+    "theme": "default",
+    "font": "Segoe UI 9"
+  },
+  "steps": [
+    {
+      "tool": "ui_expect",
+      "gone": "New IFS Project"
+    },
+    {
+      "tool": "ui_command",
+      "scope": "workbench()",
+      "id": "org.eclipse.ui.views.showView",
+      "parameters": {
+        "org.eclipse.ui.views.showView.viewId": "org.eclipse.rse.ui.view.systemView"
+      }
+    },
+    {
+      "tool": "ui_menu",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "item": [
+        "DEMO400",
+        "IFS Projects"
+      ],
+      "path": "New > IFS Project..."
+    },
+    {
+      "tool": "ui_type",
+      "scope": "shell(\"New IFS Project\").bot()",
+      "locator": "textWithLabel(\"Directory:\")",
+      "text": "/tmp/ifspimg"
+    },
+    {
+      "tool": "ui_wait",
+      "text": "The directory contains an iproj.json file",
+      "timeoutSeconds": 20
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"New IFS Project\").bot()",
+      "locator": "button(\"Finish\")"
+    },
+    {
+      "tool": "ui_wait",
+      "gone": "New IFS Project",
+      "timeoutSeconds": 30
+    },
+    {
+      "tool": "ui_select",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "values": [
+        "DEMO400 > IFS Projects > ifspimg"
+      ]
+    },
+    {
+      "tool": "ui_menu",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "item": [
+        "DEMO400",
+        "IFS Projects",
+        "ifspimg"
+      ],
+      "path": "Export to Library"
+    },
+    {
+      "tool": "ui_wait",
+      "shell": "Export to Library",
+      "timeoutSeconds": 20
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"Export to Library\").bot()",
+      "locator": "button(\"Next >\")"
+    },
+    {
+      "tool": "ui_wait",
+      "text": "Files with errors are not exported",
+      "timeoutSeconds": 30
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"Export to Library\").bot()",
+      "locator": "tableWithLabel(\"2 directives are converted\")",
+      "row": "qrpglesrc/hello.pgm.rpgle"
+    },
+    {
+      "tool": "ui_screenshot",
+      "scope": "shell(\"Export to Library\").bot()",
+      "file": "../../html/reference/assets/export_wizard_preview.png",
+      "width": 1060,
+      "height": 560,
+      "titleBar": "active",
+      "titleBarColor": "#EEF4F9"
+    },
+    {
+      "tool": "ui_key",
+      "scope": "shell(\"Export to Library\").bot()",
+      "keys": "ESC"
+    },
+    {
+      "tool": "ui_expect",
+      "gone": "Export to Library"
+    },
+    {
+      "tool": "ui_select",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "values": [
+        "DEMO400 > IFS Projects > ifspimg"
+      ]
+    },
+    {
+      "tool": "ui_command",
+      "scope": "workbench()",
+      "id": "org.eclipse.ui.edit.delete"
+    },
+    {
+      "tool": "ui_wait",
+      "shell": "Delete Confirmation"
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"Delete Confirmation\").bot()",
+      "locator": "button(\"Delete\")"
+    },
+    {
+      "tool": "ui_expect",
+      "gone": "Delete Confirmation"
+    }
+  ]
+}

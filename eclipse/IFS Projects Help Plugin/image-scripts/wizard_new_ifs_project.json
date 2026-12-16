@@ -1,0 +1,28 @@
+{
+  "format": "iagentbridge-ui-script/1",
+  "description": "Image html/reference/assets/wizard_new_ifs_project.png: the wizard New IFS Project, opened with New > IFS Project... on the subsystem IFS Projects of a new IBM i connection DEMO400 (host name not verified, no sign-on), with an empty directory and the default values of iproj.json. The directory stays empty, because leaving the field would connect to read iproj.json. The script opens the view Remote Systems and leaves it open. The wizard is cancelled; at the end the script deletes the connection again. The button Delete of 'Delete Confirmation' is clicked by its text, because Cancel is the default button there. The shell is 620 x 520 pixels: at 470 pixels height the group iproj.json is cut off. It fails, while a connection DEMO400 exists, e.g. the one that the scripts in gfd400/ need: restart the test instance (it clears its workspace) or delete that connection first.",
+  "language": "en",
+  "rendering": {"swt":4950,"os":"Windows 11 10.0","dpi":96,"autoScale":"default","theme":"default","font":"Segoe UI 9"},
+  "steps": [
+    {"tool":"ui_expect","gone":"New IFS Project"},
+    {"tool":"ui_command","scope":"workbench()","id":"org.eclipse.ui.views.showView","parameters":{"org.eclipse.ui.views.showView.viewId":"org.eclipse.rse.ui.view.systemView"}},
+    {"tool":"ui_click","scope":"viewById(\"org.eclipse.rse.ui.view.systemView\").bot()","locator":"tree()","item":["New Connection","IBM i ..."],"double":true},
+    {"tool":"ui_wait","shell":"New Connection"},
+    {"tool":"ui_type","scope":"shell(\"New Connection\").bot()","locator":"comboBoxWithLabel(\"Host name:\")","text":"DEMO400"},
+    {"tool":"ui_type","scope":"shell(\"New Connection\").bot()","locator":"textWithLabel(\"Connection name:\")","text":"DEMO400"},
+    {"tool":"ui_check","scope":"shell(\"New Connection\").bot()","locator":"checkBox(\"Verify host name\")","checked":false},
+    {"tool":"ui_click","scope":"shell(\"New Connection\").bot()","locator":"button(\"Next >\")"},
+    {"tool":"ui_key","scope":"shell(\"New Connection\").bot()","keys":"ENTER"},
+    {"tool":"ui_wait","gone":"New Connection"},
+    {"tool":"ui_menu","scope":"viewById(\"org.eclipse.rse.ui.view.systemView\").bot()","locator":"tree()","item":["DEMO400","IFS Projects"],"path":"New > IFS Project..."},
+    {"tool":"ui_expect","scope":"shell(\"New IFS Project\").bot()","locator":"textWithLabel(\"New IFS Project\")","value":"Creates an IFS filter for a project directory of connection DEMO400."},
+    {"tool":"ui_screenshot","scope":"shell(\"New IFS Project\").bot()","file":"../html/reference/assets/wizard_new_ifs_project.png","width":620,"height":520,"titleBar":"active","titleBarColor":"#EEF4F9"},
+    {"tool":"ui_key","scope":"shell(\"New IFS Project\").bot()","keys":"ESC"},
+    {"tool":"ui_expect","gone":"New IFS Project"},
+    {"tool":"ui_select","scope":"viewById(\"org.eclipse.rse.ui.view.systemView\").bot()","locator":"tree()","values":["DEMO400"]},
+    {"tool":"ui_command","scope":"workbench()","id":"org.eclipse.ui.edit.delete"},
+    {"tool":"ui_wait","shell":"Delete Confirmation"},
+    {"tool":"ui_click","scope":"shell(\"Delete Confirmation\").bot()","locator":"button(\"Delete\")"},
+    {"tool":"ui_expect","gone":"Delete Confirmation"}
+  ]
+}

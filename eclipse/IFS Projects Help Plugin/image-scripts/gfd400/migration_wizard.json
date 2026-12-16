@@ -1,0 +1,170 @@
+{
+  "format": "iagentbridge-ui-script/1",
+  "description": "Images html/reference/assets/migration_wizard_source_files.png, migration_wizard_preview.png and migration_wizard_project.png: the three pages of the wizard Migrate to IFS Project, opened on the library IFSPIMG. Page 2 shows the member QRPGLESRC(ORDERS) selected, so that the details show a missing copybook, a converted include directive and the member text. Page 3 shows the proposed directory in the home directory of the user. Needs a real IBM i: the connection DEMO400 must exist and be connected, and the IBM i must have the test data of setup-ifspimg.sh (library IFSPIMG). Run it in a freshly started test instance, or after the scripts in image-scripts/: they create and delete a connection DEMO400 of their own and fail, while this one exists. The script creates the library filter IFSPIMG, cancels the wizard on page 3 and deletes the filter again; the view Remote Systems, which it opens, stays open. The button Delete of 'Delete Confirmation' is clicked by its text, because Cancel is the default button there. The shells are 760 x 480 (page 1), 1000 x 480 (page 2) and 760 x 520 pixels (page 3: at 480 pixels the group iproj.json is cut off).",
+  "language": "en",
+  "rendering": {
+    "swt": 4950,
+    "os": "Windows 11 10.0",
+    "dpi": 96,
+    "autoScale": "default",
+    "theme": "default",
+    "font": "Segoe UI 9"
+  },
+  "steps": [
+    {
+      "tool": "ui_expect",
+      "gone": "Migrate to IFS Project"
+    },
+    {
+      "tool": "ui_command",
+      "scope": "workbench()",
+      "id": "org.eclipse.ui.views.showView",
+      "parameters": {
+        "org.eclipse.ui.views.showView.viewId": "org.eclipse.rse.ui.view.systemView"
+      }
+    },
+    {
+      "tool": "ui_menu",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "item": [
+        "DEMO400",
+        "Objects"
+      ],
+      "path": "New > Library Filter"
+    },
+    {
+      "tool": "ui_type",
+      "scope": "shell(\"New Library Filter\").bot()",
+      "locator": "comboBoxWithLabel(\"Library:\")",
+      "text": "IFSPIMG"
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"New Library Filter\").bot()",
+      "locator": "button(\"Next >\")"
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"New Library Filter\").bot()",
+      "locator": "button(\"Finish\")"
+    },
+    {
+      "tool": "ui_wait",
+      "gone": "New Library Filter"
+    },
+    {
+      "tool": "ui_select",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "values": [
+        "DEMO400 > Objects > IFSPIMG > IFSPIMG.*lib.prod"
+      ]
+    },
+    {
+      "tool": "ui_menu",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "item": [
+        "DEMO400",
+        "Objects",
+        "IFSPIMG",
+        "IFSPIMG.*lib.prod"
+      ],
+      "path": "Migrate to IFS Project..."
+    },
+    {
+      "tool": "ui_wait",
+      "shell": "Migrate to IFS Project",
+      "timeoutSeconds": 30
+    },
+    {
+      "tool": "ui_screenshot",
+      "scope": "shell(\"Migrate to IFS Project\").bot()",
+      "file": "../../html/reference/assets/migration_wizard_source_files.png",
+      "width": 760,
+      "height": 480,
+      "titleBar": "active",
+      "titleBarColor": "#EEF4F9"
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"Migrate to IFS Project\").bot()",
+      "locator": "button(\"Next >\")"
+    },
+    {
+      "tool": "ui_wait",
+      "text": "Members with errors are not migrated",
+      "timeoutSeconds": 30
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"Migrate to IFS Project\").bot()",
+      "locator": "tableWithLabel(\"4 of 4 members are migrated, 2 include directives are converted.\")",
+      "row": "QRPGLESRC(ORDERS)"
+    },
+    {
+      "tool": "ui_screenshot",
+      "scope": "shell(\"Migrate to IFS Project\").bot()",
+      "file": "../../html/reference/assets/migration_wizard_preview.png",
+      "width": 1000,
+      "height": 480,
+      "titleBar": "active",
+      "titleBarColor": "#EEF4F9"
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"Migrate to IFS Project\").bot()",
+      "locator": "button(\"Next >\")"
+    },
+    {
+      "tool": "ui_wait",
+      "text": "Enter the new IFS project",
+      "timeoutSeconds": 20
+    },
+    {
+      "tool": "ui_screenshot",
+      "scope": "shell(\"Migrate to IFS Project\").bot()",
+      "file": "../../html/reference/assets/migration_wizard_project.png",
+      "width": 760,
+      "height": 520,
+      "titleBar": "active",
+      "titleBarColor": "#EEF4F9"
+    },
+    {
+      "tool": "ui_key",
+      "scope": "shell(\"Migrate to IFS Project\").bot()",
+      "keys": "ESC"
+    },
+    {
+      "tool": "ui_expect",
+      "gone": "Migrate to IFS Project"
+    },
+    {
+      "tool": "ui_select",
+      "scope": "viewById(\"org.eclipse.rse.ui.view.systemView\").bot()",
+      "locator": "tree()",
+      "values": [
+        "DEMO400 > Objects > IFSPIMG"
+      ]
+    },
+    {
+      "tool": "ui_command",
+      "scope": "workbench()",
+      "id": "org.eclipse.ui.edit.delete"
+    },
+    {
+      "tool": "ui_wait",
+      "shell": "Delete Confirmation"
+    },
+    {
+      "tool": "ui_click",
+      "scope": "shell(\"Delete Confirmation\").bot()",
+      "locator": "button(\"Delete\")"
+    },
+    {
+      "tool": "ui_expect",
+      "gone": "Delete Confirmation"
+    }
+  ]
+}

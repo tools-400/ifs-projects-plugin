@@ -1,0 +1,27 @@
+{
+  "format": "iagentbridge-ui-script/1",
+  "description": "Image html/reference/assets/wizard_new_local_project.png: page 2 of the wizard New Local IFS Project for a project 'demo' with its defaults and a new IBM i connection DEMO400 (host name not verified, no sign-on), created with the button New... of the page. The script opens the view Remote Systems and leaves it open. The wizard is cancelled, so no project is created; at the end the script deletes the connection again. The button Delete of 'Delete Confirmation' is clicked by its text, because Cancel is the default button there. The shell is 620 x 640 pixels: at 600 pixels height the group iproj.json is cut off. It fails, while a connection DEMO400 exists, e.g. the one that the scripts in gfd400/ need: restart the test instance (it clears its workspace) or delete that connection first.",
+  "language": "en",
+  "rendering": {"swt":4950,"os":"Windows 11 10.0","dpi":96,"autoScale":"default","theme":"default","font":"Segoe UI 9"},
+  "steps": [
+    {"tool":"ui_expect","gone":"New Local IFS Project"},
+    {"tool":"ui_command","scope":"workbench()","id":"org.eclipse.ui.newWizard","parameters":{"newWizardId":"de.tools400.ifsprojects.newWizards.localIfsProject"}},
+    {"tool":"ui_type","scope":"shell(\"New Local IFS Project\").bot()","locator":"textWithLabel(\"Project name:\")","text":"demo"},
+    {"tool":"ui_click","scope":"shell(\"New Local IFS Project\").bot()","locator":"button(\"Next >\")"},
+    {"tool":"ui_click","scope":"shell(\"New Local IFS Project\").bot()","locator":"button(\"New...\")"},
+    {"tool":"ui_type","scope":"shell(\"New Connection\").bot()","locator":"comboBoxWithLabel(\"Host name:\")","text":"DEMO400"},
+    {"tool":"ui_type","scope":"shell(\"New Connection\").bot()","locator":"textWithLabel(\"Connection name:\")","text":"DEMO400"},
+    {"tool":"ui_check","scope":"shell(\"New Connection\").bot()","locator":"checkBox(\"Verify host name\")","checked":false},
+    {"tool":"ui_click","scope":"shell(\"New Connection\").bot()","locator":"button(\"Next >\")"},
+    {"tool":"ui_key","scope":"shell(\"New Connection\").bot()","keys":"ENTER"},
+    {"tool":"ui_expect","scope":"shell(\"New Local IFS Project\").bot()","locator":"comboBoxWithLabel(\"Connection:\")","value":"DEMO400"},
+    {"tool":"ui_screenshot","scope":"shell(\"New Local IFS Project\").bot()","file":"../html/reference/assets/wizard_new_local_project.png","width":620,"height":640,"titleBar":"active","titleBarColor":"#EEF4F9"},
+    {"tool":"ui_key","scope":"shell(\"New Local IFS Project\").bot()","keys":"ESC"},
+    {"tool":"ui_expect","gone":"New Local IFS Project"},
+    {"tool":"ui_command","scope":"workbench()","id":"org.eclipse.ui.views.showView","parameters":{"org.eclipse.ui.views.showView.viewId":"org.eclipse.rse.ui.view.systemView"}},
+    {"tool":"ui_select","scope":"viewById(\"org.eclipse.rse.ui.view.systemView\").bot()","locator":"tree()","values":["DEMO400"]},
+    {"tool":"ui_command","scope":"workbench()","id":"org.eclipse.ui.edit.delete"},
+    {"tool":"ui_click","scope":"shell(\"Delete Confirmation\").bot()","locator":"button(\"Delete\")"},
+    {"tool":"ui_expect","gone":"Delete Confirmation"}
+  ]
+}
