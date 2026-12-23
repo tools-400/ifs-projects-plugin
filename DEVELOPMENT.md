@@ -47,6 +47,9 @@ installation [README.md](README.md), for plug-ins that add a build tool [EXTENDI
     editor is opened: `SecurityException: setContextClassLoader`, then `NoClassDefFoundError`,
     and the Java perspective does not open. Auto-start of single bundles is not enough, LSP4E
     loads several of them. RDi itself does not allow the security manager.
+  * `-Djavax.net.ssl.trustStoreType=Windows-ROOT` and `-Djavax.net.ssl.trustStore=NONE`, as in
+    `RDi.ini`: the test instance trusts the certificates of Windows. Without them a secure connection
+    to an IBM i with a certificate of a company fails: `PKIX path building failed`.
 * Unit tests: the fragments `eclipse/IFS Projects JUnit` (core plug-in),
   `eclipse/IFS Projects STRPREPRC JUnit`, `eclipse/IFS Projects BUILD JUnit`,
   `eclipse/IFS Projects COMPILE JUnit` and `eclipse/IFS Projects CPLCAS JUnit` (the plug-ins of the
