@@ -20,14 +20,46 @@
     </listAttribute>
     <booleanAttribute key="org.eclipse.jdt.launching.ATTR_ATTR_USE_ARGFILE" value="false"/>
     <stringAttribute key="org.eclipse.jdt.launching.JRE_CONTAINER" value="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-11"/>
-    <stringAttribute key="org.eclipse.jdt.launching.PROGRAM_ARGUMENTS" value="-os ${target.os} -ws ${target.ws} -arch ${target.arch} -nl de -consoleLog"/>
+    <stringAttribute key="org.eclipse.jdt.launching.PROGRAM_ARGUMENTS" value="-os ${target.os} -ws ${target.ws} -arch ${target.arch} -nl de -consoleLog -pluginCustomization &quot;${workspace_loc:/IFS Projects Launches (RDi 9.8)/plugin_customization.ini}&quot;"/>
     <stringAttribute key="org.eclipse.jdt.launching.SOURCE_PATH_PROVIDER" value="org.eclipse.pde.ui.workbenchClasspathProvider"/>
-    <stringAttribute key="org.eclipse.jdt.launching.VM_ARGUMENTS" value="-Dorg.eclipse.swt.graphics.Resource.reportNonDisposed=true"/>
+    <stringAttribute key="org.eclipse.jdt.launching.VM_ARGUMENTS" value="-Dorg.eclipse.swt.graphics.Resource.reportNonDisposed=true -Diagentbridge.port=39598 -Diagentbridge.uiTools=true -Diagentbridge.serverName=rdi098test"/>
     <booleanAttribute key="pde.generated.config" value="false"/>
     <stringAttribute key="pde.version" value="3.3"/>
     <stringAttribute key="product" value="com.ibm.rational.developer.ibmi.product.ide"/>
     <setAttribute key="selected_target_bundles">
         <setEntry value="RDi@default:default"/>
+        <setEntry value="biz.isphere.adapter@default:default"/>
+        <setEntry value="biz.isphere.antcontrib@default:default"/>
+        <setEntry value="biz.isphere.base.help@default:default"/>
+        <setEntry value="biz.isphere.base@default:default"/>
+        <setEntry value="biz.isphere.common.libraries@default:default"/>
+        <setEntry value="biz.isphere.core.help@default:default"/>
+        <setEntry value="biz.isphere.core@default:default"/>
+        <setEntry value="biz.isphere.ide@default:default"/>
+        <setEntry value="biz.isphere.joblogexplorer.help@default:default"/>
+        <setEntry value="biz.isphere.joblogexplorer.rse@default:default"/>
+        <setEntry value="biz.isphere.joblogexplorer@default:default"/>
+        <setEntry value="biz.isphere.jobtraceexplorer.core@default:default"/>
+        <setEntry value="biz.isphere.jobtraceexplorer.help@default:default"/>
+        <setEntry value="biz.isphere.jobtraceexplorer.rse@default:default"/>
+        <setEntry value="biz.isphere.journalexplorer.base@default:default"/>
+        <setEntry value="biz.isphere.journalexplorer.core@default:default"/>
+        <setEntry value="biz.isphere.journalexplorer.help@default:default"/>
+        <setEntry value="biz.isphere.journalexplorer.rse@default:default"/>
+        <setEntry value="biz.isphere.lpex.comments.help@default:default"/>
+        <setEntry value="biz.isphere.lpex.comments@default:default"/>
+        <setEntry value="biz.isphere.lpex.tasks.help@default:default"/>
+        <setEntry value="biz.isphere.lpex.tasks@default:default"/>
+        <setEntry value="biz.isphere.messagesubsystem.help@default:default"/>
+        <setEntry value="biz.isphere.messagesubsystem.rse@default:default"/>
+        <setEntry value="biz.isphere.messagesubsystem@default:default"/>
+        <setEntry value="biz.isphere.rse@default:default"/>
+        <setEntry value="biz.isphere.strpreprc.help@default:default"/>
+        <setEntry value="biz.isphere.strpreprc@default:default"/>
+        <setEntry value="biz.isphere.tn5250j.base@default:default"/>
+        <setEntry value="biz.isphere.tn5250j.core@default:default"/>
+        <setEntry value="biz.isphere.tn5250j.help@default:default"/>
+        <setEntry value="biz.isphere.tn5250j.rse@default:default"/>
         <setEntry value="com.collabnet.subversion.merge@default:default"/>
         <setEntry value="com.google.gson@default:default"/>
         <setEntry value="com.ibm.cic.licensing.common.core@default:default"/>
@@ -270,6 +302,15 @@
         <setEntry value="de.taskforce.cmoneng.eclipse@default:default"/>
         <setEntry value="de.taskforce.cmoneng.rse@default:default"/>
         <setEntry value="de.taskforce.cmoneng@default:default"/>
+        <setEntry value="de.tools400.iagentbridge.core.plugin@default:default"/>
+        <setEntry value="de.tools400.iagentbridge.help@default:default"/>
+        <setEntry value="de.tools400.iagentbridge.ui.plugin@default:default"/>
+        <setEntry value="de.tools400.lpex.irpgformatter.core.plugin@default:default"/>
+        <setEntry value="de.tools400.lpex.menuextension.plugin@default:default"/>
+        <setEntry value="de.tools400.rpgunit.cmone@default:default"/>
+        <setEntry value="de.tools400.rpgunit.core.help@default:default"/>
+        <setEntry value="de.tools400.rpgunit.core@default:default"/>
+        <setEntry value="de.tools400.rpgunit.isphere@default:default"/>
         <setEntry value="jakarta.el@default:default"/>
         <setEntry value="jakarta.servlet-api@default:default"/>
         <setEntry value="jakarta.servlet.jsp@default:default"/>
@@ -317,6 +358,7 @@
         <setEntry value="org.apiguardian@default:default"/>
         <setEntry value="org.bouncycastle.bcpg@default:default"/>
         <setEntry value="org.bouncycastle.bcprov@default:default"/>
+        <setEntry value="org.eclipse.albireo.core@default:default"/>
         <setEntry value="org.eclipse.ant.core.nl1@default:false"/>
         <setEntry value="org.eclipse.ant.core@default:default"/>
         <setEntry value="org.eclipse.ant.launching.nl1@default:false"/>
@@ -863,38 +905,6 @@
         <setEntry value="org.w3c.dom.svg@default:default"/>
     </setAttribute>
     <setAttribute key="selected_workspace_bundles">
-        <setEntry value="biz.isphere.adapter@default:default"/>
-        <setEntry value="biz.isphere.antcontrib@default:default"/>
-        <setEntry value="biz.isphere.base.help@default:default"/>
-        <setEntry value="biz.isphere.base@default:default"/>
-        <setEntry value="biz.isphere.common.libraries@default:default"/>
-        <setEntry value="biz.isphere.core.help@default:default"/>
-        <setEntry value="biz.isphere.core@default:default"/>
-        <setEntry value="biz.isphere.ide@default:default"/>
-        <setEntry value="biz.isphere.joblogexplorer.help@default:default"/>
-        <setEntry value="biz.isphere.joblogexplorer.rse@default:default"/>
-        <setEntry value="biz.isphere.joblogexplorer@default:default"/>
-        <setEntry value="biz.isphere.jobtraceexplorer.core@default:default"/>
-        <setEntry value="biz.isphere.jobtraceexplorer.help@default:default"/>
-        <setEntry value="biz.isphere.jobtraceexplorer.rse@default:default"/>
-        <setEntry value="biz.isphere.journalexplorer.base@default:default"/>
-        <setEntry value="biz.isphere.journalexplorer.core@default:default"/>
-        <setEntry value="biz.isphere.journalexplorer.help@default:default"/>
-        <setEntry value="biz.isphere.journalexplorer.rse@default:default"/>
-        <setEntry value="biz.isphere.lpex.comments.help@default:default"/>
-        <setEntry value="biz.isphere.lpex.comments@default:default"/>
-        <setEntry value="biz.isphere.lpex.tasks.help@default:default"/>
-        <setEntry value="biz.isphere.lpex.tasks@default:default"/>
-        <setEntry value="biz.isphere.messagesubsystem.help@default:default"/>
-        <setEntry value="biz.isphere.messagesubsystem.rse@default:default"/>
-        <setEntry value="biz.isphere.messagesubsystem@default:default"/>
-        <setEntry value="biz.isphere.rse@default:default"/>
-        <setEntry value="biz.isphere.strpreprc.help@default:default"/>
-        <setEntry value="biz.isphere.strpreprc@default:default"/>
-        <setEntry value="biz.isphere.tn5250j.base@default:default"/>
-        <setEntry value="biz.isphere.tn5250j.core@default:default"/>
-        <setEntry value="biz.isphere.tn5250j.help@default:default"/>
-        <setEntry value="biz.isphere.tn5250j.rse@default:default"/>
         <setEntry value="de.tools400.ifsprojects.buildcmd.junit@default:false"/>
         <setEntry value="de.tools400.ifsprojects.buildcmd.plugin@default:default"/>
         <setEntry value="de.tools400.ifsprojects.compile.junit@default:false"/>
@@ -903,17 +913,11 @@
         <setEntry value="de.tools400.ifsprojects.cplcas.junit@default:false"/>
         <setEntry value="de.tools400.ifsprojects.cplcas.plugin@default:default"/>
         <setEntry value="de.tools400.ifsprojects.help@default:default"/>
+        <setEntry value="de.tools400.ifsprojects.iagentbridge.help@default:default"/>
+        <setEntry value="de.tools400.ifsprojects.iagentbridge.plugin@default:default"/>
         <setEntry value="de.tools400.ifsprojects.junit@default:false"/>
         <setEntry value="de.tools400.ifsprojects.strpreprc.junit@default:false"/>
         <setEntry value="de.tools400.ifsprojects.strpreprc.plugin@default:default"/>
-        <setEntry value="de.tools400.lpex.irpgformatter.core.plugin@default:default"/>
-        <setEntry value="de.tools400.lpex.menuextension.plugin@default:default"/>
-        <setEntry value="de.tools400.rpgunit.cmone@default:default"/>
-        <setEntry value="de.tools400.rpgunit.core.help@default:default"/>
-        <setEntry value="de.tools400.rpgunit.core@default:default"/>
-        <setEntry value="de.tools400.rpgunit.isphere@default:default"/>
-        <setEntry value="de.tools400.rpgunit.spooledfileviewer@default:default"/>
-        <setEntry value="org.eclipse.albireo.core@default:default"/>
     </setAttribute>
     <booleanAttribute key="show_selected_only" value="false"/>
     <booleanAttribute key="tracing" value="false"/>

@@ -20,17 +20,24 @@ installation [README.md](README.md), for plug-ins that add a build tool [EXTENDI
   an update site category of its own, so that selecting the category *IFS Projects* does not
   require iAgentBridge. They require the projects `iAgentBridge Core Plugin` and `iAgentBridge Help
   Plugin` (1.1.0 or later) of the repository `iagentbridge-plugin` in the workspace or in the
-  target platform, and they run with the launch configurations of iAgentBridge, which contain the
-  bundles of IFS Projects; those of IFS Projects do not contain iAgentBridge. A new project has to
-  be added to `build.projects` of `build/IFS Projects Build/build/build.properties` and to the
-  launch configurations (a plug-in of `IFS Projects iAgentBridge Feature` to those of
-  iAgentBridge), a new feature also to `site.xml` of the update site.
+  target platform. The launch configurations of IFS Projects and those of iAgentBridge contain them.
+  A new project has to be added to `build.projects` of
+  `build/IFS Projects Build/build/build.properties` and to the launch configurations of IFS Projects
+  and of iAgentBridge, a new feature also to `site.xml` of the update site.
 * Java 8 byte code, so that the plug-in runs in RDi 9.6.
-* Launch configurations for RDi 9.8 and 9.9 (German and English): one project per RDi version,
-  `eclipse/IFS Projects Launches (RDi 9.8)` and `eclipse/IFS Projects Launches (RDi 9.9)`, because
-  the selected bundles and the VM arguments depend on the version. Import only the project of the
-  running RDi version, then *Run Configurations* does not show the configurations of the other
-  version (closed projects are filtered, too). VM arguments of the 9.9 configurations:
+* Launch configurations for RDi 9.6, 9.8 and 9.9 (German and English): one project per RDi version,
+  `eclipse/IFS Projects Launches (RDi 9.6)`, `(RDi 9.8)` and `(RDi 9.9)`, because the selected
+  bundles and the VM arguments depend on the version. Import only the project of the running RDi
+  version, then *Run Configurations* does not show the configurations of the other versions (closed
+  projects are filtered, too). Only the plug-ins of IFS Projects come from the workspace. Those of
+  iAgentBridge, iSphere, iRPGFormatter and iRPGUnit come from the target platform, also when their
+  projects are open: a build of them does not change a running test instance. Select only plug-ins,
+  that are installed in that RDi version. The configurations contain iAgentBridge with its UI tools
+  (`-Diagentbridge.uiTools=true`), so that Claude Code can test a change in the test instance, and
+  set `-Diagentbridge.port=39596`, `39598` or `39599`. Every plug-in has ports of its own, so that
+  test instances of different plug-ins run at the same time. `plugin_customization.ini` turns off
+  the search of iSphere for updates, whose dialog would block the UI tools. VM arguments of the 9.9
+  configurations:
   * `-Dcom.ibm.cic.licensing.p2.home.dir=C:\ProgramData`: without it the license check of the
     IBM i connection fails (RDi 9.8 has it in `config.ini`).
   * `-Declipse.bundle.setTCCL=false`: PDE adds `-Djava.security.manager=allow` on Java 17 and
