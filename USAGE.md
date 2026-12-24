@@ -71,7 +71,7 @@ shell of their own. This requires the special authority *SECADM.
 ## IFS projects
 
 An IFS project is a directory in the IFS with your source files. In the *Remote Systems* view,
-each IBM i connection has the entry *IFS Projects*, which lists your projects. You open, edit and
+each IBM i connection has the subsystem *IFS Projects*, which lists your projects. You open, edit and
 compare their files as usual.
 
 The directory of an IFS project is marked with a small *i* at the top right of its icon, under
