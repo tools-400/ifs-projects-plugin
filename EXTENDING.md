@@ -1,7 +1,7 @@
 # Extending IFS Projects
 
-How to write a plug-in that adds a build tool to IFS Projects. For the use of the plug-in, see
-[USAGE.md](USAGE.md), for its internals [DEVELOPMENT.md](DEVELOPMENT.md).
+How to write a plug-in that adds a build tool to IFS Projects. For the use of the plug-in, see the
+[help](https://tools-400.github.io/ifs-projects/help/), for its internals [DEVELOPMENT.md](DEVELOPMENT.md).
 
 An extension plug-in is an ordinary Eclipse plug-in, that requires
 `de.tools400.ifsprojects.core.plugin` and contributes to one of its extension points. It is shipped

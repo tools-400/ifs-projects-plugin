@@ -34,7 +34,7 @@ Further information about IFS Projects is available on the [IFS Projects Web Sit
 * The SSH server of the IBM i is running (`STRTCPSVR SERVER(*SSHD)`). It is needed for the
   terminal and for builds in the terminal.
 * TOBi or GNU Make, installed from the open source packages of the IBM i.
-* Recommended: bash as login shell, see [Command history](USAGE.md#command-history).
+* Recommended: bash as login shell, see [Setting Up the SSH Server and bash](https://tools-400.github.io/ifs-projects/help/html/installation/ssh_server.html).
 
 ## Installation
 
@@ -50,7 +50,7 @@ RDi: *Help > Help Contents > IFS Projects*.
 The update site also offers the parsers of the headers, that build tools write into source members:
 *IFS Projects STRPREPRC Headers* for `STRPREPRC`, *IFS Projects BUILD Headers* for the `BUILD`
 command of Scott Klement, *IFS Projects COMPILE Headers* for the `COMPILE` command of Alan Campin
-and *IFS Projects CPLCAS Headers* for the `CPLCAS` command of Denis Robitaille, see [Migration to an IFS project](USAGE.md#migration-to-an-ifs-project). Install the one of your
+and *IFS Projects CPLCAS Headers* for the `CPLCAS` command of Denis Robitaille, see [Migrating Source Files to an IFS Project](https://tools-400.github.io/ifs-projects/help/html/howto/migration.html). Install the one of your
 build tool, if your members have such headers. A build tool with another header can be added by a
 plug-in of its own, see [EXTENDING.md](EXTENDING.md).
 
@@ -62,9 +62,8 @@ need them.
 
 ## Usage
 
-[USAGE.md](USAGE.md) describes how to work with the plug-in: a quick start, the SSH terminal, IFS
-projects and local IFS projects, the export to a library, the migration to an IFS project, AI
-agents and the preferences.
+How to use IFS Projects is described in the [help](https://tools-400.github.io/ifs-projects/help/): an introduction,
+tutorials for the first steps, guides, a reference and troubleshooting.
 
 ## For developers
 

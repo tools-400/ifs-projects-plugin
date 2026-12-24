@@ -1,6 +1,6 @@
 # IFS Projects – Developer notes
 
-How the plug-in works and how it is built. For its use, see [USAGE.md](USAGE.md), for its
+How the plug-in works and how it is built. For its use, see the [help](https://tools-400.github.io/ifs-projects/help/), for its
 installation [README.md](README.md), for plug-ins that add a build tool [EXTENDING.md](EXTENDING.md).
 
 ## Setup
