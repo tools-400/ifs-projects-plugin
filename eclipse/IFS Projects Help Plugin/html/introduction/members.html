@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>From Members to Stream Files and Back</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>From Members to Stream Files and Back</h1>
+
+<p class="shortdesc">The migration copies members into a new IFS project, the export copies the files
+of a project back into members. This brings programs from libraries to Git and TOBi, and gives them
+back to a change management system that works with members.</p>
+
+<h2>The Two Directions</h2>
+
+<table>
+   <tr><th></th><th>Migration</th><th>Export</th></tr>
+   <tr><td>Menu item</td><td><i>Migrate to IFS Project...</i> in the context menu of a library or of
+      source files in <i>Remote Systems</i> or <i>Remote System Details</i></td><td><i>Export to
+      Library...</i> in the context menu of an IFS project or a local IFS project</td></tr>
+   <tr><td>From</td><td>Members of source files</td><td>Stream files of the project, for a local IFS
+      project from the workspace</td></tr>
+   <tr><td>To</td><td>Stream files of a new IFS project</td><td>Members of source files in a
+      library</td></tr>
+   <tr><td>The source</td><td>is not changed</td><td>is not changed</td></tr>
+   <tr><td>Like TOBi</td><td><code>makei cvtsrcpf</code></td><td>the reverse of <code>makei
+      cvtsrcpf</code></td></tr>
+</table>
+
+<h2>How Names Are Converted</h2>
+
+<p>The member <code>NAME</code> of the source type <code>TYPE</code> in the source file
+<code>QXXXSRC</code> becomes the stream file <code>qxxxsrc/name.type</code> and vice versa, e.g.
+<code>QRPGLESRC(HELLO)</code> of type <code>RPGLE</code> becomes <code>qrpglesrc/hello.rpgle</code>. A
+copy book gets the extension of its source type followed by <code>inc</code>, as TOBi recommends,
+e.g. <code>qcpysrc/consts.rpgleinc</code>.</p>
+
+<h2>Include Directives</h2>
+
+<p>Members include copy books as members, stream files include them as stream files. Therefore both
+directions convert the include directives, e.g. <code>/copy QCPYSRC,CONSTS</code> to
+<code>/copy 'qcpysrc/consts.rpgleinc'</code> and back. This way, the sources compile from the IFS
+after the migration and from the source files after the export. The preview shows what cannot be
+converted, e.g. a copy book of another library.</p>
+
+<p>If the previous member build has to keep working after the migration, the migration optionally keeps
+the old directives in a conditional block with
+<code>/if defined(MBR_BUILD)</code>.</p>
+
+<h2>What the Migration Writes in Addition</h2>
+
+<p>If the new project is built with TOBi, the migration also writes the files that TOBi needs:
+<code>.ibmi.json</code> in each directory with the CCSID of the source file, <code>Rules.mk</code> in
+the project directory and a draft of <code>Rules.mk</code> in each directory, with one rule for each
+object that the migration recognizes. Check the draft afterwards.</p>
+
+<p>The migration also writes a <code>.gitignore</code> with the files that do not belong in a
+repository, e.g. the output of TOBi. An existing <code>.gitignore</code> only gets the missing
+entries.</p>
+
+<h2>Preview and Questions</h2>
+
+<p>Both wizards show a preview before they write: each file or member with its target, its status and
+its problems. Files with errors are not written, warnings do not prevent it. A double-click shows the
+result before it is written, also in comparison with the source. Before an existing member or file is
+replaced, IFS Projects asks you. The files are written in the background; a summary is shown at the
+end.</p>
+
+<h2>Next</h2>
+
+<ul>
+   <li><a href="ai_agents.html">AI Agents and Security</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Problems with Build, Upload and Syntax Check</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Problems with Build, Upload and Syntax Check</h1>
+
+<p class="shortdesc">What to do if the <i>Error List</i> stays empty after a build, if the
+upload of a local IFS project shows a message or if the syntax check does not run.</p>
+
+<p>Whether a build runs in the SSH terminal or in a job of the RSE connection is set under <i>Window &gt;
+Preferences &gt; IFS Projects</i>, <i>Run build and compile commands</i>. This determines where
+messages appear: In the SSH terminal, the terminal shows the output, in the job of the RSE connection
+the <i>Commands Log</i> view does. The plug-in writes hints that get no dialog to the
+<i>Error Log</i> view of RDi.</p>
+
+<h2>The Error List Stays Empty</h2>
+
+<p>After a build, the plug-in reads the events files that the compilers write with
+<code>OPTION(*EVENTF)</code>: first the files in <code>.evfevent</code> of the
+project directory, which TOBi writes, otherwise the members of <code>EVFEVENT</code> in the
+library <code>objlib</code> from <code>iproj.json</code>, without it <code>curlib</code>. Only
+events files that have changed since the start of the command count. For the details, see
+<a href="../introduction/build.html">How a Build Works</a>.</p>
+
+<table>
+   <tr><th>Symptom</th><th>Cause</th><th>Remedy</th></tr>
+   <tr><td>The <i>Commands Log</i> shows <i>No events files found. The objects must be compiled with
+      OPTION(*EVENTF). For gmake builds, specify the object library as objlib in
+      iproj.json.</i> In the SSH terminal, there is no such hint; the <i>Error List</i> does not
+      change.</td><td>The build has not written or changed an events file:
+      <ul>
+         <li>The commands compile without <code>OPTION(*EVENTF)</code>, e.g. in a makefile of your
+            own.</li>
+         <li>A build with gmake puts the objects into a library that <code>iproj.json</code> names neither
+            as <code>objlib</code> nor as <code>curlib</code>.</li>
+         <li>There was nothing to compile, because all objects were up to date.</li>
+      </ul></td><td>Compile with <code>OPTION(*EVENTF)</code>; TOBi does so by default. For gmake,
+      enter the object library as <code>objlib</code> in <code>iproj.json</code>.</td></tr>
+   <tr><td>The build runs in the SSH terminal, but the <i>Error List</i> never changes. The
+      <i>Error Log</i> shows <i>The errors of the command are not shown in the Error List,
+      because it cannot be wrapped: ...</i></td><td>The build command cannot be embedded into the
+      subshell that reports the end of the build. That is why the plug-in runs it unchanged. This is
+      the case if it is empty, if a word starts with <code>#</code> (a comment of the shell) or if it
+      ends with <code>&amp;</code>, <code>|</code> or <code>\</code>.</td><td>Remove the
+      comment or the character at the end. A <code>#</code> within a word, e.g.
+      <code>LIB#1</code>, does no harm.</td></tr>
+   <tr><td>The build does not start in the SSH terminal, the <i>Error List</i> does not change. The
+      <i>Error Log</i> shows <i>The command in the terminal has not started in time, e.g. because
+      the directory does not exist: ...</i></td><td>The shell has not started the command after 60
+      seconds, e.g. because the directory is missing, because there already was text on the input line of
+      the terminal or because the line was discarded with <b>Ctrl+C</b>.</td><td>Check the directory of
+      the project and clear the input line of the terminal. Start the build again.</td></tr>
+   <tr><td>After a build in the SSH terminal, the dialog <i>The errors could not be shown in the
+      Error List: ...</i> appears; the <i>Commands Log</i> shows <i>Could not read ...:
+      ...</i> instead</td><td>An events file could not be read or
+      shown.</td><td>The text after the colon names the cause.</td></tr>
+   <tr><td>After <i>Cancel</i> in the <i>Progress</i> view, the <i>Error List</i> stays
+      empty.</td><td>A canceled build in the job of the RSE connection shows no errors. In the SSH
+      terminal, <i>Cancel</i> only stops waiting for the end of the build, not the build.</td><td>Start
+      the build again. In the SSH terminal, stop a build with <b>Ctrl+C</b>.</td></tr>
+</table>
+
+<p>A double-click on an error of a local IFS project opens the local file if it is in the
+directory of the project in the IFS. It opens copy books outside of it, e.g. in a directory of
+<code>includePath</code>, as stream files in the IFS.</p>
+
+<h2>Canceling in the Job of the RSE Connection</h2>
+
+<p><i>Cancel</i> in the <i>Progress</i> view ends the shell of the build with all its
+processes and waits up to 30 seconds. The <i>Commands Log</i> then shows:</p>
+
+<table>
+   <tr><th>Message</th><th>Meaning</th></tr>
+   <tr><td><i>Canceled.</i></td><td>The build has ended.</td></tr>
+   <tr><td><i>Canceled. The command could not be stopped and may still be running on the
+      server.</i></td><td>The build was still running after 30 seconds. The plug-in has ended the job in
+      which it ran; jobs that the build has started may still be running. On the IBM i, check whether
+      jobs of your user are still running, e.g. with <code>WRKUSRJOB</code>.</td></tr>
+</table>
+
+<h2>Messages during the Upload of Local IFS Projects</h2>
+
+<p>The menu items <i>Build on IBM i</i>, <i>Check Syntax</i>, <i>Upload Changes to
+IFS</i> and <i>Upload All to IFS</i> upload the changes first, see
+<a href="../introduction/upload.html">How Local Projects Get into the IFS</a>. These
+messages can appear:</p>
+
+<table>
+   <tr><th>Message</th><th>Cause</th><th>Remedy</th></tr>
+   <tr><td><i>Project ... is not configured as IFS project.</i></td><td>The project is not a
+      local IFS project (any more).</td><td>Configure it: <i>Configure as IFS Project...</i> in the
+      context menu of the project.</td></tr>
+   <tr><td><i>Connection ... of project ... does not exist.</i></td><td>The RSE connection of the
+      project has been renamed or deleted.</td><td>Select a connection under <i>Project &gt; Properties
+      &gt; IFS Project</i>.</td></tr>
+   <tr><td><i>Could not connect to ....</i></td><td>RDi could not establish the connection, e.g. because the sign-on was canceled.</td><td>Connect it in <i>Remote Systems</i> and repeat the command.</td></tr>
+   <tr><td><i>File ... is not uploaded, because it is excluded or
+      ignored.</i></td><td>You have built or checked a file that <code>.deployignore</code>, without
+      it <code>.gitignore</code>, excludes from the upload, or that the plug-in never uploads, e.g. in
+      <code>.settings</code>.</td><td>Change the exclusions, see
+      <a href="../howto/deployignore.html">Excluding Files from the Upload</a>.</td></tr>
+   <tr><td><i>The following files have been changed in the IFS since the last upload: ... Do you want to
+      overwrite them with the local files? Files, that do not exist locally any more, are
+      deleted.</i></td><td>Someone has changed files in the directory of the project in the IFS, e.g. with
+      Code for IBM i. Changed means: The size or the modification time differs from the state after the
+      last upload.</td><td><i>Yes</i> replaces the files with the local ones and deletes in the IFS the
+      files that you have deleted locally. <i>No</i> stops before anything changes in the IFS; the build
+      or the check does not run then.</td></tr>
+   <tr><td><i>Could not upload ...: ...</i></td><td>The upload has failed. The
+      text after it names the cause, e.g. <i>Could not create directory
+      ....</i></td><td>Fix the cause. You change the directory in the IFS under <i>Project
+      &gt; Properties &gt; IFS Project</i>.</td></tr>
+   <tr><td><i>The iproj.json file is invalid and cannot be changed: ...</i></td><td><code>iproj.json</code>
+      is not valid JSON. The message also appears if a build or a syntax check only reads the
+      file.</td><td>Correct <code>iproj.json</code>.</td></tr>
+</table>
+
+<p>The question about changed files only appears if this workspace was the last one to upload to the
+directory. If another workspace has uploaded, e.g. a second RDi with the same
+project and the same directory in the IFS, the plug-in uploads all files without asking. <i>Upload All
+to IFS</i> never asks.</p>
+
+<h2>Messages of the Syntax Check</h2>
+
+<table>
+   <tr><th>Message</th><th>Cause</th><th>Remedy</th></tr>
+   <tr><td><i>... has unsaved changes. Do you want to save the changes before the syntax check? No checks
+      the saved version.</i></td><td>The file has unsaved changes in an
+      editor.</td><td><i>Yes</i> saves and checks, <i>No</i> checks the saved
+      version, <i>Cancel</i> does not check. For a local IFS project, the check only asks about the
+      checked file: It does not upload unsaved changes of other files, e.g. of a copy
+      book. Save them first.</td></tr>
+   <tr><td><i>Could not save ....</i></td><td>The editor still has unsaved changes after
+      saving.</td><td>Save the file in the editor and check it again.</td></tr>
+   <tr><td><i>File ... is not part of an IFS project.</i></td><td>The stream file is not in a
+      directory of an IFS project. The check needs <code>iproj.json</code> of the
+      project.</td><td>Create an IFS project for the directory, see
+      <a href="../reference/wizards.html">Wizards</a>.</td></tr>
+   <tr><td><i>The editor does not edit a stream file of an IBM i connection or a file of a local IFS
+      project.</i></td><td>The user action <code>ifsCheckSyntax</code> has been called in an
+      editor whose file is neither a stream file of an IBM i connection nor a file
+      of a local IFS project.</td><td>Only check files of IFS projects and local
+      IFS projects.</td></tr>
+   <tr><td><i>... has not been uploaded to the server. The syntax check has been canceled.</i></td><td>For
+      an IFS project, RDi has not transferred the saved file to the IBM i within 60
+      seconds.</td><td>Check the connection and save the file again.</td></tr>
+   <tr><td><i>Command ... failed:</i> with CL messages</td><td>A command that sets up the
+      job has failed, e.g. a command from <code>setIBMiEnvCmd</code> or
+      <code>CHGCURLIB</code> for <code>curlib</code>.</td><td>Check <code>curlib</code>,
+      <code>preUsrlibl</code>, <code>postUsrlibl</code>, <code>setIBMiEnvCmd</code> and the
+      environment variables used in them.</td></tr>
+   <tr><td><i>The compiler did not create an events file.</i> with the command and the
+      CL messages</td><td>The compiler ended before it wrote the events file.</td><td>The
+      CL messages name the cause.</td></tr>
+   <tr><td><i>Unexpected error: ...</i></td><td>An error in the plug-in.</td><td>The
+      <i>Error Log</i> view contains the details.</td></tr>
+</table>
+
+<h2>Directories with $ or #</h2>
+
+<p>make interprets <code>$</code> and <code>#</code>. That is why the wizard <i>New IFS Project</i>
+rejects a directory with these characters: <i>The directory must not contain $ or #, because make
+interprets them.</i> For a local IFS project, the plug-in replaces in the proposed directory
+<code>&lt;home&gt;/.ifsprojects/builds/&lt;project&gt;</code> all characters of the project name except
+letters, digits, <code>.</code>, <code>_</code> and <code>-</code> with <code>_</code>. It does not
+check a directory that you enter yourself for <code>$</code> and <code>#</code>; avoid
+the characters there.</p>
+
+<h2>The Outline Finds No Copy Books</h2>
+
+<p>The <i>Outline</i> view of the LPEX editor does not find copy books in the directories of
+<code>includePath</code> from <code>iproj.json</code>. IFS Projects does not change anything about the
+outline. Builds and syntax checks find the copy books, because they pass <code>includePath</code> to the
+compilers.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="ssh_terminal.html">Problems with the SSH Terminal</a></li>
+   <li><a href="../introduction/build.html">How a Build Works</a></li>
+   <li><a href="../introduction/upload.html">How Local Projects Get into the IFS</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Migrating Source Files to an IFS Project</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Migrating Source Files to an IFS Project</h1>
+
+<p class="shortdesc">The migration copies the members of a library into a new IFS project and converts
+the include directives to stream files. For TOBi, it also writes a draft of the rules, which you check
+and complete. The members are not changed.</p>
+
+<h2>Preparing</h2>
+
+<p>If your members have headers of a build tool, e.g. of <code>STRPREPRC</code>, install the
+matching feature first, see <a href="../installation/install.html">Installing IFS
+Projects</a>. From the headers, the migration detects modules and the source file of the
+<code>EXEC SQL INCLUDE</code> statements.</p>
+
+<h2>1. Starting the Wizard</h2>
+
+<p>In <i>Remote Systems</i>, right-click a library, or one or more source files of a library, and
+choose <i>Migrate to IFS Project...</i>.</p>
+
+<h2>2. Selecting the Source Files</h2>
+
+<p>The first page lists the source files; all are selected. Deselect those that you do not want in the
+project. Check the options:</p>
+
+<table>
+   <tr><th>Option</th><th>Select it if ...</th></tr>
+   <tr><td><i>Member text as comment %TEXT</i></td><td>... the texts of the members are to become the
+      texts of the objects. TOBi reads them from the comment. Default: selected.</td></tr>
+   <tr><td><i>Keep the RPG directives of the members for the member build (/if
+      defined(MBR_BUILD))</i></td><td>... the members are to be built from the library for some
+      more time, see <a href="mbr_build.html">Keeping the Member Build after the
+      Migration</a>.</td></tr>
+   <tr><td><i>CCSID of source files with CCSID 65535</i></td><td>... a source file has the CCSID
+      65535. Select the CCSID in which its members are actually written.</td></tr>
+</table>
+
+<h2>3. Checking the Preview</h2>
+
+<p>The second page tells how many members are migrated and how many include directives are
+converted, and lists each member with its new stream file. Members with the status
+<i>Error</i> are not migrated. The column <i>Problem</i> names problems, the tooltip of a row names
+all of them.
+A double-click shows what is written into the stream file.</p>
+
+<p>Look for warnings about include directives that are not converted, and about names with
+<code>$</code> or <code>#</code>.</p>
+
+<h2>4. Creating the Project</h2>
+
+<ol>
+   <li>The third page proposes the directory <code>&lt;home&gt;/&lt;library&gt;</code>, e.g.
+      <code>/home/JSMITH/mylib</code>. It does not accept a directory with <code>$</code> or
+      <code>#</code>, because make interprets these characters.</li>
+   <li>Under <i>Build tool</i>, select the tool. Only with <i>TOBi (makei)</i> does the
+      migration write the files for TOBi.</li>
+   <li>Click <i>Finish</i>. If a file already exists, the migration asks whether to replace
+      it.</li>
+</ol>
+
+<p>At the end, the migration reports how many files it has created, replaced and skipped. In addition to
+the sources, it writes:</p>
+
+<ul>
+   <li>with TOBi, a <code>.ibmi.json</code> file with the CCSID of the source file into each
+      directory,</li>
+   <li>with TOBi, the file <code>Rules.mk</code> with the subdirectories into the project directory, and
+      a draft of <code>Rules.mk</code> into each subdirectory,</li>
+   <li>always a <code>.gitignore</code> file; an existing one only gets the missing
+      entries.</li>
+</ul>
+
+<h2>5. Checking the Draft of the Rules</h2>
+
+<p>The draft has one rule for each object that the migration detects. In each file
+<code>Rules.mk</code>, check:</p>
+
+<ul>
+   <li><b>Parameters.</b> The defaults of TOBi differ from those of the CL commands, e.g. for
+      <code>DBGVIEW</code> and <code>ACTGRP</code>. Copy the parameters of your installer or of
+      your headers, e.g. <code>HELLO.PGM: private ACTGRP := *NEW</code>.</li>
+   <li><b>Modules and programs.</b> A module is only created if the header creates the member as a module
+      or if there is a binder source with the name of the member; otherwise the migration writes a
+      program.</li>
+   <li><b>Service programs.</b> A binder source becomes a service program with the module of the same
+      name. If that module is missing, a comment marks the place where you enter the modules.</li>
+   <li><b>Sources without a rule.</b> For source types that the migration does not know, e.g. CLP or
+      SQL, there is the list <code># No rule created for:</code> at the end. Write these rules
+      yourself.</li>
+   <li><b>Names with $ or #.</b> Their rules are commented out. Check them before you remove the
+      comment characters.</li>
+   <li><b>SQLRPGLE with EXEC SQL INCLUDE.</b> These rules set <code>DBGVIEW := *LIST</code>, because the
+      compile fails with the default <code>*SOURCE</code> of TOBi (<code>SQL8009</code>). Leave it as it
+      is.</li>
+</ul>
+
+<h2>6. Building</h2>
+
+<p>Build the new project with <i>Build</i> into a test library, which you enter in
+<code>iproj.json</code> as <code>objlib</code>, and compare the objects with those of the
+old library.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/members.html">From Members to Stream Files and Back</a></li>
+   <li><a href="mbr_build.html">Keeping the Member Build after the Migration</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

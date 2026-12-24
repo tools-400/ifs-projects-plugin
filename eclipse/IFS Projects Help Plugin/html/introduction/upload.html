@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>How Local Projects Get into the IFS</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>How Local Projects Get into the IFS</h1>
+
+<p class="shortdesc">A local IFS project is built on the IBM i. Before that, IFS Projects uploads the
+changed files to a directory in the IFS, always from the PC to the IFS, never back.</p>
+
+<h2>The Directory in the IFS</h2>
+
+<p>Each local IFS project has a directory in the IFS, to which its files are uploaded and in which the
+build runs. Unless you specify another one, it is
+<code>&lt;home&gt;/.ifsprojects/builds/&lt;project&gt;</code> in the home directory of your user
+profile. You set the connection and the directory on the property page <i>IFS Project</i> of the
+project. RDi stores these settings in the workspace, not in the project.</p>
+
+<h2>When Files Are Uploaded</h2>
+
+<table>
+   <tr><th>Menu item</th><th>What is uploaded</th></tr>
+   <tr><td><i>Build on IBM i</i> of a project</td><td>Saves the editors of the project, if you agree,
+      uploads the changes and builds the project.</td></tr>
+   <tr><td><i>Build on IBM i</i> of a file</td><td>Uploads all changes of the project, so that changed
+      copy books are used, too, and compiles the file.</td></tr>
+   <tr><td><i>Check Syntax</i></td><td>Uploads the changes and checks the file.</td></tr>
+   <tr><td><i>Upload Changes to IFS</i></td><td>Uploads new and changed files and deletes the files in
+      the IFS that you have deleted locally.</td></tr>
+   <tr><td><i>Upload All to IFS</i></td><td>Uploads all files, also unchanged ones, and overwrites
+      files changed in the IFS without asking.</td></tr>
+</table>
+
+<h2>What Is Not Uploaded</h2>
+
+<ul>
+   <li>The files that <code>.deployignore</code> in the project directory names or, if this file does
+      not exist, <code>.gitignore</code>. Both files follow the syntax of Git.</li>
+   <li>Always <code>.git</code>, <code>.deployignore</code>, <code>.gitignore</code>,
+      <code>.project</code>, <code>.settings</code> and the output directories of TOBi.</li>
+</ul>
+
+<p>If you build or check an excluded file, IFS Projects stops after the upload with the message that
+the file is not uploaded.</p>
+
+<h2>If Someone Else Has Changed Files in the IFS</h2>
+
+<p>IFS Projects remembers the size and the modification time of each uploaded file. If someone has
+changed a file in the directory in the IFS since the last upload, e.g. with Code for IBM i, IFS
+Projects asks whether to replace it with the local file. IFS Projects never deletes other files of the
+directory, e.g. the output of TOBi.</p>
+
+<h2>Encoding and CCSID</h2>
+
+<p>The files are copied unchanged. A new stream file gets the CCSID of the encoding of the local file,
+e.g. 1208 for UTF-8. That is why the wizards offer <i>Text files in UTF-8 (recommended)</i>: the
+option sets the text file encoding of the project to UTF-8. RDi stores it in <code>.settings</code> in
+the project directory. This directory belongs in the repository, so that every clone uses
+UTF-8.</p>
+
+<h2>The .project File</h2>
+
+<p>RDi creates the file <code>.project</code> in the project directory. You choose its name on the
+import, so it does not belong in the repository. The option <i>Add .project to .gitignore</i> of the
+wizards enters it into <code>.gitignore</code>; an existing file only gets the missing entry. If the
+directory is in a Git working copy, the option is selected.</p>
+
+<h2>Next</h2>
+
+<ul>
+   <li><a href="members.html">From Members to Stream Files and Back</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

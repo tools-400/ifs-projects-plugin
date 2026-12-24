@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Files on the IBM i</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Files on the IBM i</h1>
+
+<p class="shortdesc">IFS Projects stores its files in the folder <code>.ifsprojects</code> of your home
+directory. In addition, there is one file in each directory of a local IFS project and the files that
+the migration writes into a new project.</p>
+
+<p>Your home directory is the home directory of your user profile. If the plug-in cannot read it or if
+it is empty, it uses <code>/home/&lt;user&gt;</code> with the user profile in lowercase.</p>
+
+<h2>The Folder .ifsprojects</h2>
+
+<table>
+   <tr><th>Folder</th><th>Content</th></tr>
+   <tr><td><code>tmp</code></td><td>Temporary files of builds, syntax checks, exports and migrations, see
+      below, and the script <code>ifsprojects.sh</code>.</td></tr>
+   <tr><td><code>builds/&lt;project&gt;</code></td><td>The default directories of local IFS projects.
+      Characters of the project name other than letters, digits, <code>.</code>, <code>_</code> and
+      <code>-</code> become <code>_</code>, e.g. <code>my project#1</code> becomes
+      <code>my_project_1</code>.</td></tr>
+</table>
+
+<h3>Temporary Files</h3>
+
+<p>Temporary files are named <code>ifsprojects_&lt;time&gt;_&lt;random number&gt;</code> with an
+extension:</p>
+
+<table>
+   <tr><th>Extension</th><th>From</th><th>Content</th></tr>
+   <tr><td><code>.log</code>, <code>.rc</code>, <code>.pid</code></td><td>Build in the job of the RSE
+      connection</td><td>Output, exit code and process ID of the shell.</td></tr>
+   <tr><td><code>.start</code>, <code>.rc</code>, <code>.gone</code></td><td>Build in the SSH
+      terminal</td><td>The marker files: the subshell writes <code>.start</code> when it starts and
+      <code>.rc</code> with the exit code at the end, also after <b>Ctrl+C</b> (130) and when the terminal
+      is closed (129). The plug-in writes <code>.gone</code> if the subshell has disappeared without an
+      exit code.</td></tr>
+   <tr><td><code>.member</code></td><td>Reading of members</td><td>Copy of a member, e.g. of an events
+      file, for the syntax check or the migration.</td></tr>
+   <tr><td><code>.export</code></td><td>Export</td><td>Content of a file before it is copied into the
+      member.</td></tr>
+</table>
+
+<p>Each job deletes its temporary files when it ends, also after an error. If files are left behind, e.g.
+because RDi was closed or the connection was lost, the next job that uses <code>tmp</code> deletes all
+<code>ifsprojects_*</code> files that are older than 24 hours. <code>ifsprojects.sh</code> stays there:
+the subshell of each build in the terminal reads it. The plug-in writes it again if it is missing or has
+changed.</p>
+
+<h2>In the Directory of a Local IFS Project</h2>
+
+<p>On the upload, the plug-in writes the file <code>.ifsprojects-deploy</code> into the directory in the
+IFS. It contains an identifier that the workspace stores, too. If both match, the plug-in knows which
+files it uploaded last and can ask before it replaces files that have been changed in the IFS. If another
+workspace has uploaded to the directory, it uploads all files. The plug-in never uploads and never
+exports a <code>.ifsprojects-deploy</code> file of the project itself.</p>
+
+<p>The upload leaves other files of the directory alone, e.g. the output of TOBi in <code>.logs</code>,
+<code>.evfevent</code> and <code>.deps</code>. It deletes only files that it has uploaded itself and that
+no longer exist locally.</p>
+
+<h2>Events Files</h2>
+
+<p>The plug-in reads the events files of the compilers, but does not write any itself. After a build it
+reads the files in <code>.evfevent</code> of the project directory, which TOBi writes, and only if there
+are no new ones, the members of the file <code>EVFEVENT</code> in <code>objlib</code> or
+<code>curlib</code>. The syntax check reads the member in <code>QTEMP/EVFEVENT</code> of its job.</p>
+
+<h2>Files of the Migration</h2>
+
+<p>Besides the stream files of the members, for a project with TOBi the migration writes
+<code>.ibmi.json</code> and a draft of <code>Rules.mk</code> into each directory with migrated members,
+and <code>Rules.mk</code> into the project directory. It always writes
+<code>.gitignore</code>.</p>
+
+<h3>.ibmi.json</h3>
+
+<pre><code>{
+    "version": "0.0.1",
+    "build": {
+        "tgtCcsid": "273"
+    }
+}</code></pre>
+
+<p><code>tgtCcsid</code> is the CCSID of the source file or, for CCSID 65535, the CCSID that you entered
+on the first page of the migration.</p>
+
+<h3>Rules.mk in the Project Directory</h3>
+
+<pre><code># Rules of TOBi (The Object Builder for i), created by the migration of IFS Projects.
+# The objects are defined in the Rules.mk files of the directories.
+
+SUBDIRS = qclsrc qcpysrc qrpglesrc</code></pre>
+
+<h3>Rules.mk in the Directories</h3>
+
+<p>The draft starts with a comment that asks you to check the types of the objects and the parameters,
+because the defaults of TOBi differ from the CL commands, e.g. for <code>DBGVIEW</code> and
+<code>ACTGRP</code>. It is followed by one rule per member:</p>
+
+<table>
+   <tr><th>Source type</th><th>Target</th></tr>
+   <tr><td>RPGLE, SQLRPGLE, CLLE</td><td><code>.PGM</code>, or <code>.MODULE</code> if the header creates
+      a module or if there is a binder source with the same name</td></tr>
+   <tr><td>BND</td><td><code>.SRVPGM</code>, with the module of the same name as prerequisite, e.g.
+      <code>UTILS.SRVPGM: utils.bnd UTILS.MODULE</code>; without such a module, with a hint to add the
+      modules</td></tr>
+   <tr><td>DSPF, PRTF, PF, LF</td><td><code>.FILE</code></td></tr>
+   <tr><td>CMD</td><td><code>.CMD</code></td></tr>
+   <tr><td>PNLGRP</td><td><code>.PNLGRP</code></td></tr>
+</table>
+
+<ul>
+   <li>Copy books get no rule. They are prerequisites of the rules that include them, with their path in
+      the project, e.g. <code>HELLO.PGM: hello.rpgle qcpysrc/consts.rpgleinc</code>.</li>
+   <li>For all other source types, e.g. TABLE, SQL or CLP, the migration writes no rule, but lists the
+      files at the end under <code># No rule created for:</code>.</li>
+   <li>Rules of CL sources set the directory of the source as <code>INCDIR</code>. CL programs and panel
+      groups get the line with the recipe of TOBi.</li>
+   <li>An SQLRPGLE source with an <code>EXEC SQL INCLUDE</code> of a stream file gets
+      <code>DBGVIEW := *LIST</code>, because the <code>*SOURCE</code> of TOBi fails for it
+      (<code>SQL8009</code>).</li>
+   <li>Rules of members with <code>$</code> or <code>#</code> in the name are written as comments,
+      <code>#</code> as <code>\#</code>, with a hint: TOBi 3.4 and later accept these characters, but
+      TOBi 3.5 does not build the targets with a recipe if a target with <code>$</code> or
+      <code>#</code> has none, and still reports success. Copy books with these characters cannot be
+      prerequisites; a comment names them.</li>
+</ul>
+
+<h3>.gitignore</h3>
+
+<pre><code># Output of TOBi (makei build)
+.logs
+.evfevent
+.deps
+.Rules.mk.build
+
+# Environment variables of Code for IBM i, e.g. the library of the build
+.env
+
+# Log directory, that IBM i Project Explorer ignores, too
+.itest
+
+# Project file of RDi (Import as Local IFS Project)
+.project</code></pre>
+
+<p>Without TOBi, the first group is missing. The entries have no <code>/</code> at the end, as IBM i
+Project Explorer writes them. To an existing <code>.gitignore</code>, the migration only adds the missing
+entries, without comments.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/build.html">How a Build Works</a></li>
+   <li><a href="../introduction/upload.html">How Local Projects Get into the IFS</a></li>
+   <li><a href="migration_wizard.html">Migrate to IFS Project Wizard</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

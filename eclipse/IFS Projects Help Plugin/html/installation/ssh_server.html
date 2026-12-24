@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Setting Up the SSH Server and bash</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Setting Up the SSH Server and bash</h1>
+
+<p class="shortdesc">The SSH terminal and the builds in the terminal need the SSH server of the IBM i.
+With bash as login shell, you can recall previous commands in the terminal, and with the right path,
+the shell finds TOBi.</p>
+
+<h2>Starting the SSH Server</h2>
+
+<p>A user with the required authorities starts the SSH server, e.g. in a 5250 session:</p>
+
+<pre><code>STRTCPSVR SERVER(*SSHD)</code></pre>
+
+<p>To have it running after the next IPL, too:</p>
+
+<pre><code>CHGTCPSVR SVRSPCVAL(*SSHD) AUTOSTART(*YES)</code></pre>
+
+<p>You can see in RDi whether it is running: if <i>Open SSH Terminal</i> in the context menu of the
+connection opens a terminal with a prompt, everything is ready.</p>
+
+<h2>Installing bash and Making It the Login Shell</h2>
+
+<p>The default shell of the IBM i, bsh, has no command history: Up, Down and Ctrl+R work in the
+terminal only with bash.</p>
+
+<ol>
+   <li>Install bash from the open source packages of the IBM i if it is missing, e.g. in the terminal
+      with:
+      <pre><code>/QOpenSys/pkgs/bin/yum install bash</code></pre></li>
+   <li>Make bash your login shell with an SQL statement, e.g. in ACS:
+      <pre><code>CALL QSYS2.SET_PASE_SHELL_INFO('*CURRENT', '/QOpenSys/pkgs/bin/bash');</code></pre></li>
+   <li>Open a new SSH terminal in RDi. The shell is now bash.</li>
+</ol>
+
+<p>With <code>'*DEFAULT'</code> instead of <code>'*CURRENT'</code>, bash becomes the login shell of all
+users without a shell of their own. This requires the special authority *SECADM.</p>
+
+<h2>Adding TOBi to the Path</h2>
+
+<p>TOBi (<code>makei</code>) and GNU Make (<code>gmake</code>) are in <code>/QOpenSys/pkgs/bin</code>.
+To let the shell find them without a path, extend the variable <code>PATH</code> in your profile, e.g.
+in <code>~/.profile</code>:</p>
+
+<pre><code>PATH=/QOpenSys/pkgs/bin:$PATH
+export PATH</code></pre>
+
+<p>Check it in a new terminal with <code>makei --version</code>.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../howto/ssh_terminal.html">Working with the SSH Terminal</a></li>
+   <li><a href="../howto/rse_job_build.html">Running Builds in the Job of the RSE Connection</a>
+      (without SSH server)</li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

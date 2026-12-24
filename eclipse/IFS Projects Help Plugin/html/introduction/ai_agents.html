@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>AI Agents and Security</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>AI Agents and Security</h1>
+
+<p class="shortdesc">With the optional feature <i>IFS Projects iAgentBridge</i>, AI agents like
+Claude Code compile the files of local IFS projects on the IBM i and check their syntax. Because this
+lets an agent run commands on the IBM i, it needs two approvals.</p>
+
+<h2>What the Feature Adds</h2>
+
+<p>The plug-in iAgentBridge runs a server in RDi, through which AI agents call functions of RDi as
+tools. The feature <i>IFS Projects iAgentBridge</i> adds two tools to it:</p>
+
+<table>
+   <tr><th>Tool</th><th>Function</th></tr>
+   <tr><td><code>ifs_projects_compile</code></td><td>like <i>Build on IBM i</i> of a file: uploads the
+      changes of the project and runs the compile command</td></tr>
+   <tr><td><code>ifs_projects_check_syntax</code></td><td>like <i>Check Syntax</i>: uploads the
+      changes and checks an RPGLE or SQLRPGLE file without creating an
+      object</td></tr>
+</table>
+
+<p>Both work only with local IFS projects and return the messages of the compilers to the agent. How
+to connect an agent to RDi is described in the
+<a href="https://tools-400.github.io/iagentbridge/help/">help of iAgentBridge</a>.</p>
+
+<h2>Why Two Approvals Are Needed</h2>
+
+<p>An agent can change the files of a project, e.g. <code>iproj.json</code> and
+<code>Rules.mk</code>, and so run any command on the IBM i with the user profile of the RSE
+connection. Therefore the tools run only if you allow them twice:</p>
+
+<ol>
+   <li>for the workspace, in the preferences of iAgentBridge (off without approval),</li>
+   <li>for each project, in its properties.</li>
+</ol>
+
+<p>Both settings are stored in the workspace, not in the files of the project. A clone of a
+repository or a change of the project files therefore does not approve a project.
+<!-- Eclipse help shows exactly one of the two sentences: the link only works with the feature -->
+<span>Where you give the approvals is described on the page
+<a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Preferences:
+IFS Projects</a> in the help of iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span>
+<span>Where you give the approvals is described in the help of iAgentBridge, as soon as the feature
+<i>IFS Projects iAgentBridge</i> is installed.<enablement>
+   <not>
+      <with variable="platform">
+         <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+      </with>
+   </not>
+</enablement></span></p>
+
+<h2>What the Tools Do Not Do</h2>
+
+<ul>
+   <li>They open no dialog. Instead of asking, they fail with a message for the agent.</li>
+   <li>They do not connect, because RDi would ask for the password. The RSE connection of the project
+      must be connected.</li>
+   <li>They upload the files as they are on disk. If a file of the project has unsaved changes in an
+      editor, they fail.</li>
+   <li>They do not replace a file that someone has changed in the IFS since the last upload.</li>
+   <li>They always compile in a job of the RSE connection, never in the SSH terminal, and do not show
+      the errors in the <i>Error List</i> view.</li>
+</ul>
+
+<p>The <i>Progress</i> view shows a running tool; <i>Cancel</i> there stops it.</p>
+
+<div class="important"><b>Important:</b> Approve only projects whose connection points to a test
+system, and only for agents that you trust.</div>
+
+<h2>Next</h2>
+
+<ul>
+   <li><a href="introduction.html">What Is IFS Projects?</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

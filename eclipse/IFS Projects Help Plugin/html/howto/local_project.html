@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Setting Up an Existing Project as a Local IFS Project</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Setting Up an Existing Project as a Local IFS Project</h1>
+
+<p class="shortdesc">A directory on your PC, e.g. a Git working copy with
+<code>iproj.json</code>, becomes a local IFS project that you build on the IBM i. Depending on whether
+the project already is in the workspace of RDi, you import it or configure it.</p>
+
+<h2>Importing a Directory</h2>
+
+<ol>
+   <li>Choose <i>File &gt; Import...</i>, then <i>IFS Projects &gt; Existing Local IFS
+      Project</i>, and click <i>Next</i>.
+      <p>Or: In <i>Remote Systems</i>, under <i>Local Files</i>, right-click the directory, or a filter
+      with exactly one filter string, and choose <i>Import as Local IFS Project...</i>. Then the
+      directory is already filled in.</p></li>
+   <li>Under <i>Directory</i>, select the directory. If necessary, change the
+      <i>Name</i> of the project, and click <i>Next</i>.</li>
+   <li>Select the <i>Connection</i> on which the project is built and, if you do not want the
+      default directory <code>&lt;home&gt;/.ifsprojects/builds/&lt;project&gt;</code>, the
+      <i>Directory in the IFS</i>.</li>
+   <li>Check the options (see below), and click <i>Finish</i>.</li>
+</ol>
+
+<p>The import creates the project where the directory is; it copies nothing. It uses an existing
+file <code>iproj.json</code> unchanged.</p>
+
+<h2>Configuring a Project of the Workspace</h2>
+
+<p>If the project already is in the workspace, e.g. because you have cloned and imported it with EGit,
+and if it has a file <code>iproj.json</code>:</p>
+
+<ol>
+   <li>In the <i>Project Explorer</i>, right-click the project and choose
+      <i>Configure as IFS Project...</i>. The page <i>IFS Project</i> of the properties
+      opens.</li>
+   <li>Select <i>Build the project on an IBM i</i>.</li>
+   <li>Select the <i>Connection</i> and, if necessary, the <i>Directory in the IFS</i>.</li>
+   <li>Click <i>Apply and Close</i>.</li>
+</ol>
+
+<h2>The Options of the Import</h2>
+
+<table>
+   <tr><th>Option</th><th>Effect</th></tr>
+   <tr><td><i>Text files in UTF-8 (recommended)</i></td><td>Sets the encoding of the project to UTF-8.
+      The files then get the CCSID 1208 in the IFS. RDi stores the encoding in the folder
+      <code>.settings</code> of the project. Add this folder to the repository, so that every
+      clone uses UTF-8.</td></tr>
+   <tr><td><i>Add .project to .gitignore</i></td><td>Enters the project file
+      <code>.project</code> of RDi into <code>.gitignore</code>. It does not belong in the repository,
+      because the name of the project is chosen on the import. An existing <code>.gitignore</code>
+      file only gets the missing entry. The option is selected if the
+      directory is in a Git working copy.</td></tr>
+   <tr><td>Group <i>iproj.json</i></td><td>If the directory does not have a file
+      <code>iproj.json</code> yet, the import creates it, with description, build tool, build command and
+      compile command. For this, <i>Create iproj.json, if it does not exist</i> is selected.</td></tr>
+</table>
+
+<p>The connection and the directory in the IFS are stored in the workspace, not in the repository. You
+can change them later under <i>Properties &gt; IFS Project</i>.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../gettingstarted/git_clone.html">Building a Git Clone as a Local IFS Project</a>
+      (tutorial)</li>
+   <li><a href="deployignore.html">Excluding Files from the Upload</a></li>
+   <li><a href="../introduction/upload.html">How Local Projects Get into the IFS</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

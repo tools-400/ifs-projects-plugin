@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>What Is IFS Projects?</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>What Is IFS Projects?</h1>
+
+<p class="shortdesc">With IFS Projects, you work in RDi on the same projects as with Code for IBM i in
+VS Code: on projects whose sources are stream files in the IFS and that are described by a file
+<code>iproj.json</code>.</p>
+
+<h2>What IFS Projects Is For</h2>
+
+<p>RDi knows sources mainly as members of source files in a library. Today, many projects keep their
+sources as stream files in the IFS, the file system of the IBM i, or in a Git repository, and build
+them with TOBi (<code>makei</code>) or GNU Make (<code>gmake</code>). Code for IBM i works this way,
+too.</p>
+
+<p>IFS Projects brings such projects to RDi. You edit the files with the editors of RDi, build the
+project on the IBM i and see the errors of the compilers in the <i>Error List</i> view. A
+double-click on an error opens the source at the line of the error.</p>
+
+<h2>The Functions</h2>
+
+<table>
+   <tr><th>Function</th><th>Content</th></tr>
+   <tr><td><a href="projects.html">IFS projects</a></td><td>Directories in the IFS that you edit,
+      build and check like a project. For this, each IBM i connection in the <i>Remote Systems</i>
+      view has the subsystem <i>IFS Projects</i>.</td></tr>
+   <tr><td><a href="projects.html">Local IFS projects</a></td><td>Projects in the workspace of RDi,
+      e.g. a Git working copy. Before each build, their files are
+      <a href="upload.html">copied to the IFS</a> and built there.</td></tr>
+   <tr><td><a href="build.html">Build</a></td><td>Builds a project or a single file with TOBi or GNU
+      Make, in the SSH terminal or in a job of the RSE connection. Afterwards, the errors are in the
+      <i>Error List</i> view.</td></tr>
+   <tr><td><a href="syntax_check.html">Syntax check</a></td><td>Checks an RPGLE or SQLRPGLE file with
+      the compiler, without creating an object.</td></tr>
+   <tr><td>SSH terminal</td><td>A command line (shell) of the IBM i in a view of RDi.</td></tr>
+   <tr><td><a href="members.html">Export to a library</a></td><td>Copies the source files of a project
+      into members of a library, e.g. for a change management system.</td></tr>
+   <tr><td><a href="members.html">Migration to an IFS project</a></td><td>Copies the members of source
+      files into a new IFS project, e.g. to move a program from members to Git and TOBi.</td></tr>
+   <tr><td><a href="ai_agents.html">AI agents</a></td><td>The optional feature <i>IFS Projects
+      iAgentBridge</i> lets AI agents like Claude Code compile the files of local IFS projects on the
+      IBM i and check their syntax.</td></tr>
+</table>
+
+<h2>What You Need</h2>
+
+<ul>
+   <li>RDi 9.6, 9.8 or 9.9 with a connection to the IBM i.</li>
+   <li>The SSH server of the IBM i (<code>STRTCPSVR SERVER(*SSHD)</code>). The SSH terminal and builds
+      in the terminal need it.</li>
+   <li>TOBi or GNU Make from the open source packages of the IBM i.</li>
+</ul>
+
+<h2>Next</h2>
+
+<ul>
+   <li><a href="projects.html">IFS Projects and Local IFS Projects</a></li>
+   <li><a href="../gettingstarted/first_project.html">Creating and Building the First IFS
+      Project</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

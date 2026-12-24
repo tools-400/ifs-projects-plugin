@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Assigning the Syntax Check to a Key</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Assigning the Syntax Check to a Key</h1>
+
+<p class="shortdesc">In the LPEX editor, you can start <i>Check Syntax</i> with a key instead of the
+context menu. To do so, set up a user action once.</p>
+
+<h2>1. Creating the User Action</h2>
+
+<ol>
+   <li>Choose <i>Window &gt; Preferences</i> and the page <i>LPEX Editor &gt; User
+      Actions</i>.</li>
+   <li>Under <i>Name</i>, enter <code>ifsCheckSyntax</code> and under <i>Class name</i>
+      <code>de.tools400.ifsprojects.lpex.CheckSyntaxAction</code>, and add the
+      action to the list.</li>
+</ol>
+
+<h2>2. Assigning a Key</h2>
+
+<ol>
+   <li>Select the page <i>LPEX Editor &gt; User Key Actions</i>.</li>
+   <li>Under <i>Key</i>, enter a free key and under <i>Action</i>
+      <code>ifsCheckSyntax</code>, and add the assignment to the list.</li>
+   <li>Click <i>Apply and Close</i>.</li>
+</ol>
+
+<p>The key works in files with the extensions <code>.rpgle</code> and <code>.sqlrpgle</code> that belong
+to an IFS project or to a local IFS project. For other extensions, the action is not available. If the
+file does not belong to a project, the action tells you so.</p>
+
+<p>Instead of using a key, you can also enter <code>action ifsCheckSyntax</code> on the command line of
+LPEX.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/syntax_check.html">How the Syntax Check Works</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

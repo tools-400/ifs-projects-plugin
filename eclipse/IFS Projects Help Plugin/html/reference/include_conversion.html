@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Conversion of the Include Directives</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Conversion of the Include Directives</h1>
+
+<p class="shortdesc">Export and migration convert the include directives, so that the sources still
+compile after they have been copied: the export turns paths of stream files into members, the migration
+turns members into paths. This page lists the rules and what is not converted.</p>
+
+<p>Converted are the directives in sources of the types RPGLE, SQLRPGLE and CLLE, also in their copy
+books: <code>/COPY</code>, <code>/INCLUDE</code>, <code>EXEC SQL INCLUDE</code> and
+<code>INCLUDE</code> of CL. All other lines and source types remain unchanged. The preview reports a
+directive that is not converted as a warning; the file is copied nevertheless.</p>
+
+<h2>RPG Formats</h2>
+
+<ul>
+   <li><b>Free format</b>: The first line starts with <code>**FREE</code>. The directive must be the first
+      word of the line.</li>
+   <li><b>Fixed format</b>: Column 6 is blank, and the directive is the first text from column 7 on.
+      Columns 1 to 5 may contain a sequence number. From column 81 on there is a comment, which keeps its
+      position. If the converted line does not fit into column 80, the conversion does not convert it and
+      reports <i>Line ...: the converted directive of ... does not fit into columns 7 to
+      80.</i></li>
+   <li>From the first line that starts with <code>**</code>, except <code>**FREE</code> in line 1,
+      compile-time data follows; it remains unchanged.</li>
+   <li>The conversion recognizes <code>EXEC SQL INCLUDE</code> in free format, also in
+      <code>/FREE</code> blocks, and in fixed format between <code>C/EXEC SQL</code> and
+      <code>C/END-EXEC</code> with continuation lines <code>C+</code>. If a statement spans several lines,
+      it changes only the line with the name.</li>
+</ul>
+
+<h2>Export: From the Stream File to the Member</h2>
+
+<p>The export always converts the directives. The result names the source file and the member without a
+library. Uppercase or lowercase follows the keyword: <code>/copy</code> results in
+<code>inc,consts</code>, <code>/COPY</code> results in <code>INC,CONSTS</code>.</p>
+
+<table>
+   <tr><th>Directive</th><th>Result</th></tr>
+   <tr><td><code>/copy 'inc/consts.rpgleinc'</code></td><td><code>/copy inc,consts</code></td></tr>
+   <tr><td><code>/copy consts</code>, if <code>inc</code> is in <code>includePath</code> and
+      <code>inc/consts.rpgleinc</code> exists</td><td><code>/copy inc,consts</code></td></tr>
+   <tr><td><code>/COPY QSYSINC/QRPGLESRC,QUSEC</code></td><td>unchanged: already a member</td></tr>
+   <tr><td><code>exec sql include 'inc/hostvars.sqlrpgleinc';</code></td><td><code>exec sql include
+      HOSTVARS;</code></td></tr>
+   <tr><td><code>INCLUDE SRCSTMF('vars.clinc')</code></td><td><code>INCLUDE SRCMBR(VARS)
+      SRCFILE(QCLSRC)</code></td></tr>
+</table>
+
+<h3>RPG: /COPY and /INCLUDE</h3>
+
+<ul>
+   <li>A name in quotes or with <code>/</code> or <code>.</code> is a path. A name with a comma is a member
+      and remains. A simple name is converted if it is a file of the project; otherwise it stays as the
+      name of a member, without a warning.</li>
+   <li>The search works like that of the compiler: in the project directory, in the directories of
+      <code>includePath</code> in their order and in the directory of the including file, each with the
+      name itself, with <code>.rpgleinc</code> and with <code>.rpgle</code>. The search is not
+      case-sensitive, <code>..</code> is allowed.</li>
+   <li>An absolute path is found if it is in the project directory. The export ignores directories of
+      <code>includePath</code> outside of the project. For a local IFS project, the project directory is
+      its directory in the IFS.</li>
+</ul>
+
+<h3>RPG: EXEC SQL INCLUDE</h3>
+
+<ul>
+   <li>A path in quotes becomes the name of the member. A name without quotes is already a member and
+      remains.</li>
+   <li>The search covers only the project directory and the directory of the including file, without
+      <code>includePath</code> and without appended extensions.</li>
+   <li>The statement names only the member. Its source file is the parameter <code>INCFILE</code> of the
+      compiler, by default the source file of the compiled member. If the copy book goes into another
+      source file, the export converts the statement and warns: <i>Line ...: ... is in another source file,
+      which has to be specified with INCFILE.</i></li>
+</ul>
+
+<h3>CL: INCLUDE</h3>
+
+<ul>
+   <li><code>INCLUDE SRCSTMF('...')</code> is converted if it is alone on a line; a label before it and a
+      comment after it are allowed.</li>
+   <li>The search covers the directory of the including file, then the directories of
+      <code>includePath</code>, without appended extensions.</li>
+</ul>
+
+<h3>What the Export Does Not Convert</h3>
+
+<table>
+   <tr><th>Case</th><th>Warning</th></tr>
+   <tr><td>The copy book is not a file of the project, e.g. it is outside of it.</td><td><i>Line ...: ... is
+      not a file of the project and is not converted.</i></td></tr>
+   <tr><td>The copy book is not exported, e.g. because it is deselected or has an
+      error.</td><td><i>Line ...: ... is not exported and is not converted.</i></td></tr>
+   <tr><td><code>INCLUDE</code> of CL with further parameters or on several lines, an
+      <code>EXEC SQL</code> statement without an end or with the name on several lines.</td><td><i>Line
+      ...: ... cannot be converted.</i></td></tr>
+   <tr><td>The converted line in fixed format is too long.</td><td><i>Line ...: the converted directive of
+      ... does not fit into columns 7 to 80.</i></td></tr>
+</table>
+
+<h2>Migration: From the Member to the Stream File</h2>
+
+<p>The migration writes paths in lowercase, relative to the directory in which the compiler
+searches.</p>
+
+<table>
+   <tr><th>Directive</th><th>Result</th></tr>
+   <tr><td><code>/copy QCPYSRC,CONSTS</code></td><td><code>/copy 'qcpysrc/consts.rpgleinc'</code></td></tr>
+   <tr><td><code>/COPY CONSTS</code> (source file <code>QRPGLESRC</code>)</td><td><code>/COPY
+      'qrpglesrc/consts.rpgleinc'</code></td></tr>
+   <tr><td><code>exec sql include HOSTVARS;</code></td><td><code>exec sql include
+      'qcpysrc/hostvars.sqlrpgleinc';</code></td></tr>
+   <tr><td><code>INCLUDE SRCMBR(VARS)</code> in <code>QCLSRC(START)</code></td><td><code>INCLUDE
+      SRCSTMF('vars.clleinc')</code></td></tr>
+   <tr><td><code>include srcmbr(clvars) srcfile(qcpysrc)</code> in
+      <code>QCLSRC</code></td><td><code>include srcstmf('../qcpysrc/clvars.clleinc')</code></td></tr>
+</table>
+
+<h3>RPG: /COPY and /INCLUDE</h3>
+
+<ul>
+   <li>Converted are <code>FILE,MEMBER</code>, <code>LIB/FILE,MEMBER</code> and <code>MEMBER</code> alone;
+      without a source file, the compiler searches in <code>QRPGLESRC</code>. The path is relative to the
+      project directory, in which TOBi compiles.</li>
+   <li>A library must be missing, <code>*LIBL</code> or <code>*CURLIB</code>, or the migrated
+      library.</li>
+   <li>A name in quotes and a name with <code>/</code> or <code>.</code> without a comma is already a path
+      and remains.</li>
+</ul>
+
+<h3>RPG: EXEC SQL INCLUDE</h3>
+
+<p>The statement names only the member; the migration determines the source file that contains it per
+member for all its <code>EXEC SQL INCLUDE</code>:</p>
+
+<ol>
+   <li><code>INCFILE</code> of the command in the header of the member, if the feature of its build tool is
+      installed and switched on on the page <i>Migration</i> of the preferences.
+      <code>*SRCFILE</code> counts as not specified.</li>
+   <li>Otherwise the source file that contains the members of all these statements: its own source file, if
+      it contains them all, otherwise the only other migrated source file that contains them all.</li>
+   <li>If no or several source files contain them all, the migration does not convert the statements of this
+      member: <i>Line ...: the source file of member ... cannot be determined and ... is not
+      converted.</i></li>
+</ol>
+
+<p><code>SQLCA</code> and <code>SQLDA</code> remain unchanged.</p>
+
+<h3>RPG: Keeping the Member Build</h3>
+
+<p>With the option <i>Keep the RPG directives of the members for the member build</i>, the migration writes
+a conditional block for <code>/COPY</code>, <code>/INCLUDE</code> and
+<code>EXEC SQL INCLUDE</code>:</p>
+
+<pre><code>/if defined(MBR_BUILD)
+/copy QCPYSRC,CONSTS
+/else
+/copy 'qcpysrc/consts.rpgleinc'
+/endif</code></pre>
+
+<p>In fixed format, the lines start in column 7, and a comment from column 81 on goes into the line of
+<code>/ENDIF</code>. How you then call the member build is described in
+<a href="../howto/mbr_build.html">Keeping the Member Build after the Migration</a>. For CL there is no such
+block.</p>
+
+<h3>CL: INCLUDE</h3>
+
+<ul>
+   <li><code>INCLUDE</code> is converted with the parameters <code>SRCMBR</code> and, if specified,
+      <code>SRCFILE</code> on one line. Without <code>SRCFILE</code> or with
+      <code>SRCFILE(*INCFILE)</code>, the member is in the source file of the including member.</li>
+   <li>The path is relative to the directory of the including file, in which CL searches.</li>
+</ul>
+
+<h3>What the Migration Does Not Convert</h3>
+
+<table>
+   <tr><th>Case</th><th>Warning</th></tr>
+   <tr><td>The member is in another library.</td><td><i>Line ...: member ... is in another library and is not
+      converted.</i></td></tr>
+   <tr><td>The source file is not migrated, or the member is not migrated, e.g. without a source
+      type.</td><td><i>Line ...: member ... is not migrated and is not
+      converted.</i></td></tr>
+   <tr><td>The member does not exist in the migrated source file.</td><td><i>Line ...: member ... is not found
+      and is not converted.</i></td></tr>
+   <tr><td>The source file of an <code>EXEC SQL INCLUDE</code> statement is ambiguous.</td><td><i>Line
+      ...: the source file of member ... cannot be determined and ... is not
+      converted.</i></td></tr>
+   <tr><td>The converted line in fixed format is too long.</td><td><i>Line ...: the converted directive of
+      ... does not fit into columns 7 to 80.</i></td></tr>
+   <tr><td><code>INCLUDE</code> of CL with parameters without a keyword, with further parameters or on
+      several lines; an <code>EXEC SQL</code> statement without a recognizable name.</td><td><i>Line
+      ...: ... cannot be converted.</i></td></tr>
+</table>
+
+<h2>Headers of the Build Tools</h2>
+
+<p>A header is a comment at the beginning of a member with the command that compiles it. The migration
+reads it for the type of the object in the draft of <code>Rules.mk</code> and for
+<code>INCFILE</code>. It searches for it in the first 100 lines; the first build tool that finds a command
+applies, in the order of the table.</p>
+
+<table>
+   <tr><th>Build tool</th><th>Command in the header</th></tr>
+   <tr><td>STRPREPRC</td><td>after <code>&gt;&gt;CRTCMD&lt;&lt;</code> up to a <code>;</code></td></tr>
+   <tr><td>BUILD (Scott Klement)</td><td>after <code>*&gt;</code>, up to <code>&lt;*</code> or to the end of
+      the line</td></tr>
+   <tr><td>COMPILE (Alan Campin)</td><td>after <code>*_&gt;</code></td></tr>
+   <tr><td>CPLCAS (Denis Robitaille)</td><td>after <code>*%%%</code></td></tr>
+</table>
+
+<p>The last command whose name starts with <code>CRT</code> is decisive. If it ends with
+<code>MOD</code> or has <code>OBJTYPE(*MODULE)</code>, a module is created.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="export_wizard.html">Export to Library Wizard</a></li>
+   <li><a href="migration_wizard.html">Migrate to IFS Project Wizard</a></li>
+   <li><a href="file_types.html">File Extensions and Source Types</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

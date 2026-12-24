@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Preferences</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Preferences</h1>
+
+<p class="shortdesc">Under <i>Window &gt; Preferences &gt; IFS Projects</i> you choose where builds run
+and set the default commands of the projects. The subpages <i>SSH Terminal</i>,
+<i>Migration</i> and <i>Export to Library</i> contain the settings of the terminals, the migration and
+the export.</p>
+
+<p>The preferences apply to the workspace. Each page has <i>Restore Defaults</i> and
+<i>Apply</i>. The title of the page <i>IFS Projects</i> shows the version of the plug-in, e.g.
+<i>IFS Projects - 1.4.0.r</i>.</p>
+
+<h2>IFS Projects Page</h2>
+
+<p><img src="assets/preferences_ifs_projects.png" alt="Page IFS Projects of the preferences with its default values" /></p>
+
+<table>
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td><i>Run build and compile commands</i></td><td><i>In the SSH terminal of the
+      project</i></td><td>Where <i>Build</i> and <i>Build on IBM i</i> run: <i>In the SSH terminal of the
+      project</i> shows the output in the terminal, <i>In a job of the RSE connection (output in the
+      Commands Log view)</i> in the <i>Commands Log</i>, without an SSH sign-on. See
+      <a href="../introduction/build.html">How a Build Works</a>.</td></tr>
+   <tr><td><i>Reuse the terminal of a project for building</i></td><td>on</td><td>Builds of a project run
+      in the same terminal, as long as no build of the plug-in is still running there. If the check box is
+      cleared, each build opens a new terminal. Only active in the SSH terminal.</td></tr>
+   <tr><td colspan="3">Group <i>Defaults of IFS projects</i>, for projects whose
+      <code>iproj.json</code> does not specify a command of its own:</td></tr>
+   <tr><td><i>Preset:</i></td><td><i>TOBi (makei)</i></td><td><i>gmake</i> sets
+      <code>gmake</code> and <code>gmake {filename}</code>, <i>TOBi (makei)</i> sets <code>makei
+      build</code> and <code>makei compile -f {filename}</code>. If the commands differ from these, the
+      list shows <i>Custom</i>.</td></tr>
+   <tr><td><i>Build command:</i></td><td><code>makei build</code></td><td>Builds a project. Must not be
+      empty.</td></tr>
+   <tr><td><i>Compile command:</i></td><td><code>makei compile -f {filename}</code></td><td>Compiles a
+      file. Must not be empty. For placeholders see <a href="iproj_json.html#placeholders">iproj.json and
+      Placeholders</a>.</td></tr>
+   <tr><td><i>Environment variables:</i></td><td>empty</td><td>Variables for all projects, one per line:
+      <code>NAME=value</code>, e.g. <code>ENVCMD=CHGSYSLIBL LIB(MYLIB) OPTION(*REMOVE)</code>. The plug-in
+      ignores lines that start with <code>#</code>; unlike on the page <i>Environment</i> of a project,
+      they are kept here. A variable of a project overrides the one with the same name
+      here.</td></tr>
+</table>
+
+<table>
+   <tr><th>Message</th><th>Cause</th></tr>
+   <tr><td><i>Field contains an invalid value</i></td><td><i>Build command:</i> or
+      <i>Compile command:</i> is empty.</td></tr>
+   <tr><td><i>Line ... is invalid. Expected: NAME=value with a unique name of letters, digits and
+      underscores.</i></td><td>A line of the environment variables has no <code>=</code>, an invalid name
+      or a duplicate name.</td></tr>
+</table>
+
+<h2>SSH Terminal Page</h2>
+
+<p><img src="assets/preferences_ssh_terminal.png" alt="Page IFS Projects &gt; SSH Terminal of the preferences with the groups Connection and Log-on" /></p>
+
+<p>The settings apply to terminals that you open afterwards. A terminal that is already open also
+reconnects with the values with which you opened it. You set up SSH keys under
+<i>General &gt; Network Connections &gt; SSH2</i>, see <a href="../howto/ssh_terminal.html">Working with
+the SSH Terminal</a>.</p>
+
+<table>
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td colspan="3">Group <i>Connection</i></td></tr>
+   <tr><td><i>SSH port:</i></td><td>22</td><td>Port of the SSH server of the IBM i, 1 to 65535. The
+      terminal does not use the port of the RSE connection.</td></tr>
+   <tr><td><i>Connection timeout (seconds):</i></td><td>30</td><td>Maximum time for establishing the
+      connection, 1 to 3600.</td></tr>
+   <tr><td><i>Keep alive interval (seconds):</i></td><td>300</td><td>Interval of the keep alive messages,
+      so that an idle connection is not closed, 1 to 3600.</td></tr>
+   <tr><td><i>Encoding:</i></td><td>UTF-8</td><td>Character encoding of the terminals. Must not be
+      empty.</td></tr>
+   <tr><td colspan="3">Group <i>Log-on</i></td></tr>
+   <tr><td><i>Convert user ID to lowercase</i></td><td>on</td><td>Signs on e.g. as
+      <code>jsmith</code> instead of <code>JSMITH</code>.</td></tr>
+   <tr><td><i>Use the password saved for the RSE connection</i></td><td>off</td><td>Signs on with the
+      password that RDi has saved for the connection, e.g. without an SSH key. This works only if the
+      connection has a user ID and RDi has saved a password for it, and not for terminals that were
+      restored after a restart.</td></tr>
+   <tr><td><i>Restore terminals after a restart (disconnected)</i></td><td>off</td><td>Keeps the terminals
+      when RDi is closed and shows them again after the restart, disconnected. If the check box is cleared,
+      RDi closes them when it is closed.</td></tr>
+</table>
+
+<p>For a value outside of the range, the page reports <i>Value must be an Integer between
+... and ...</i>, for an empty encoding <i>Field contains an invalid value</i>.</p>
+
+<h2>Migration Page</h2>
+
+<p><img src="assets/preferences_migration.png" alt="Page IFS Projects &gt; Migration with the four build tools, all selected" /></p>
+
+<p>The group <i>Build tool headers</i> lists the build tools whose headers the migration reads, with the
+columns <i>Build tool</i> and <i>ID</i>. A header names the type of the object that is created from a
+member, and the source file of its <code>EXEC SQL INCLUDE</code> statements, see
+<a href="include_conversion.html">Conversion of the Include Directives</a>.</p>
+
+<table>
+   <tr><th>Build tool</th><th>Feature</th></tr>
+   <tr><td><i>STRPREPRC</i></td><td><i>IFS Projects STRPREPRC Headers</i></td></tr>
+   <tr><td><i>BUILD (Scott Klement)</i></td><td><i>IFS Projects BUILD Headers</i></td></tr>
+   <tr><td><i>COMPILE (Alan Campin)</i></td><td><i>IFS Projects COMPILE Headers</i></td></tr>
+   <tr><td><i>CPLCAS (Denis Robitaille)</i></td><td><i>IFS Projects CPLCAS Headers</i></td></tr>
+</table>
+
+<p>The list contains only the installed build tools. All are selected, also one that you install later.
+Deselect one if its headers are obsolete, e.g. because the members are no longer built with it. If none
+is installed, the page shows instead of the list <i>No build tool is installed, whose headers could be
+read. ...</i></p>
+
+<h2>Export to Library Page</h2>
+
+<p><img src="assets/preferences_export.png" alt="Page IFS Projects &gt; Export to Library with CCSID 1141 and record length 112" /></p>
+
+<table>
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td><i>CCSID of new source files:</i></td><td>1141</td><td>CCSID of the source files that the export
+      creates: an EBCDIC CCSID with one byte per character. The list contains the CCSIDs with and without
+      the euro sign for Germany and Austria, the USA and Canada, and International, and further ones with
+      the euro sign. You enter other CCSIDs as a number.</td></tr>
+   <tr><td><i>Record length of new source files:</i></td><td>112</td><td>Minimum record length including
+      sequence number and date (12 characters), 13 to 32766.</td></tr>
+</table>
+
+<p>The values apply to the first export of a project; after that, the export shows the values of its last
+export. The CCSID is also the default of the migration for source files with CCSID 65535.</p>
+
+<h2>Marks of the Projects</h2>
+
+<p>IFS Projects marks projects with a small <i>i</i> at the top right of the icon:</p>
+
+<ul>
+   <li>a local IFS project in the <i>Project Explorer</i> and at its directory under
+      <i>Local Files</i>, also with the connection in brackets, e.g. <code>demo [DEMO400]</code>,</li>
+   <li>the project directory of an IFS project under <i>IFS Files</i> and in other projects, also a filter
+      that lists exactly this directory. If the name of the project differs from the name of the
+      directory, it follows in brackets, e.g. <code>src [My Project]</code>.</li>
+</ul>
+
+<p>The IFS projects in the subsystem <i>IFS Projects</i> have no mark; they have an icon of their own.
+You can switch off the marks under <i>Window &gt; Preferences &gt; General &gt;
+Appearance &gt; Label Decorations</i>, entry <i>IFS Project</i>.</p>
+
+<h2>iAgentBridge &gt; IFS Projects Page</h2>
+
+<p>With the feature <i>IFS Projects iAgentBridge</i> there is the page <i>IFS Projects</i> under
+<i>Window &gt; Preferences &gt; iAgentBridge</i>. It allows AI agents to compile on the IBM i,
+see <a href="../howto/ai_agents.html">Letting AI Agents Compile on the IBM i</a>.<span> The page is
+described in <a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Preferences:
+IFS Projects</a> in the help of iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span></p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="properties.html">Property Pages</a></li>
+   <li><a href="ssh_terminal.html">SSH Terminal View</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

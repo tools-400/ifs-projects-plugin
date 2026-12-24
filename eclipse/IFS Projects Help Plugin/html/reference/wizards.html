@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Wizards</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Wizards</h1>
+
+<p class="shortdesc">You create projects with three wizards: <i>New IFS Project</i>, <i>New Local IFS
+Project</i> and <i>Import Local IFS Project</i>. This page describes their fields. The wizards for
+members have pages of their own.</p>
+
+<table>
+   <tr><th>Wizard</th><th>Creates</th></tr>
+   <tr><td><a href="#new_ifs_project">New IFS Project</a></td><td>An IFS project in <i>Remote
+      Systems</i> for a directory in the IFS.</td></tr>
+   <tr><td><a href="#new_local_project">New Local IFS Project</a></td><td>A new project in the workspace
+      that is built on the IBM i.</td></tr>
+   <tr><td><a href="#import_local_project">Import Local IFS Project</a></td><td>A local IFS project from
+      an existing directory, e.g. a Git working copy.</td></tr>
+   <tr><td><a href="export_wizard.html">Export to Library</a></td><td>Members from the files of a
+      project.</td></tr>
+   <tr><td><a href="migration_wizard.html">Migrate to IFS Project</a></td><td>An IFS project from the
+      members of a library.</td></tr>
+</table>
+
+<h2 id="new_ifs_project">New IFS Project</h2>
+
+<p>You open the wizard in <i>Remote Systems</i> with <i>New &gt; IFS Project...</i> in the context menu
+of the subsystem <i>IFS Projects</i> of a connection or of a directory under <i>IFS Files</i>. For a
+directory, it is already filled in. The wizard has one page.</p>
+
+<p><img src="assets/wizard_new_ifs_project.png" alt="Wizard New IFS Project for the connection DEMO400 with an empty directory" /></p>
+
+<table>
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td><i>Directory:</i>, <i>Browse...</i></td><td>empty or the selected directory</td><td>Absolute
+      path of the project directory in the IFS, e.g. <code>/home/user/git/project</code>, without
+      <code>*</code>, <code>?</code>, <code>$</code> and <code>#</code>. <i>Browse...</i> selects it from
+      the directories of the connection. When you leave the field, the wizard reads
+      <code>iproj.json</code> of the directory; for this it connects to the IBM i.</td></tr>
+   <tr><td><i>Name:</i></td><td>name of the directory</td><td>Name of the IFS project in <i>Remote
+      Systems</i>. It follows the directory until you change it, and must be unique in the
+      connection.</td></tr>
+   <tr><td><i>Create directory, if it does not exist</i></td><td>on</td><td>If the check box is cleared,
+      the directory must exist.</td></tr>
+   <tr><td colspan="3">Group <i>iproj.json</i></td></tr>
+   <tr><td><i>Create iproj.json, if it does not exist</i></td><td>on</td><td>Creates
+      <code>iproj.json</code> with the following fields. The wizard never replaces an existing
+      file.</td></tr>
+   <tr><td><i>Description:</i></td><td>empty</td><td>Becomes <code>description</code>.</td></tr>
+   <tr><td><i>Build tool:</i> <i>gmake</i>, <i>TOBi (makei)</i></td><td>the tool of the default commands,
+      initially <i>TOBi (makei)</i></td><td>Sets the build and compile command of the tool:
+      <code>gmake</code> and <code>gmake {filename}</code> or <code>makei build</code> and
+      <code>makei compile -f {filename}</code>. If the commands do not match any tool, none is
+      selected.</td></tr>
+   <tr><td><i>Build command:</i></td><td>the default build command of the preferences</td><td>Becomes
+      <code>buildCommand</code>.</td></tr>
+   <tr><td><i>Compile command:</i></td><td>the default compile command of the preferences</td><td>Becomes
+      <code>compileCommand</code>. For placeholders, see <a href="iproj_json.html">iproj.json and
+      Placeholders</a>.</td></tr>
+   <tr><td><i>Repository:</i></td><td>empty</td><td>URL of the repository, becomes
+      <code>repository</code>.</td></tr>
+</table>
+
+<p>The wizard does not write empty fields to <code>iproj.json</code>. If the directory already contains
+an <code>iproj.json</code>, the page reports <i>The directory contains an iproj.json file. The file is
+used unchanged.</i> and shows its values read-only. If the file is not valid JSON, it reports <i>The
+directory contains an invalid iproj.json file. The file is used unchanged: ...</i></p>
+
+<p><b>Finish</b> connects to the IBM i, creates the directory if it is missing and the check box is
+selected, and writes <code>iproj.json</code> with CCSID 1208. Then it creates a filter in the subsystem
+<i>IFS Projects</i> with the name of the project and the filter string
+<code>&lt;directory&gt;/*</code>. This filter is the IFS project; nothing is created in the
+workspace.</p>
+
+<table>
+   <tr><th>Message</th><th>Cause</th></tr>
+   <tr><td><i>Enter an absolute IFS directory without wildcards, e.g.
+      /home/user/project.</i></td><td>The directory does not start with <code>/</code> or contains
+      <code>*</code> or <code>?</code>.</td></tr>
+   <tr><td><i>The directory must not contain $ or #, because make interprets
+      them.</i></td><td>The directory contains <code>$</code> or <code>#</code>.</td></tr>
+   <tr><td><i>The name must not be empty.</i></td><td>The field <i>Name:</i> is empty.</td></tr>
+   <tr><td><i>An IFS project named ... already exists.</i></td><td>The connection already has an IFS
+      project with this name.</td></tr>
+   <tr><td><i>Directory ... does not exist.</i></td><td>The directory is missing, and <i>Create directory,
+      if it does not exist</i> is switched off.</td></tr>
+</table>
+
+<h2 id="new_local_project">New Local IFS Project</h2>
+
+<p>You open the wizard with <i>File &gt; New &gt; Project... &gt; IFS Projects &gt; Local IFS
+Project</i>. It has two pages.</p>
+
+<p><b>Page 1</b> is the page of Eclipse for new projects: <i>Project name:</i>, <i>Use default
+location</i> with <i>Location:</i> and the group <i>Working sets</i>. The project directory is the
+location with the project name, without <i>Use default location</i> the location itself.</p>
+
+<p><b>Page 2</b> has the same fields as the second page of <i>Import Local IFS Project</i>:</p>
+
+<p><img src="assets/wizard_new_local_project.png" alt="Page 2 of the wizard New Local IFS Project with the connection DEMO400 and the group iproj.json" /></p>
+
+<table id="local_settings">
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td><i>Build the project on an IBM i</i></td><td>on</td><td>Sets up the project as a local IFS
+      project. If the check box is cleared, an ordinary project is created; <i>Connection:</i> and
+      <i>Directory in the IFS:</i> are then disabled.</td></tr>
+   <tr><td><i>Connection:</i>, <i>New...</i></td><td>–</td><td>The IBM i connection on which the project
+      is built. <i>New...</i> creates a connection.</td></tr>
+   <tr><td><i>Directory in the IFS:</i></td><td>empty</td><td>Directory to which the files are uploaded
+      before each build: an absolute path without <code>*</code> and <code>?</code>, not
+      <code>/</code>. Empty means the directory that the line below names, e.g. <i>Empty:
+      &lt;home&gt;/.ifsprojects/builds/demo</i>. In it, all characters of the project name except
+      letters, digits, <code>.</code>, <code>_</code> and <code>-</code> become <code>_</code>.</td></tr>
+   <tr><td><i>Text files in UTF-8 (recommended)</i></td><td>on</td><td>Sets the encoding of the project to
+      UTF-8. The files then get CCSID 1208 in the IFS. Eclipse stores the setting in
+      <code>.settings</code> of the project.</td></tr>
+   <tr><td><i>Add .project to .gitignore</i></td><td>on, if the directory is in a Git working
+      copy</td><td>Adds <code>.project</code> to <code>.gitignore</code> of the project directory, see
+      below.</td></tr>
+   <tr><td colspan="3">Group <i>iproj.json</i> with the same fields as for <a href="#new_ifs_project">New
+      IFS Project</a>. If the project directory already has an <code>iproj.json</code>, the group shows
+      its values read-only.</td></tr>
+</table>
+
+<p>The wizard recognizes a Git working copy by the fact that the directory or one of its parent
+directories contains <code>.git</code>.</p>
+
+<p><b>Finish</b> creates the project and</p>
+
+<ul>
+   <li>sets its encoding to UTF-8, if <i>Text files in UTF-8</i> is selected,</li>
+   <li>creates <code>.gitignore</code> with a comment and the line <code>.project</code> or adds this line
+      to the existing file, if its rules do not exclude <code>.project</code> yet,</li>
+   <li>writes <code>iproj.json</code>, if the project does not have one yet,</li>
+   <li>stores the connection and the directory in the IFS in the workspace, not in the files of the
+      project.</li>
+</ul>
+
+<p>Nothing is uploaded until the first build. If one of the steps after the creation fails, the project
+remains, and a warning shows the error: <i>The project ... has been created, but could not be configured
+completely: ... Complete the settings in the properties of the project.</i></p>
+
+<table>
+   <tr><th>Message</th><th>Cause</th></tr>
+   <tr><td><i>Select an IBM i connection or create one with New.</i></td><td><i>Build the project on an
+      IBM i</i> is selected, but no connection.</td></tr>
+   <tr><td><i>Enter an absolute IFS directory without wildcards, that is not the root directory, e.g.
+      /home/user/builds/project.</i></td><td>The directory in the IFS does not start with
+      <code>/</code>, contains <code>*</code> or <code>?</code>, or it is <code>/</code>.</td></tr>
+   <tr><td><i>The project could not be created: ...</i></td><td>Eclipse could not create the project. The
+      wizard stays open.</td></tr>
+</table>
+
+<h2 id="import_local_project">Import Local IFS Project</h2>
+
+<p>You open the wizard with <i>File &gt; Import... &gt; IFS Projects &gt; Existing Local IFS
+Project</i> or in <i>Remote Systems</i> with <i>Import as Local IFS Project...</i> in the context menu
+of a directory under <i>Local Files</i>. The directory is then already filled in.</p>
+
+<p><b>Page 1</b>:</p>
+
+<table>
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td><i>Directory:</i>, <i>Browse...</i></td><td>empty or the selected directory</td><td>The
+      directory of the project, e.g. a Git working copy.</td></tr>
+   <tr><td><i>Name:</i></td><td>the name from an existing <code>.project</code>, otherwise the name of the
+      directory</td><td>Name of the project in the workspace. It follows the directory until you change
+      it.</td></tr>
+</table>
+
+<table>
+   <tr><th>Message</th><th>Cause</th></tr>
+   <tr><td><i>Directory ... does not exist.</i></td><td>The directory does not exist.</td></tr>
+   <tr><td><i>The name must not be empty.</i></td><td>The field <i>Name:</i> is empty.</td></tr>
+   <tr><td><i>A project named ... already exists in the workspace.</i></td><td>The workspace already has a
+      project with this name.</td></tr>
+   <tr><td>An English message of Eclipse, e.g. <i>... is an invalid character in resource name
+      ...</i></td><td>The name contains characters that Eclipse does not allow, or Eclipse rejects the
+      directory as the location of the project.</td></tr>
+</table>
+
+<p><b>Page 2</b> has the <a href="#local_settings">fields of page 2 of New Local IFS Project</a>.
+<i>Finish</i> works in the same way. In addition, it takes over the description of an existing
+<code>.project</code> of the directory with the new name. The project stays in the directory; RDi copies
+nothing to the workspace.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../gettingstarted/first_project.html">Creating and Building the First IFS
+      Project</a></li>
+   <li><a href="../howto/local_project.html">Setting Up an Existing Project as a Local IFS
+      Project</a></li>
+   <li><a href="properties.html">Property Pages</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

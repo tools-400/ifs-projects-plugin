@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Migrate to IFS Project Wizard</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Migrate to IFS Project Wizard</h1>
+
+<p class="shortdesc">The wizard copies the members of source files into a new IFS project. It has three
+pages: the source files, the preview and the project. The procedure is described in
+<a href="../howto/migration.html">Migrating Source Files to an IFS Project</a>.</p>
+
+<p>You open it in <i>Remote Systems</i> with <i>Migrate to IFS Project...</i> in the context menu of a
+library or of one or more source files. It first reads the source files of the library. If there are
+none, it reports <i>Library ... has no source files.</i> The wizard does not save the settings.</p>
+
+<h2>Page 1: Source Files</h2>
+
+<p><img src="assets/migration_wizard_source_files.png" alt="Source files page of the migration with three checked source files and the options below" /></p>
+
+<p>For a library, the table lists all its source files, for source files the selected ones, with the
+columns <i>Source file</i>, <i>Text</i>, <i>Members</i> (number) and <i>CCSID</i>. All are checked; to
+the right are <i>Select All</i> and <i>Deselect All</i>. If none is checked, the page reports <i>Select at
+least one source file.</i></p>
+
+<table>
+   <tr><th>Field</th><th>Default</th><th>Content</th></tr>
+   <tr><td><i>Member text as comment %TEXT</i></td><td>on</td><td>Inserts the text of the member as the
+      comment <code>%TEXT</code> at the beginning of the file, like <code>makei cvtsrcpf --text</code>.
+      TOBi uses it as the text of the object, the export reads it back. Source types without comments,
+      e.g. <code>TXT</code>, do not keep the text.</td></tr>
+   <tr><td><i>Keep the RPG directives of the members for the member build (/if
+      defined(MBR_BUILD))</i></td><td>off</td><td>Keeps the old <code>/COPY</code>,
+      <code>/INCLUDE</code> and <code>EXEC SQL INCLUDE</code> in a conditional block, see
+      <a href="../howto/mbr_build.html">Keeping the Member Build after the Migration</a>.</td></tr>
+   <tr><td><i>CCSID of source files with CCSID 65535:</i></td><td>the CCSID of new source files of the
+      preferences, initially 1141</td><td>CCSID with which the wizard reads the members of source files
+      with CCSID 65535; otherwise <code>CPYTOSTMF</code> does not convert them. The field is enabled only
+      if a checked source file has CCSID 65535. With TOBi, the value becomes <code>tgtCcsid</code> in
+      <code>.ibmi.json</code> of these directories.</td></tr>
+</table>
+
+<p><i>Next &gt;</i> reads the members. This happens again on each <i>Next &gt;</i>.</p>
+
+<h2>Page 2: Preview</h2>
+
+<p><img src="assets/migration_wizard_preview.png" alt="Preview page of the migration with four members and the details of a member with a problem" /></p>
+
+<p>The top shows how many members are migrated and how many include directives are converted. The table
+lists each member with the columns <i>Member</i>, <i>Type</i>, <i>File</i> (path of the stream file),
+<i>Status</i> and <i>Problem</i> (the first problem). The tooltip of a row shows all problems, the field
+below the table shows the problems, the converted include directives and the text of the member. You cannot
+deselect members here.</p>
+
+<p><i>Status</i> is <i>New</i> or <i>Error</i>. Whether the file already exists in the project is not
+checked until <i>Finish</i>. A double-click shows the stream file as it would be written, like in the
+<a href="export_wizard.html">export</a>: <i>Result</i> and, if something was converted,
+<i>Comparison</i>.</p>
+
+<table>
+   <tr><th>Problem</th><th>Type</th><th>Cause</th></tr>
+   <tr><td><i>The member could not be read: ...</i></td><td>Error</td><td>Read error; it is followed by the
+      messages of the command.</td></tr>
+   <tr><td><i>The member has no source type and therefore no file extension.</i></td><td>Error</td><td>The
+      source type is empty.</td></tr>
+   <tr><td><i>TOBi does not know the source type ....</i></td><td>Warning</td><td>The file gets the source
+      type in lowercase as its extension, see <a href="file_types.html">File Extensions and Source
+      Types</a>.</td></tr>
+   <tr><td><i>The name contains $ or #, which make interprets. ...</i></td><td>Warning</td><td>The name of
+      the member contains <code>$</code> or <code>#</code>. In the draft of <code>Rules.mk</code>, its
+      rule is a comment.</td></tr>
+   <tr><td><i>The member text is not kept, because the source type ... has no
+      comments.</i></td><td>Warning</td><td><i>Member text as comment %TEXT</i> is on, but the source type
+      has no comments, e.g. <code>TXT</code> or <code>XML</code>.</td></tr>
+   <tr><td><i>The XML declaration names the encoding ..., which is not supported or does not contain all
+      characters. The file is written in UTF-8.</i></td><td>Warning</td><td>See
+      <a href="file_types.html">File Extensions and Source Types</a>.</td></tr>
+   <tr><td><i>Line ...: member ... is not found and is not converted.</i></td><td>Warning</td><td rowspan="6">An
+      include directive is not converted, see <a href="include_conversion.html">Conversion of the Include
+      Directives</a>.</td></tr>
+   <tr><td><i>Line ...: member ... is not migrated and is not converted.</i></td><td>Warning</td></tr>
+   <tr><td><i>Line ...: member ... is in another library and is not converted.</i></td><td>Warning</td></tr>
+   <tr><td><i>Line ...: the source file of member ... cannot be determined and ... is not
+      converted.</i></td><td>Warning</td></tr>
+   <tr><td><i>Line ...: the converted directive of ... does not fit into columns 7 to 80.</i></td><td>Warning</td></tr>
+   <tr><td><i>Line ...: ... cannot be converted.</i></td><td>Warning</td></tr>
+</table>
+
+<p>If no member is migrated, the page reports <i>No member is migrated.</i></p>
+
+<h2>Page 3: Project</h2>
+
+<p><img src="assets/migration_wizard_project.png" alt="Project page of the migration with the proposed directory in the home directory and the values for iproj.json" /></p>
+
+<p>The third page is the page of the wizard <a href="wizards.html#new_ifs_project">New IFS Project</a>
+with the same fields and checks. It proposes the directory
+<code>&lt;home&gt;/&lt;library&gt;</code> with the name of the library in lowercase. If the name contains
+<code>$</code> or <code>#</code>, the page reports it at once.</p>
+
+<p>Whether the project is built with TOBi is decided by the build command, without it by the compile
+command: TOBi, if it contains <code>makei</code> as a word and does not contain <code>gmake</code>. This
+also applies to an existing <code>iproj.json</code>. With TOBi, the migration additionally writes
+<code>.ibmi.json</code> and a draft of <code>Rules.mk</code> to each directory and
+<code>Rules.mk</code> to the project directory, see <a href="ibmi_files.html">Files on the IBM
+i</a>.</p>
+
+<h2>Finish</h2>
+
+<p><i>Finish</i> first creates the IFS project like <i>New IFS Project</i>. If this fails, the wizard stays
+open with the message. Then it closes and migrates in the background. The <i>Progress</i> view shows
+<i>Migrating ... to ... ...</i>.</p>
+
+<ul>
+   <li>The stream files get CCSID 1208, XML files the encoding of their declaration.</li>
+   <li>If a file already exists, the migration asks: <i>File ... already exists. Do you want to replace
+      it?</i> with <i>Yes</i>, <i>Yes to All</i>, <i>No</i>, <i>No to All</i> and <i>Cancel</i>. If the
+      existing file has another CCSID, the migration deletes it first.</li>
+   <li>It does not replace an existing <code>.gitignore</code>, but adds the missing entries without
+      asking.</li>
+   <li><i>Cancel</i> ends the migration before the next file.</li>
+</ul>
+
+<p>At the end a dialog reports <i>Migration of ... to ...: ... files created, ... replaced, ...
+skipped.</i>, in case of errors as a warning with up to 20 errors. The numbers include
+<code>.gitignore</code> and the files for TOBi.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../howto/migration.html">Migrating Source Files to an IFS Project</a></li>
+   <li><a href="../introduction/members.html">From Members to Stream Files and Back</a></li>
+   <li><a href="include_conversion.html">Conversion of the Include Directives</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

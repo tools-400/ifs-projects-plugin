@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Menu Items</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Menu Items</h1>
+
+<p class="shortdesc">IFS Projects adds menu items to the context menus of <i>Remote Systems</i> and
+<i>Project Explorer</i> and wizards to the <i>File</i> menu. The tables list the menu items of each
+object and what they do.</p>
+
+<p>The menu items for objects of the IBM i and for <i>Local Files</i> are in the context menus of the
+RSE views, so also in <i>Remote System Details</i> and <i>Remote Monitor</i>. They are in a group of
+their own before the menu items for team work. In the <i>Project Explorer</i>, they are directly
+before <i>Properties</i>. Except for <i>Migrate to IFS Project...</i> on source files, they appear only
+if exactly one element is selected. A menu item that does not fit an object is missing; it is not
+grayed out.</p>
+
+<h2>Remote Systems: Objects of the IBM i</h2>
+
+<table>
+   <tr><th>Right-click on</th><th>Menu item</th><th>Function</th></tr>
+   <tr><td rowspan="2">IBM i connection</td><td><i>Open SSH Terminal</i></td><td>Opens an SSH terminal
+      in the home directory. If a terminal of the same connection and the same directory is already
+      open, it shows that one.</td></tr>
+   <tr><td><i>Open New SSH Terminal</i></td><td>Always opens another terminal in the home
+      directory.</td></tr>
+   <tr><td>Subsystem <i>IFS Projects</i></td><td><i>New &gt; IFS Project...</i></td><td>Opens the
+      wizard <a href="wizards.html#new_ifs_project">New IFS Project</a>. It replaces <i>New &gt;
+      Filter...</i> of the subsystem.</td></tr>
+   <tr><td rowspan="4">IFS project (under <i>IFS Projects</i>)</td><td><i>Open SSH Terminal in Project
+      Directory</i>, <i>Open New SSH Terminal in Project Directory</i></td><td>As above, in the project
+      directory.</td></tr>
+   <tr><td><i>Build</i></td><td>Runs <code>buildCommand</code> of <code>iproj.json</code>, or without it
+      the default build command of the preferences, in the SSH terminal or in a job of the RSE
+      connection. Afterwards the <i>Error List</i> shows the errors.</td></tr>
+   <tr><td><i>Export to Library...</i></td><td>Opens the wizard
+      <a href="export_wizard.html">Export to Library</a>.</td></tr>
+   <tr><td><i>Properties &gt; IFS Project</i>, <i>&gt; Environment</i></td><td>Edits
+      <code>iproj.json</code> and the environment variables, see
+      <a href="properties.html">Property Pages</a>.</td></tr>
+   <tr><td rowspan="2">IFS directory (under <i>IFS Files</i> or in an IFS project)</td><td><i>New &gt; IFS
+      Project...</i></td><td>Opens <a href="wizards.html#new_ifs_project">New IFS Project</a> with the
+      directory.</td></tr>
+   <tr><td><i>Open SSH Terminal Here</i>, <i>Open New SSH Terminal Here</i></td><td>Opens a terminal in
+      the directory.</td></tr>
+   <tr><td>IFS file</td><td><i>Open SSH Terminal Here</i>, <i>Open New SSH Terminal
+      Here</i></td><td>Opens a terminal in the directory of the file.</td></tr>
+   <tr><td>Filter of <i>IFS Files</i> with one filter string</td><td><i>Open SSH Terminal Here</i>,
+      <i>Open New SSH Terminal Here</i></td><td>Opens a terminal in the directory of the filter, e.g.
+      <code>/home/user</code> for <code>/home/user/*.rpgle</code>.</td></tr>
+   <tr><td rowspan="2">IFS file in an IFS project of the same connection</td><td><i>Build</i></td><td>Runs
+      <code>compileCommand</code> of <code>iproj.json</code>, or without it the default compile command,
+      with the file for <code>{filename}</code>. If projects are nested, the innermost one
+      applies.</td></tr>
+   <tr><td><i>Check Syntax</i> (only <code>.rpgle</code> and <code>.sqlrpgle</code>)</td><td>Compiles the
+      file without creating an object and shows the errors in the <i>Error List</i>, see
+      <a href="../introduction/syntax_check.html">How the Syntax Check Works</a>.</td></tr>
+   <tr><td>Library</td><td><i>Migrate to IFS Project...</i></td><td>Opens the wizard
+      <a href="migration_wizard.html">Migrate to IFS Project</a> with all source files of the
+      library.</td></tr>
+   <tr><td>One or more source files</td><td><i>Migrate to IFS Project...</i></td><td>As above, with the
+      selected source files. If they are from several libraries, the wizard takes only those from the
+      library of the first one.</td></tr>
+</table>
+
+<p>The extension for <i>Check Syntax</i> is the part after the last period, regardless of uppercase and
+lowercase: <code>hello.pgm.rpgle</code> yes, <code>consts.rpgleinc</code> no.</p>
+
+<h2>Remote Systems: Local Files</h2>
+
+<p>Under <i>Local Files</i> of a local connection, the menu items of local IFS projects are available on
+the directory of the project, on a filter with one filter string that lists this directory, and on the
+files of the project.</p>
+
+<table>
+   <tr><th>Right-click on</th><th>Menu item</th><th>Function</th></tr>
+   <tr><td>Directory or directory filter that is not the location of an open project</td><td><i>Import as
+      Local IFS Project...</i></td><td>Opens the wizard
+      <a href="wizards.html#import_local_project">Import Local IFS Project</a> with the
+      directory.</td></tr>
+   <tr><td>Location of an open project with <code>iproj.json</code> that is not yet a local IFS
+      project</td><td><i>Configure as IFS Project...</i></td><td>As in the <i>Project Explorer</i>, see
+      below.</td></tr>
+   <tr><td>Location of a local IFS project</td><td><i>Build on IBM i</i>, <i>Upload Changes to IFS</i>,
+      <i>Upload All to IFS</i>, <i>Export to Library...</i></td><td>As in the <i>Project Explorer</i>,
+      see below.</td></tr>
+   <tr><td>File of a local IFS project</td><td><i>Build on IBM i</i>, <i>Check Syntax</i> (only
+      <code>.rpgle</code> and <code>.sqlrpgle</code>)</td><td>As in the <i>Project Explorer</i>, see
+      below.</td></tr>
+</table>
+
+<h2>Project Explorer</h2>
+
+<table>
+   <tr><th>Right-click on</th><th>Menu item</th><th>Function</th></tr>
+   <tr><td>Open project with <code>iproj.json</code> that is not yet a local IFS
+      project</td><td><i>Configure as IFS Project...</i></td><td>Opens the properties of the project with
+      only the page <i>IFS Project</i>. There you switch on <i>Build the project on an IBM i</i> and
+      select the connection, see <a href="../howto/local_project.html">Setting Up an Existing Project as
+      a Local IFS Project</a>.</td></tr>
+   <tr><td rowspan="5">Local IFS project</td><td><i>Build on IBM i</i></td><td>Saves the editors of the
+      project, if you agree, uploads the changes to the directory in the IFS and builds the project
+      there like an IFS project. The errors in the <i>Error List</i> point to the local
+      files.</td></tr>
+   <tr><td><i>Upload Changes to IFS</i></td><td>Uploads new and changed files and deletes the files in the
+      IFS that you have deleted locally. At the end it reports how many files are uploaded, deleted and
+      unchanged.</td></tr>
+   <tr><td><i>Upload All to IFS</i></td><td>Like <i>Upload Changes to IFS</i>, but uploads all files and
+      replaces files that have been changed in the IFS without asking.</td></tr>
+   <tr><td><i>Export to Library...</i></td><td>Saves the editors, if you agree, and opens
+      <a href="export_wizard.html">Export to Library</a> with the files of the workspace. The directory
+      in the IFS is not used for this.</td></tr>
+   <tr><td><i>Properties &gt; IFS Project</i>, <i>&gt; Environment</i></td><td>Connection, directory in
+      the IFS, <code>iproj.json</code> and environment variables, see
+      <a href="properties.html">Property Pages</a>.</td></tr>
+   <tr><td rowspan="2">File of a local IFS project</td><td><i>Build on IBM i</i></td><td>Uploads all
+      changes of the project, so that changed copy books are used too, and compiles the file. If
+      <code>.deployignore</code> or <code>.gitignore</code> excludes the file from the upload, it
+      stops.</td></tr>
+   <tr><td><i>Check Syntax</i> (only <code>.rpgle</code> and <code>.sqlrpgle</code>)</td><td>Uploads the
+      changes and checks the file.</td></tr>
+</table>
+
+<p>A closed project has none of these menu items.</p>
+
+<h2>Main Menu</h2>
+
+<table>
+   <tr><th>Menu item</th><th>Function</th></tr>
+   <tr><td><i>File &gt; New &gt; Project... &gt; IFS Projects &gt; Local IFS Project</i></td><td>Opens the
+      wizard <a href="wizards.html#new_local_project">New Local IFS Project</a>. In the perspectives
+      <i>Remote System Explorer</i> and <i>Resource</i>, <i>Local IFS Project</i> is also directly under
+      <i>File &gt; New</i> after you have reset the perspective with <i>Window &gt; Perspective &gt; Reset
+      Perspective...</i>.</td></tr>
+   <tr><td><i>File &gt; Import... &gt; IFS Projects &gt; Existing Local IFS
+      Project</i></td><td>Opens the wizard <a href="wizards.html#import_local_project">Import Local IFS
+      Project</a>.</td></tr>
+   <tr><td><i>Window &gt; Show View &gt; Other... &gt; IFS Projects &gt; SSH
+      Terminal</i></td><td>Opens the view <a href="ssh_terminal.html">SSH Terminal</a>, e.g. after you
+      have closed it.</td></tr>
+   <tr><td><i>Window &gt; Preferences &gt; IFS Projects</i></td><td>The settings of the builds, the
+      terminals, the migration and the export, see <a href="preferences.html">Preferences</a>.</td></tr>
+</table>
+
+<h2>Commands for Key Bindings</h2>
+
+<p>The menu items are also available as commands of the category <i>IFS Projects</i>. Under <i>Window &gt;
+Preferences &gt; General &gt; Keys</i> you can assign keys to them; by default none of them has a key. A
+command works on the element that is selected in the view. The names of the commands differ from the menu
+items:</p>
+
+<table>
+   <tr><th>Command</th><th>Menu item</th></tr>
+   <tr><td><i>Open SSH Terminal</i>, <i>Open New SSH Terminal</i></td><td>the same</td></tr>
+   <tr><td><i>Open SSH Terminal Here</i>, <i>Open New SSH Terminal Here</i></td><td>the same and
+      <i>Open (New) SSH Terminal in Project Directory</i></td></tr>
+   <tr><td><i>Build IFS Project</i></td><td><i>Build</i> of an IFS project</td></tr>
+   <tr><td><i>Build File of IFS Project</i></td><td><i>Build</i> of a file</td></tr>
+   <tr><td><i>Check Syntax of File of IFS Project</i></td><td><i>Check Syntax</i> in <i>Remote
+      Systems</i></td></tr>
+   <tr><td><i>Export IFS Project to Library</i></td><td><i>Export to Library...</i> of an IFS
+      project</td></tr>
+   <tr><td><i>Migrate Source Files to IFS Project</i></td><td><i>Migrate to IFS
+      Project...</i></td></tr>
+   <tr><td><i>Build Local IFS Project</i></td><td><i>Build on IBM i</i> of a project</td></tr>
+   <tr><td><i>Build File of Local IFS Project</i></td><td><i>Build on IBM i</i> of a file</td></tr>
+   <tr><td><i>Check Syntax of File of Local IFS Project</i></td><td><i>Check Syntax</i> in the
+      <i>Project Explorer</i></td></tr>
+   <tr><td><i>Upload Changes of Local IFS Project</i></td><td><i>Upload Changes to IFS</i></td></tr>
+   <tr><td><i>Upload All Files of Local IFS Project</i></td><td><i>Upload All to IFS</i></td></tr>
+   <tr><td><i>Export Local IFS Project to Library</i></td><td><i>Export to Library...</i> of a local IFS
+      project</td></tr>
+   <tr><td><i>Configure Local IFS Project</i></td><td><i>Configure as IFS Project...</i></td></tr>
+   <tr><td><i>Import Directory as Local IFS Project</i></td><td><i>Import as Local IFS
+      Project...</i></td></tr>
+</table>
+
+<p>For the syntax check in the LPEX Editor, there is a user action instead of a command, see
+<a href="../howto/syntax_key.html">Assigning the Syntax Check to a Key</a>.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/projects.html">IFS Projects and Local IFS Projects</a></li>
+   <li><a href="preferences.html">Preferences</a>: the marks of the projects in the views</li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

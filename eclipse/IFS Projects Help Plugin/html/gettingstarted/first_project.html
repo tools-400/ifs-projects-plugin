@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Creating and Building the First IFS Project</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Creating and Building the First IFS Project</h1>
+
+<p class="shortdesc">In this tutorial, you create an IFS project with an RPG program, build it with
+TOBi, fix an error from the Error List and build it again. It takes about 15 minutes.</p>
+
+<h2>What You Need</h2>
+
+<ul>
+   <li>RDi with IFS Projects and a connection to an IBM i in the <i>Remote Systems</i> view.</li>
+   <li>The running SSH server of the IBM i and an SSH sign-on, with an SSH key or your password.</li>
+   <li>TOBi. In the SSH terminal, <code>makei --version</code> shows the version, e.g.
+      <code>TOBi version 3.5.0</code>. If the shell does not find <code>makei</code>,
+      <code>/QOpenSys/pkgs/bin</code> is missing in the variable <code>PATH</code>.</li>
+   <li>The authority to create a library. You can also use an existing test library.</li>
+</ul>
+
+<p>The examples show the connection <code>DEMO400</code>, the user <code>JSMITH</code> with the home
+directory <code>/home/JSMITH</code> and the library <code>IFSPTUT</code>. Use your own names
+instead.</p>
+
+<h2>1. Creating a Test Library</h2>
+
+<p>In the <i>Remote Systems</i> view, right-click the connection <code>DEMO400</code> and choose
+<i>Open SSH Terminal</i>. The <i>SSH Terminal</i> view opens with a terminal in your home directory.
+Without an SSH key, it asks for your password.</p>
+
+<p>Enter in the terminal:</p>
+
+<pre><code>system "CRTLIB LIB(IFSPTUT) TEXT('Tutorial IFS Projects')"</code></pre>
+
+<p>The terminal reports <code>CPC2102: Library IFSPTUT created.</code> TOBi will build the program into
+this library later.</p>
+
+<h2>2. Creating the IFS Project</h2>
+
+<ol>
+   <li>In <i>Remote Systems</i>, expand the connection <code>DEMO400</code>, right-click <i>IFS
+      Projects</i> and choose <i>New &gt; IFS Project...</i>. The <i>New IFS Project</i> wizard
+      opens.</li>
+   <li>Under <i>Directory</i>, enter <code>/home/JSMITH/hello</code>, and select <i>Create directory, if
+      it does not exist</i>.</li>
+   <li><i>Name</i> shows <code>hello</code>, the name of the directory.</li>
+   <li>In the group <i>iproj.json</i>, <i>Create iproj.json, if it does not exist</i> is selected, and
+      <i>Build tool</i> is set to <i>TOBi (makei)</i>. Leave both as they are, and under
+      <i>Description</i>, enter <code>My first IFS project</code>.</li>
+   <li>Click <i>Finish</i>.</li>
+</ol>
+
+<p>Under <i>IFS Projects</i>, the project <code>hello</code> is now listed. Its directory contains the
+file <code>iproj.json</code> with the description, the build command <code>makei build</code> and the
+compile command <code>makei compile -f {filename}</code>.</p>
+
+<h2>3. Entering the Object Library</h2>
+
+<ol>
+   <li>Right-click <code>hello</code> and choose <i>Properties</i>.</li>
+   <li>On the page <i>IFS Project</i>, under <i>objlib</i>, enter <code>IFSPTUT</code>.</li>
+   <li>Click <i>Apply and Close</i>.</li>
+</ol>
+
+<p>The page writes the value to <code>iproj.json</code>. TOBi now creates the objects of the project in
+<code>IFSPTUT</code>.</p>
+
+<h2>4. Creating the Source and the Rules</h2>
+
+<p>Right-click <code>hello</code> and choose <i>Open SSH Terminal in Project Directory</i>. Copy the
+following lines, paste them into the terminal with Ctrl+V, and press Enter if necessary:</p>
+
+<pre><code>mkdir qrpglesrc
+cat &gt; Rules.mk &lt;&lt;'EOF'
+SUBDIRS = qrpglesrc
+EOF
+cat &gt; qrpglesrc/Rules.mk &lt;&lt;'EOF'
+HELLO.PGM: hello.pgm.rpgle
+EOF
+cat &gt; qrpglesrc/hello.pgm.rpgle &lt;&lt;'EOF'
+**free
+dsply 'Hello, IFS Projects!'
+*inlr = *on;
+EOF</code></pre>
+
+<p>The project now has three new files:</p>
+
+<table>
+   <tr><th>File</th><th>Content</th></tr>
+   <tr><td><code>qrpglesrc/hello.pgm.rpgle</code></td><td>The source of the program. The semicolon in
+      line 2 is missing on purpose.</td></tr>
+   <tr><td><code>qrpglesrc/Rules.mk</code></td><td>The rule that the program <code>HELLO</code> is
+      created from <code>hello.pgm.rpgle</code>.</td></tr>
+   <tr><td><code>Rules.mk</code></td><td>The subdirectories that TOBi is to build.</td></tr>
+</table>
+
+<p>TOBi builds only what the <code>Rules.mk</code> files name. Without them, <code>makei
+build</code> reports success but builds nothing.</p>
+
+<p>To see the files in <i>Remote Systems</i>, select <code>hello</code> and press F5.</p>
+
+<h2>5. Building the Project</h2>
+
+<p>Right-click <code>hello</code> and choose <i>Build</i>. The SSH terminal of the project shows how
+TOBi compiles the program with <code>CRTBNDRPG</code>. At the end, it reports:</p>
+
+<pre><code>✕ Failed to create HELLO.PGM!
+
+Objects:             1 failed 0 succeed 1 total
+ &gt; Failed objects:    HELLO.PGM
+Build Failed!</code></pre>
+
+<p>Then the <i>Error List</i> view shows the messages of the compiler, among them
+<code>RNF0637</code> for line 3: the compiler expects an operand. It notices only in line 3 that the
+statement of line 2 has not ended.</p>
+
+<h2>6. Fixing the Error</h2>
+
+<ol>
+   <li>In the <i>Error List</i>, double-click the message <code>RNF0637</code>. The editor opens
+      <code>hello.pgm.rpgle</code> at the line of the error.</li>
+   <li>Add a semicolon at the end of line 2:
+      <pre><code>dsply 'Hello, IFS Projects!';</code></pre></li>
+   <li>Save the file with Ctrl+S.</li>
+</ol>
+
+<h2>7. Building Again</h2>
+
+<p>Choose <i>Build</i> in the context menu of <code>hello</code> again. This time, the terminal
+reports:</p>
+
+<pre><code>✓ HELLO.PGM was created successfully!
+
+Objects:             0 failed 1 succeed 1 total
+Build Successful!</code></pre>
+
+<p>Check in the terminal that the program is in the library:</p>
+
+<pre><code>ls /QSYS.LIB/IFSPTUT.LIB</code></pre>
+
+<p>The output names <code>HELLO.PGM</code> and <code>EVFEVENT.FILE</code>, the file to which the
+compiler writes its messages.</p>
+
+<h2>Result</h2>
+
+<p>You have created an IFS project, built it with TOBi, and found and fixed an error with the <i>Error
+List</i>. You work with larger projects in the same way: you edit the files in RDi, build with
+<i>Build</i> and jump from the <i>Error List</i> to the errors.</p>
+
+<p>If you no longer need the library, delete it in the terminal with
+<code>system "DLTLIB LIB(IFSPTUT)"</code>.</p>
+
+<h2>Next</h2>
+
+<ul>
+   <li><a href="../introduction/build.html">How a Build Works</a></li>
+   <li><a href="../introduction/projects.html">IFS Projects and Local IFS Projects</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

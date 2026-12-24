@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Problems with the SSH Terminal</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Problems with the SSH Terminal</h1>
+
+<p class="shortdesc">What to do if a terminal does not sign on, asks for the password although it
+should not, or has no command history.</p>
+
+<p>The messages of the sign-on come from the SSH connector of the terminal of RDi. They are shown in the
+terminal itself and are in English; afterwards the terminal is disconnected. The plug-in writes messages
+without a dialog to the <i>Error Log</i> view of RDi.</p>
+
+<h2>Sign-On</h2>
+
+<table>
+   <tr><th>Symptom</th><th>Cause</th><th>Remedy</th></tr>
+   <tr><td>The terminal asks for the password (<i>Password Required</i>), although you have set up an
+      SSH key.</td><td>RDi does not load the key, or the IBM i does not accept
+      it:
+      <ul>
+         <li>By default, RDi loads only the keys <code>id_dsa</code> and <code>id_rsa</code> from
+            its SSH2 directory, e.g. no <code>id_ecdsa</code>.</li>
+         <li>The SSH library of RDi cannot read Ed25519 keys and keys in the newer OpenSSH
+            format.</li>
+         <li>It signs RSA keys only with <code>ssh-rsa</code>, which OpenSSH 8.8 and later rejects
+            without a setting of your own.</li>
+      </ul></td><td>Create an ECDSA key in PEM format and add it to the private keys under
+      <i>Window &gt; Preferences &gt; General &gt; Network Connections &gt; SSH2</i>, see
+      <a href="../howto/ssh_terminal.html">Working with the SSH Terminal</a>.</td></tr>
+   <tr><td>The terminal asks for the password, although <i>Use the password saved for the RSE
+      connection</i> is selected.</td><td>The plug-in passes the password only if the RSE connection
+      has a user ID and RDi has saved a password for it. Terminals that have been restored after a
+      restart never have a password.</td><td>Save the password when you sign on to the RSE connection,
+      enter a user ID in the connection, or set up an SSH key.</td></tr>
+   <tr><td>Before each terminal and each build, a dialog asks <i>Enter the user ID for
+      ...:</i></td><td>The RSE connection has no user ID. The plug-in does not store what you
+      enter.</td><td>Enter the user ID in the properties of the
+      connection.</td></tr>
+   <tr><td>The terminal shows <i>Error connecting ... : SSH Authentication failed.</i></td><td>Neither
+      the key nor the password has been accepted.</td><td>Check the password and the key. Also check
+      whether the plug-in should convert the user ID to lowercase: <i>Convert user ID to
+      lowercase</i> on the page <i>IFS Projects &gt; SSH Terminal</i> of the
+      preferences.</td></tr>
+   <tr><td>The terminal shows <i>Error connecting ... : Cannot locate host: ...</i> or <i>Cannot
+      connect to host: ...</i></td><td>The host name of the RSE connection is unknown, or no SSH server
+      answers on the port.</td><td>Check whether the SSH server of the IBM i is running, see
+      <a href="../installation/ssh_server.html">Setting Up the SSH Server and bash</a>, and whether
+      <i>SSH port:</i> in the preferences is correct.</td></tr>
+   <tr><td>An error dialog reports <i>No supported terminal implementation found. The TM Terminal of RDi
+      is not installed. ...</i></td><td>The terminal of RDi or its SSH connector is
+      missing.</td><td>Install the terminal of RDi. Without a terminal, build in the
+      job of the RSE connection: <i>Window &gt; Preferences &gt; IFS Projects</i>, <i>Run build and
+      compile commands</i>, <i>In a job of the RSE connection</i>, see
+      <a href="../howto/rse_job_build.html">Running Builds in the Job of the RSE
+      Connection</a>.</td></tr>
+   <tr><td>A terminal does not connect, without a message in the terminal. The <i>Error Log</i> shows
+      <i>Could not connect the terminal: ...</i></td><td>The terminal of RDi could not start the
+      connection.</td><td>The text after the colon names the cause.</td></tr>
+</table>
+
+<p>Changed preferences only apply to terminals that you open afterwards. Close a
+terminal that does not sign on, and open it again.</p>
+
+<h2>Usage</h2>
+
+<table>
+   <tr><th>Symptom</th><th>Cause</th><th>Remedy</th></tr>
+   <tr><td><b>Up</b>, <b>Down</b> and <b>Ctrl+R</b> do not get previous commands.</td><td>Your login
+      shell on the IBM i is bsh, the default shell. It has no command history.</td><td>Make bash
+      your login shell, see <a href="../installation/ssh_server.html">Setting Up the SSH Server and
+      bash</a>. Regardless of the shell, the <a href="../reference/ssh_terminal.html">command input
+      field</a> has a history of its own.</td></tr>
+   <tr><td>Keyboard shortcuts of RDi do not work while the terminal has the focus.</td><td>A connected
+      terminal with the focus passes the keys to the shell.</td><td>Click into another
+      view or an editor.</td></tr>
+   <tr><td>A build writes its command line into a terminal in which another build is still
+      running.</td><td>You have canceled the earlier build in the <i>Progress</i> view. This only stops
+      waiting for the build, not the build itself. After that, its terminal is considered
+      free.</td><td>Stop a build in the terminal with <b>Ctrl+C</b>, not in <i>Progress</i>.</td></tr>
+   <tr><td>The <i>Error Log</i> shows <i>Unsupported terminal encoding: ...</i></td><td>Java does not
+      know the encoding from the preferences.</td><td>On the page <i>IFS Projects &gt;
+      SSH Terminal</i>, enter a valid encoding, e.g. <code>UTF-8</code>.</td></tr>
+</table>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../reference/ssh_terminal.html">SSH Terminal View</a></li>
+   <li><a href="build_upload.html">Problems with Build, Upload and Syntax Check</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

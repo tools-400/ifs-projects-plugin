@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Export to Library Wizard</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Export to Library Wizard</h1>
+
+<p class="shortdesc">The wizard copies the sources of an IFS project or a local IFS project into members
+of a library. It has two pages: the settings and the preview. The procedure is described in
+<a href="../howto/export.html">Exporting a Project to a Library</a>.</p>
+
+<p>You open it with <i>Export to Library...</i> in the context menu of the project, see
+<a href="menus.html">Menu Items</a>. For a local IFS project, RDi first offers to save unsaved editors;
+the files of the workspace are exported.</p>
+
+<h2>Page 1: Settings</h2>
+
+<table>
+   <tr><th>Field</th><th>Default for the first export</th><th>Content</th></tr>
+   <tr><td><i>Library:</i></td><td><code>objlib</code> of <code>iproj.json</code>, without it
+      <code>curlib</code></td><td>Library of the source files, not QTEMP. If it is missing, the export
+      asks on <i>Next &gt;</i> whether to create it.</td></tr>
+   <tr><td colspan="3">Group <i>Source files</i>, one of the three options:</td></tr>
+   <tr><td><i>Name of the directory, otherwise by source type</i></td><td>selected</td><td>The source file
+      has the name of the directory of the file, e.g. <code>qrpglesrc/hello.pgm.rpgle</code> to
+      <code>QRPGLESRC(HELLO)</code>. Files in the project directory and in directories whose names are
+      not valid source file names go to the source file of their source type.</td></tr>
+   <tr><td><i>By source type, e.g. QRPGLESRC for RPGLE</i></td><td>–</td><td>The default source file of
+      the command that compiles the source, see <a href="file_types.html">File Extensions and Source
+      Types</a>.</td></tr>
+   <tr><td><i>One source file:</i></td><td>QSOURCE</td><td>All files into the specified source
+      file.</td></tr>
+   <tr><td colspan="3">Group <i>New source files</i>, only for source files that the export creates.
+      Existing source files keep their CCSID and record length.</td></tr>
+   <tr><td><i>CCSID:</i></td><td>1141</td><td>An EBCDIC CCSID with one byte per character. Select it from
+      the list or enter the number.</td></tr>
+   <tr><td><i>Record length:</i></td><td>112</td><td>Minimum record length including sequence number and
+      date (12 characters), 13 to 32766. If a file has longer lines, the new source file gets a longer
+      record length.</td></tr>
+   <tr><td><i>Further source types:</i></td><td>empty</td><td>Extensions that TOBi does not know as source
+      types, but that are to be exported, e.g. <code>tbl, xml</code>. The extension in uppercase becomes
+      the source type of the member.</td></tr>
+   <tr><td><i>Member text from %TEXT</i></td><td>on</td><td>Takes the comment <code>%TEXT</code> at the
+      beginning of the file as the text of the member and omits the comment block in the
+      member.</td></tr>
+</table>
+
+<p>The CCSID and the record length of the first export are set under <i>Window &gt; Preferences &gt; IFS
+Projects &gt; Export to Library</i>. From the second export on, the page shows the values of the last
+export of the project, for a local IFS project those of the current connection. They are saved on
+<i>Finish</i>.</p>
+
+<p>The export always converts the include directives, see <a href="include_conversion.html">Conversion of
+the Include Directives</a>.</p>
+
+<table>
+   <tr><th>Message</th><th>Cause</th></tr>
+   <tr><td><i>Enter a valid library name.</i></td><td>The name is empty or not a valid name: up to 10
+      characters of <code>A-Z</code>, <code>0-9</code>, <code>$</code>, <code>#</code>, <code>@</code>,
+      <code>_</code>, not starting with a digit or <code>_</code>.</td></tr>
+   <tr><td><i>QTEMP is not possible, because the export runs in a job of its own.</i></td><td>QTEMP is
+      specified as the library.</td></tr>
+   <tr><td><i>Enter a valid source file name.</i></td><td>The name under <i>One source file:</i> is
+      invalid.</td></tr>
+   <tr><td><i>Enter a CCSID from 1 to 65533.</i></td><td>The CCSID is not a number in this
+      range.</td></tr>
+   <tr><td><i>CCSID ... is not supported. ...</i></td><td>The CCSID is not an EBCDIC CCSID with one byte
+      per character.</td></tr>
+   <tr><td><i>Enter a record length from 13 to 32766.</i></td><td>The record length is out of
+      range.</td></tr>
+   <tr><td><i>Enter the further source types as names of up to 10 characters (A-Z, 0-9, $, #, @, _),
+      separated by commas.</i></td><td>A further source type is not a valid name. Commas, semicolons and
+      blanks are separators; a period at the beginning is allowed.</td></tr>
+</table>
+
+<p><i>Next &gt;</i> reads the files of the project and the library. The wizard reads the files only the
+first time; if you change a file afterwards, open the wizard again. If the library is missing, it asks:
+<i>Library ... does not exist. Do you want the export to create it?</i> With <i>No</i>, the page stays
+open. The library is not created until <i>Finish</i>.</p>
+
+<h2>Page 2: Preview</h2>
+
+<p><img src="assets/export_wizard_preview.png" alt="Preview page of the export with the summary, six files, one of them with an error, and the details of the selected file" /></p>
+
+<p>The group <i>Summary</i> is at the top:</p>
+
+<table>
+   <tr><th>Line</th><th>Content</th></tr>
+   <tr><td><i>Files:</i></td><td>How many files are exported and how many of them replace existing
+      members.</td></tr>
+   <tr><td><i>Not exported:</i></td><td>Only if there are any: the files without known source type by
+      extension, e.g. <code>mk (12), md (3)</code>, the eight most frequent ones.</td></tr>
+   <tr><td><i>Includes:</i></td><td>How many include directives are converted.</td></tr>
+   <tr><td><i>Library:</i></td><td>Only if it is created.</td></tr>
+   <tr><td><i>Source files:</i></td><td>Only if any are created: their names with CCSID and record
+      length.</td></tr>
+</table>
+
+<p>Below it, a table lists each file with a known or further source type, except hidden files and files in
+hidden directories. Columns:</p>
+
+<table>
+   <tr><th>Column</th><th>Content</th></tr>
+   <tr><td>Check box</td><td>Deselected files are not exported. The export then does not convert include
+      directives that refer to them.</td></tr>
+   <tr><td><i>File</i></td><td>Path in the project.</td></tr>
+   <tr><td><i>Member</i></td><td>Source file and member, e.g. <code>QRPGLESRC(HELLO)</code>.</td></tr>
+   <tr><td><i>Type</i></td><td>Source type of the member.</td></tr>
+   <tr><td><i>Status</i></td><td><i>New</i>, <i>Replace</i> (the member already exists), <i>Not
+      selected</i> or <i>Error</i>.</td></tr>
+   <tr><td><i>Problem</i></td><td>The first problem of the file, if there are several with the number of
+      the others, e.g. <i>... (+2)</i>. The tooltip of the row shows all of them.</td></tr>
+</table>
+
+<p>When you select a file, the field below the table shows its problems, the converted include directives
+and the text of the member. A double-click shows the source as it would be written into the member: on the
+tab <i>Result</i> with line numbers, on <i>Comparison</i> next to the file of the project.
+<i>Comparison</i> is available only if the export has changed something. <i>Find...</i> and
+<b>Ctrl+F</b> open the search of the editors; you cannot replace anything.</p>
+
+<p>To the right of the table are <i>Select All</i>, <i>Deselect All</i> and <i>Source Types...</i>. If
+there are files whose extension is probably a source type, the page names them in the message area.</p>
+
+<h3>Problems</h3>
+
+<p>Errors prevent the export of the file, warnings do not.</p>
+
+<table>
+   <tr><th>Problem</th><th>Type</th><th>Cause</th></tr>
+   <tr><td><i>The file name is not a valid member name (up to 10 characters before the first
+      period).</i></td><td>Error</td><td>The part before the first period is not a valid name, e.g.
+      because it is longer than 10 characters, starts with a digit or contains <code>-</code>.</td></tr>
+   <tr><td><i>Other files are exported into the same member.</i></td><td>Error</td><td>Several files
+      result in the same member, e.g. <code>hello.pgm.rpgle</code> and <code>hello.rpgle</code> in the
+      same directory. This applies to all these files.</td></tr>
+   <tr><td><i>The file could not be read: ...</i></td><td>Error</td><td>Read error.</td></tr>
+   <tr><td><i>... exists, but is not a source file.</i></td><td>Error</td><td>The library has a file with
+      the name of the source file that is not a source file.</td></tr>
+   <tr><td><i>Line ... has ... characters, the source file allows ....</i></td><td>Error</td><td>A line is
+      longer than the record length of an existing source file without the 12 characters for sequence
+      number and date. Tabs count up to the next tab stop (columns 1, 9, 17, ...).</td></tr>
+   <tr><td><i>Line ... contains characters, that do not exist in CCSID ....</i></td><td>Warning</td><td>The
+      first line with characters that the CCSID of the source file does not have.</td></tr>
+   <tr><td><i>Line ... contains bytes, that are not valid in the encoding of the file, ...</i></td><td>Warning</td><td>The
+      file is written in another encoding than its CCSID or its encoding in the workspace
+      says.</td></tr>
+   <tr><td><i>Line ...: ... is not a file of the project and is not converted.</i></td><td>Warning</td><td rowspan="5">An
+      include directive is not converted, see <a href="include_conversion.html">Conversion of the Include
+      Directives</a>.</td></tr>
+   <tr><td><i>Line ...: ... is not exported and is not converted.</i></td><td>Warning</td></tr>
+   <tr><td><i>Line ...: ... cannot be converted.</i></td><td>Warning</td></tr>
+   <tr><td><i>Line ...: the converted directive of ... does not fit into columns 7 to 80.</i></td><td>Warning</td></tr>
+   <tr><td><i>Line ...: ... is in another source file, which has to be specified with
+      INCFILE.</i></td><td>Warning</td></tr>
+</table>
+
+<p>If no file can be exported, the page reports <i>No file is exported.</i>, and <i>Finish</i> is
+disabled.</p>
+
+<h3>Further Source Types Dialog</h3>
+
+<p><i>Source Types...</i> opens a list of the extensions without known source type, with the columns
+<i>Extension</i>, <i>Files</i> (number), <i>Example</i> (the first file) and <i>Hint</i>. The further
+source types of the settings are checked. The extensions that are probably source types are at the top;
+<i>Hint</i> tells why:</p>
+
+<ul>
+   <li><i>source type of IBM, unknown to TOBi</i>, e.g. <code>TBL</code>,</li>
+   <li><i>action of Code for IBM i (.vscode/actions.json)</i>,</li>
+   <li><i>in the source directory ...</i>: the file is in a directory with <code>.ibmi.json</code> or with
+      files of known source types.</li>
+</ul>
+
+<p><i>Select Proposed</i> checks these extensions. The dialog never proposes documents, scripts, settings
+and binary files, e.g. <code>md</code>, <code>mk</code>, <code>sh</code> or <code>pdf</code>.
+<i>OK</i> replaces the further source types, also in the field on page 1, and computes the preview again;
+all files are then selected again.</p>
+
+<h2>Finish</h2>
+
+<p><i>Finish</i> saves the settings, closes the wizard and exports in the background. The
+<i>Progress</i> view shows <i>Exporting ... to ... ...</i>, the <i>Commands Log</i> view the commands:</p>
+
+<table>
+   <tr><th>Command</th><th>When</th></tr>
+   <tr><td><code>CRTLIB</code></td><td>The library is missing.</td></tr>
+   <tr><td><code>CRTSRCPF</code></td><td>For each new source file, with record length and CCSID.</td></tr>
+   <tr><td><code>ADDPFM</code></td><td>For each new member, with source type and text.</td></tr>
+   <tr><td><code>CPYFRMSTMF</code></td><td>For each member, with <code>MBROPT(*REPLACE)</code> and
+      <code>TABEXPN(*YES)</code>. This turns tabs into blanks.</td></tr>
+   <tr><td><code>CHGPFM</code></td><td>For each replaced member: source type and, with
+      <code>%TEXT</code>, the text. Without <code>%TEXT</code>, it keeps its text.</td></tr>
+</table>
+
+<p>Before the export replaces an existing member, it asks: <i>Member ... already exists. Do you want to
+replace it?</i> with <i>Yes</i>, <i>Yes to All</i>, <i>No</i>, <i>No to All</i> and <i>Cancel</i>.
+<i>Cancel</i> and <i>Cancel</i> in the <i>Progress</i> view end the export before the next file. At the
+end a dialog reports <i>Export of ... to ...: ... members created, ... replaced, ... skipped.</i>, in case
+of errors as a warning with up to 20 errors.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../howto/export.html">Exporting a Project to a Library</a></li>
+   <li><a href="file_types.html">File Extensions and Source Types</a></li>
+   <li><a href="include_conversion.html">Conversion of the Include Directives</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>AI Tools</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>AI Tools</h1>
+
+<p class="shortdesc">The optional feature <i>IFS Projects iAgentBridge</i> adds two tools to the MCP
+server of iAgentBridge: <code>ifs_projects_compile</code> and
+<code>ifs_projects_check_syntax</code>. This page describes their arguments, their result and how they
+run.</p>
+
+<h2>Requirements</h2>
+
+<ul>
+   <li>iAgentBridge version 1.1.0 or later and the feature <i>IFS Projects iAgentBridge</i>, see
+      <a href="../installation/install.html">Installing IFS Projects</a>.</li>
+   <li>Two approvals: under <i>Window &gt; Preferences &gt; iAgentBridge &gt; IFS Projects</i> for the
+      workspace and under <i>Project &gt; Properties &gt; IFS Project &gt; iAgentBridge</i> for each
+      project, see <a href="../howto/ai_agents.html">Letting AI Agents Compile on the
+      IBM i</a>.<span> The pages are described in
+      <a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Preferences:
+      IFS Projects</a> in the help of iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span></li>
+   <li>The tools work only with local IFS projects, not with IFS projects in <i>Remote
+      Systems</i>.</li>
+</ul>
+
+<p>An agent sees the tools under the name of the entry with which it is connected to RDi, in Claude
+Code e.g. as <code>mcp__rdi098__ifs_projects_compile</code>.</p>
+
+<h2>The Tools</h2>
+
+<table>
+   <tr><th>Tool</th><th>Corresponds to</th><th>Function</th></tr>
+   <tr><td><code>ifs_projects_compile</code></td><td><i>Build on IBM i</i> of a file</td><td>Uploads the
+      changes of the project to its directory in the IFS and runs the compile command from
+      <code>iproj.json</code> there or, without one, the default compile command of the preferences, e.g.
+      <code>makei compile -f hello.pgm.rpgle</code>. The objects are created as with a build that you
+      start yourself. If the command compiles further objects, their messages are returned,
+      too.</td></tr>
+   <tr><td><code>ifs_projects_check_syntax</code></td><td><i>Check Syntax</i></td><td>Uploads the changes
+      of the project and compiles an RPGLE or SQLRPGLE file with the library list and the include
+      directories from <code>iproj.json</code>, without creating an object. An SQLRPGLE source without
+      errors leaves a module in QTEMP of the job in which it was checked. How the check works is
+      explained in <a href="../introduction/syntax_check.html">How the Syntax Check
+      Works</a>.</td></tr>
+</table>
+
+<h2>Arguments</h2>
+
+<table>
+   <tr><th>Argument</th><th>Tool</th><th>Default</th><th>Content</th></tr>
+   <tr><td><code>file</code></td><td>both</td><td>required</td><td>Absolute path of a file of a local IFS
+      project, e.g. <code>C:/git/demo/qrpglesrc/hello.pgm.rpgle</code> or
+      <code>C:\git\demo\qrpglesrc\hello.pgm.rpgle</code>. On Windows, the tool converts a path from Git
+      Bash like <code>/c/git/demo/qrpglesrc/hello.pgm.rpgle</code>, but not a path from WSL like
+      <code>/mnt/c/git/...</code>.</td></tr>
+   <tr><td><code>minSeverity</code></td><td>both</td><td>10</td><td>Lowest severity of the messages that
+      the tool returns, 0 or higher: 0 returns all messages, 20 only errors.</td></tr>
+   <tr><td><code>maxMessages</code></td><td>both</td><td>100</td><td>Maximum number of messages, 1 or
+      higher. If there are more, <code>truncated</code> is <code>true</code>.</td></tr>
+   <tr><td><code>timeoutSeconds</code></td><td><code>ifs_projects_compile</code></td><td>600</td><td>Time
+      in seconds, 1 or higher, after which the tool cancels the upload or the compile command like
+      <i>Cancel</i> in RDi. It includes the upload and the time spent waiting for other builds of the
+      project. The tool does not answer until the upload or the command has ended; this can take up to
+      about 30 seconds longer. <code>ifs_projects_check_syntax</code> has no time limit and ignores the
+      argument.</td></tr>
+</table>
+
+<h2>Result</h2>
+
+<p>The result is a JSON object. A compile command that fails is a result with
+<code>"success": false</code>, not an error of the tool. Errors of the tool are messages in text form,
+see <a href="../troubleshooting/ai_messages.html">Messages of the AI Tools</a>.</p>
+
+<table>
+   <tr><th>Field</th><th>Present</th><th>Content</th></tr>
+   <tr><td><code>file</code></td><td>always</td><td>Local path of the file with <code>/</code>, e.g.
+      <code>C:/git/demo/qrpglesrc/hello.pgm.rpgle</code>.</td></tr>
+   <tr><td><code>command</code></td><td>always</td><td>For <code>ifs_projects_compile</code> the compile
+      command with the placeholders replaced, without the environment variables. For
+      <code>ifs_projects_check_syntax</code> the CL command of the compiler with the path of the file in
+      the IFS.</td></tr>
+   <tr><td><code>exitCode</code></td><td>only <code>ifs_projects_compile</code>, if known</td><td>Exit
+      code of the compile command. It is missing if the shell could not start.</td></tr>
+   <tr><td><code>success</code></td><td>always</td><td><code>ifs_projects_compile</code>: exit code 0 and
+      no message with a severity of 30 or higher. <code>ifs_projects_check_syntax</code>: no message with
+      a severity above 10.</td></tr>
+   <tr><td><code>highestSeverity</code></td><td>always</td><td>Highest severity of all messages,
+      regardless of <code>minSeverity</code>; 0 without messages.</td></tr>
+   <tr><td><code>counts</code></td><td>always</td><td>Number of messages per severity, e.g.
+      <code>{"30": 2, "00": 1}</code>. Only messages from <code>minSeverity</code> on are
+      counted.</td></tr>
+   <tr><td><code>truncated</code></td><td>always</td><td><code>true</code> if there are more messages from
+      <code>minSeverity</code> on than <code>maxMessages</code>.</td></tr>
+   <tr><td><code>messages</code></td><td>always</td><td>The messages of the compilers from the events
+      files, each with <code>file</code>, <code>line</code>, <code>column</code>,
+      <code>id</code>, <code>severity</code> and <code>text</code>, sorted by severity (descending), file
+      and line. <code>line</code> and <code>column</code> are missing for messages without a line, e.g.
+      <code>RNS9308</code>.</td></tr>
+   <tr><td><code>output</code></td><td>only without success</td><td>The last 30 lines of the output as a
+      list: for <code>ifs_projects_compile</code> the output of the command and the messages of the
+      plug-in, e.g. <code>Finished with exit code 2.</code>, for <code>ifs_projects_check_syntax</code>
+      the messages of the CL commands.</td></tr>
+</table>
+
+<p>An example for an RPGLE source with an error:</p>
+
+<pre><code>{
+  "file": "C:/git/demo/qrpglesrc/hello.pgm.rpgle",
+  "command": "makei compile -f hello.pgm.rpgle",
+  "exitCode": 2,
+  "success": false,
+  "highestSeverity": 30,
+  "counts": {
+    "30": 1
+  },
+  "truncated": false,
+  "messages": [
+    {
+      "file": "C:/git/demo/qrpglesrc/hello.pgm.rpgle",
+      "line": 5,
+      "column": 7,
+      "id": "RNF7030",
+      "severity": 30,
+      "text": "..."
+    }
+  ],
+  "output": [
+    "...",
+    "Finished with exit code 2."
+  ]
+}</code></pre>
+
+<p><b>Paths of the messages.</b> Files of the project have their local path in
+<code>messages</code>, other files their path in the IFS, e.g. a copy book in a directory of
+<code>includePath</code> outside of the project or an include file of the system. For an SQLRPGLE
+source, the lines are those of the source and its copy books, not those of the precompiled
+source.</p>
+
+<p><b>Language.</b> The texts of the compiler messages come from the IBM i. The messages of the plug-in
+in <code>output</code> are in the language of RDi, e.g. <code>Finished with exit code 2.</code> in an
+English RDi.</p>
+
+<p><b>No events files.</b> If <code>ifs_projects_compile</code> finds no events file after exit code 0,
+the result is successful and has no messages. The hint of the plug-in
+<i>No events files found. ...</i> is in <code>output</code> only if the command has failed. When this
+happens is described in <a href="../troubleshooting/build_upload.html">Problems with Build, Upload and
+Syntax Check</a>.</p>
+
+<h2>How the Tools Run</h2>
+
+<p>The tools upload the changes of the project like the menu items, to the same directory in the IFS.
+Unlike the menu items,</p>
+
+<ul>
+   <li>they do not connect, because RDi would ask for the password,</li>
+   <li>they do not save editors: if a file of the project has unsaved changes, they stop, because they
+      upload the files as they are on disk,</li>
+   <li>they do not ask before they replace files that have been changed in the IFS since the last
+      upload, but stop,</li>
+   <li><code>ifs_projects_compile</code> always compiles in a job of the RSE connection, never in the SSH
+      terminal, regardless of the preference <i>Run build and compile commands</i>,</li>
+   <li>they do not show the errors in the <i>Error List</i>.</li>
+</ul>
+
+<p>Before the compile command, <code>ifs_projects_compile</code> exports the environment variables of
+the project and of the preferences, like a build.</p>
+
+<p><b>One after the other.</b> While a tool is running, the server of iAgentBridge answers no other
+call. Uploads of the same project run one after the other, even if you and the agent upload at the same
+time. <code>ifs_projects_compile</code> waits for builds of the same project that run in a job of the
+RSE connection, and vice versa; builds in the SSH terminal do not wait.</p>
+
+<h2>Progress and Canceling</h2>
+
+<p>The <i>Progress</i> view shows a running tool as <i>iAgentBridge: Compiling hello.pgm.rpgle</i> or
+<i>iAgentBridge: Checking the syntax of hello.pgm.rpgle</i>. With <i>Cancel</i> there you cancel it; the
+agent then gets a message instead of a result.</p>
+
+<ul>
+   <li><code>ifs_projects_compile</code>: Canceling ends the upload after the file that is just being
+      uploaded, or the running compile command with all processes of its shell. If the command does not
+      end within 30 seconds, the plug-in ends the job in which it runs. Jobs that the command itself has
+      started can continue to run.</li>
+   <li><code>ifs_projects_check_syntax</code>: Canceling takes effect only after the CL command that is
+      just running. It does not cancel a running compiler.</li>
+</ul>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/ai_agents.html">AI Agents and Security</a></li>
+   <li><a href="../howto/ai_agents.html">Letting AI Agents Compile on the IBM i</a></li>
+   <li><a href="../troubleshooting/ai_messages.html">Messages of the AI Tools</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Installing IFS Projects</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Installing IFS Projects</h1>
+
+<p class="shortdesc">You install IFS Projects in RDi from its update site. Which additional features
+you select depends on whether you migrate members and whether AI agents are to compile.</p>
+
+<h2>Requirements</h2>
+
+<ul>
+   <li>RDi 9.6, 9.8 or 9.9 with a connection to the IBM i.</li>
+   <li>The SSH server of the IBM i, for the SSH terminal and for builds in the terminal. Without it, you
+      build in the job of the RSE connection.</li>
+   <li>TOBi or GNU Make from the open source packages of the IBM i.</li>
+   <li>Recommended: bash as login shell.</li>
+</ul>
+
+<p>How to set up the SSH server and bash is described in <a href="ssh_server.html">Setting Up the SSH
+Server and bash</a>.</p>
+
+<h2>Installing</h2>
+
+<ol>
+   <li>In RDi, choose <i>Help &gt; Install New Software...</i>.</li>
+   <li>Enter as update site:
+      <pre><code>https://tools-400.github.io/ifs-projects/update-site/eclipse/rdi8.0/</code></pre></li>
+   <li>In the category <i>IFS Projects</i>, select the features (see below), and follow the
+      wizard.</li>
+   <li>Restart RDi.</li>
+   <li>Reset the <i>Remote System Explorer</i> perspective: <i>Window &gt; Perspective &gt; Reset
+      Perspective...</i>. Only then does the <i>SSH Terminal</i> view have its place next to
+      <i>Remote System Details</i>, and <i>File &gt; New</i> offers <i>Local IFS Project</i>
+      directly.</li>
+</ol>
+
+<p>IFS Projects is also available on the Eclipse Marketplace.</p>
+
+<h2>The Features</h2>
+
+<table>
+   <tr><th>Feature</th><th>When you need it</th></tr>
+   <tr><td><i>IFS Projects</i></td><td>Always: IFS projects, local IFS projects, SSH terminal, export
+      and migration.</td></tr>
+   <tr><td><i>IFS Projects Help</i></td><td>For this help.</td></tr>
+   <tr><td><i>IFS Projects STRPREPRC Headers</i><br /><i>IFS Projects BUILD Headers</i><br /><i>IFS
+      Projects COMPILE Headers</i><br /><i>IFS Projects CPLCAS Headers</i></td><td>Only if you migrate
+      members that have headers of one of these build tools: <code>STRPREPRC</code>, the command
+      <code>BUILD</code> of Scott Klement, <code>COMPILE</code> of Alan Campin or
+      <code>CPLCAS</code> of Denis Robitaille. Select only the feature of your tool. If you select the
+      whole category, RDi installs all four.</td></tr>
+   <tr><td><i>IFS Projects iAgentBridge</i></td><td>Only if AI agents are to compile on the IBM i. It is
+      in a category of its own and needs the plug-in iAgentBridge 1.1.0 or later and the feature
+      <i>iAgentBridge Help</i>. Install both first, from the update site of iAgentBridge:
+      <code>https://tools-400.github.io/iagentbridge/update-site/eclipse/rdi8.0/</code></td></tr>
+</table>
+
+<h2>Homepage and Preview Versions</h2>
+
+<p>The homepage
+<a href="https://tools-400.github.io/ifs-projects/">https://tools-400.github.io/ifs-projects/</a> names
+the update site, the downloads and the manual with the change history. If there is a preview version,
+the homepage also names its update site.</p>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -2,4 +2,14 @@
 <?NLS TYPE="org.eclipse.help.toc"?>
 
 <toc label="Guides" link_to="toc/toc.xml#howto">
+   <topic label="Working with the SSH Terminal" href="html/howto/ssh_terminal.html" />
+   <topic label="Running Builds in the Job of the RSE Connection" href="html/howto/rse_job_build.html" />
+   <topic label="Setting Library Names per System with Environment Variables" href="html/howto/environment.html" />
+   <topic label="Assigning the Syntax Check to a Key" href="html/howto/syntax_key.html" />
+   <topic label="Setting Up an Existing Project as a Local IFS Project" href="html/howto/local_project.html" />
+   <topic label="Excluding Files from the Upload" href="html/howto/deployignore.html" />
+   <topic label="Exporting a Project to a Library" href="html/howto/export.html" />
+   <topic label="Migrating Source Files to an IFS Project" href="html/howto/migration.html" />
+   <topic label="Keeping the Member Build after the Migration" href="html/howto/mbr_build.html" />
+   <topic label="Letting AI Agents Compile on the IBM i" href="html/howto/ai_agents.html" />
 </toc>

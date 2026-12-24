@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>File Extensions and Source Types</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>File Extensions and Source Types</h1>
+
+<p class="shortdesc">A stream file <code>name.type</code> corresponds to the member <code>NAME</code>
+with the source type <code>TYPE</code>. This page lists the source types that IFS Projects knows, the
+extensions of the copy books and the rules for export, migration and syntax check.</p>
+
+<h2>Source Types of TOBi</h2>
+
+<p>The source type of a file is its extension after the last period, not case-sensitive:
+<code>hello.pgm.rpgle</code> has the source type <code>RPGLE</code>. IFS Projects knows the source types
+of TOBi. The table also lists the default source file, into which the export writes a file
+<i>by source type</i>:</p>
+
+<table>
+   <tr><th>Default source file</th><th>Source types</th></tr>
+   <tr><td><code>QRPGLESRC</code></td><td>RPGLE, SQLRPGLE</td></tr>
+   <tr><td><code>QRPGSRC</code></td><td>RPG, SQLRPG</td></tr>
+   <tr><td><code>QCLSRC</code></td><td>CLLE, CLP</td></tr>
+   <tr><td><code>QCBLLESRC</code></td><td>CBLLE, SQLCBLLE</td></tr>
+   <tr><td><code>QCBLSRC</code></td><td>CBL</td></tr>
+   <tr><td><code>QCSRC</code></td><td>C, SQLC</td></tr>
+   <tr><td><code>QCPPSRC</code></td><td>CPP, SQLCPP</td></tr>
+   <tr><td><code>QDDSSRC</code></td><td>DSPF, PRTF, PF, LF</td></tr>
+   <tr><td><code>QMNUSRC</code></td><td>MENU, MENUSRC, MNUDDS, MNUCMD</td></tr>
+   <tr><td><code>QCMDSRC</code></td><td>CMD, CMDSRC</td></tr>
+   <tr><td><code>QPNLSRC</code></td><td>PNLGRP, PNLGRPSRC</td></tr>
+   <tr><td><code>QSRVSRC</code></td><td>BND, ILESRVPGM</td></tr>
+   <tr><td><code>QSQLSRC</code></td><td>SQL, TABLE, PFSQL, VIEW, INDEX, SQLPRC, SQLUDF, SQLUDT, SQLTRG,
+      SQLSEQ, SQLALIAS, SQLVAR</td></tr>
+   <tr><td><code>QQMQRYSRC</code></td><td>QMQRY</td></tr>
+   <tr><td><code>QTXTSRC</code></td><td>TXT</td></tr>
+   <tr><td><code>QSRC</code></td><td>MODULE, ILEPGM, FILE, BNDDIR, DTAARA, DTAQ, SYSTRG, MSGF, WSCSTSRC and
+      all further source types</td></tr>
+</table>
+
+<h2>Copy Books</h2>
+
+<p>A copy book has the extension of its source type, followed by <code>inc</code>, and this source
+type:</p>
+
+<table>
+   <tr><th>Extension</th><th>Source type</th></tr>
+   <tr><td><code>.rpgleinc</code></td><td>RPGLE</td></tr>
+   <tr><td><code>.sqlrpgleinc</code></td><td>SQLRPGLE</td></tr>
+   <tr><td><code>.clleinc</code></td><td>CLLE</td></tr>
+   <tr><td><code>.clinc</code> (Code for IBM i)</td><td>CLLE</td></tr>
+   <tr><td>any other source type with <code>inc</code>, e.g. <code>.cblleinc</code></td><td>the source
+      type</td></tr>
+</table>
+
+<p><code>.inc</code> alone is not a source type.</p>
+
+<h2>Export</h2>
+
+<ul>
+   <li>Files with a source type of TOBi are exported, and files with a <i>further source type</i> of the
+      settings of the export. For the latter, the extension in uppercase becomes the source type, e.g.
+      <code>qddssrc/table.tbl</code> becomes the member <code>TABLE</code> of type
+      <code>TBL</code>.</li>
+   <li>The member has the name of the file up to the first period, in uppercase: up to 10 characters of
+      <code>A-Z</code>, <code>0-9</code>, <code>$</code>, <code>#</code>, <code>@</code> and
+      <code>_</code>, not starting with a digit or <code>_</code>. <code>$util_1.rpgleinc</code> becomes
+      <code>$UTIL_1</code>; <code>1hello.rpgle</code>, <code>my-pgm.rpgle</code> and
+      <code>änderung.rpgle</code> do not result in a valid name.</li>
+   <li>Not exported are hidden files, i.e. paths with a part that starts with a period, e.g.
+      <code>.github/release.cmd</code>, and the files that the upload leaves out, too, see
+      <a href="../howto/deployignore.html">Excluding Files from the Upload</a>.</li>
+   <li>With <i>Name of the directory, otherwise by source type</i>, only the last directory of the path
+      counts: <code>src/rpg/utils.rpgle</code> goes to <code>RPG</code>.</li>
+</ul>
+
+<p>The extensions that are probably source types, and those that the export never proposes, are listed
+in <a href="export_wizard.html">Export to Library Wizard</a>.</p>
+
+<h2>Migration</h2>
+
+<ul>
+   <li>The member <code>NAME</code> of type <code>TYPE</code> in the source file <code>QXXXSRC</code>
+      becomes <code>qxxxsrc/name.type</code>, all in lowercase; <code>$</code> and <code>#</code> remain.
+      <code>QRPGLESRC(HELLO)</code> becomes <code>qrpglesrc/hello.rpgle</code>.</li>
+   <li>A copy book gets <code>.&lt;type&gt;inc</code> if TOBi knows the source type, e.g.
+      <code>qcpysrc/consts.rpgleinc</code>; CL copy books get <code>.clleinc</code>. For a source type
+      that TOBi does not know, the extension remains the source type, e.g.
+      <code>qcpysrc/old.rpg38</code>.</li>
+   <li>A member becomes a copy book if another member includes it with an include directive that the
+      migration converts. If more than half of the members of a source type in a source file are copy
+      books, the other members of this type become copy books, too, except those whose header creates an
+      object.</li>
+   <li>The wizard does not migrate a member without a source type.</li>
+</ul>
+
+<p><b>Encoding.</b> The migration writes the files in UTF-8 (CCSID 1208). It writes an XML file whose
+declaration names another encoding in that encoding, if it is supported and contains all
+characters:</p>
+
+<table>
+   <tr><th>Encoding</th><th>CCSID</th></tr>
+   <tr><td>UTF-8</td><td>1208</td></tr>
+   <tr><td>ISO-8859-1</td><td>819</td></tr>
+   <tr><td>ISO-8859-15</td><td>923</td></tr>
+   <tr><td>windows-1252</td><td>1252</td></tr>
+   <tr><td>US-ASCII</td><td>367</td></tr>
+</table>
+
+<p>On the upload, new stream files of local IFS projects get the same CCSIDs according to their encoding
+in the workspace; any other encoding results in 1208.</p>
+
+<h2>Syntax Check</h2>
+
+<p><i>Check Syntax</i> checks files with the extension <code>.rpgle</code> or <code>.sqlrpgle</code>
+after the last period, not case-sensitive, e.g. <code>hello.pgm.rpgle</code> or
+<code>DSPSRCR1.RPGLE</code>. It does not check copy books like <code>consts.rpgleinc</code>. The object
+of the check has the name of the file up to the first period, in uppercase; if that is not a valid name,
+it is called <code>IFSCHECK</code>.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/members.html">From Members to Stream Files and Back</a></li>
+   <li><a href="include_conversion.html">Conversion of the Include Directives</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

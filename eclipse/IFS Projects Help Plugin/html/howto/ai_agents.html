@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Letting AI Agents Compile on the IBM i</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Letting AI Agents Compile on the IBM i</h1>
+
+<p class="shortdesc">An AI agent like Claude Code can compile the files of a local IFS project on the
+IBM i through RDi and check their syntax. To make this possible, you install a feature, connect the
+agent to RDi and approve the project.</p>
+
+<h2>1. Installing</h2>
+
+<ol>
+   <li>Install the plug-in iAgentBridge 1.1.0 or later with the feature <i>iAgentBridge
+      Help</i> from the update site of iAgentBridge.</li>
+   <li>From the update site of IFS Projects, install the feature <i>IFS Projects
+      iAgentBridge</i>, and restart RDi.</li>
+</ol>
+
+<p>For the update sites, see <a href="../installation/install.html">Installing IFS Projects</a>.</p>
+
+<h2>2. Connecting the Agent to RDi</h2>
+
+<p>Connect the agent to the MCP server of iAgentBridge as described in the
+<a href="https://tools-400.github.io/iagentbridge/help/">help of iAgentBridge</a>. The agent
+then sees the tools <code>ifs_projects_compile</code> and <code>ifs_projects_check_syntax</code>,
+in Claude Code with the name of the server in front, e.g.
+<code>mcp__rdi098__ifs_projects_compile</code>.</p>
+
+<h2>3. Approving the Tools</h2>
+
+<p>The tools run only after two approvals:</p>
+
+<ol>
+   <li>for the workspace: <i>Window &gt; Preferences &gt; iAgentBridge &gt; IFS Projects</i>,
+      <i>Allow AI agents to compile on the IBM i</i>,</li>
+   <li>for each project: <i>Properties &gt; IFS Project &gt; iAgentBridge</i>, <i>Allow AI agents to
+      compile this project on the IBM i</i>.</li>
+</ol>
+
+<p><span>What the approvals mean is described on the page
+<a href="PLUGINS_ROOT/de.tools400.ifsprojects.iagentbridge.help/html/reference/preferences_ifsprojects.html">Preferences:
+IFS Projects</a> in the help of iAgentBridge.<enablement>
+   <with variable="platform">
+      <test property="org.eclipse.core.runtime.isBundleInstalled" args="de.tools400.ifsprojects.iagentbridge.help" />
+   </with>
+</enablement></span>
+<span>Why two approvals are needed is explained in <a href="../introduction/ai_agents.html">AI Agents and
+Security</a>.</span></p>
+
+<h2>4. Before Each Task for the Agent</h2>
+
+<ul>
+   <li>Connect the RSE connection of the project in RDi. The tools do not connect it,
+      because RDi would ask for the password.</li>
+   <li>Save your changes in the editors. If a file of the project has unsaved changes,
+      the tools stop, because they upload the files as they are on disk.</li>
+</ul>
+
+<p>The <i>Progress</i> view shows a running task; <i>Cancel</i> there stops it.</p>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

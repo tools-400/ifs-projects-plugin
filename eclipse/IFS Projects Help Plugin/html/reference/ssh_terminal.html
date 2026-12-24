@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>SSH Terminal View</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>SSH Terminal View</h1>
+
+<p class="shortdesc">The <i>SSH Terminal</i> view contains all SSH terminals: on the left the active
+terminal, on the right the list of all terminals. This page describes toolbar, menus and keys of the
+view.</p>
+
+<p><img src="assets/ssh_terminal.png" alt="SSH Terminal view, maximized: on the left the terminal DEMO400: ifspimg after the command ls, on the right the list with a second, disconnected terminal" /></p>
+
+<p>The view opens with the first terminal. If you have closed it, open it with
+<i>Window &gt; Show View &gt; Other... &gt; IFS Projects &gt; SSH Terminal</i>. Closing the view
+disconnects and closes all terminals. How you open terminals is described in
+<a href="../howto/ssh_terminal.html">Working with the SSH Terminal</a>.</p>
+
+<h2>Terminal List</h2>
+
+<ul>
+   <li>The list is sorted by name. A terminal icon stands for a connected terminal, a gray one for a
+      disconnected terminal, an error icon for a terminal that could not be created.</li>
+   <li>A click shows the terminal on the left. A double-click also connects it if it is disconnected, and
+      gives it the focus.</li>
+   <li>The default name is the name of the connection and the last part of the directory, e.g.
+      <code>DEMO400: src</code>, for the home directory <code>DEMO400: ~</code>. Another terminal with the
+      same name is called <code>DEMO400: src (2)</code>.</li>
+   <li>The title of the view shows the name of the active terminal, followed by
+      <i>[disconnected]</i> if it is disconnected. Its tooltip shows user, host and directory, e.g.
+      <code>jsmith@demo400:/home/jsmith/src</code>.</li>
+   <li>Without a terminal, the left side shows <i>No terminal is open. Open a terminal with the context menu
+      of the 'Remote Systems' view.</i></li>
+</ul>
+
+<h2>Toolbar</h2>
+
+<table>
+   <tr><th>Button</th><th>Function</th></tr>
+   <tr><td><i>Connect</i> / <i>Disconnect</i></td><td>One button: disconnects the active terminal if it is
+      connected, otherwise connects it again and changes to its directory.</td></tr>
+   <tr><td><i>Scroll Lock</i></td><td>Switches the scroll lock of the active terminal on or
+      off.</td></tr>
+   <tr><td><i>Clear</i></td><td>Clears the active terminal except for the line of the cursor, usually the
+      prompt with what you have already typed. Nothing is sent to the shell.</td></tr>
+   <tr><td><i>Command Input Field</i></td><td>Shows or hides the command input field of the active terminal,
+      see below.</td></tr>
+   <tr><td><i>New Terminal</i></td><td>Opens another terminal with the same connection and the same
+      directory as the active one. Builds never use this terminal.</td></tr>
+</table>
+
+<h2>View Menu</h2>
+
+<table>
+   <tr><th>Menu item</th><th>Function</th></tr>
+   <tr><td><i>Connect All</i></td><td>Connects all disconnected terminals again.</td></tr>
+   <tr><td><i>Disconnect All</i></td><td>Disconnects all terminals.</td></tr>
+   <tr><td><i>Close All</i></td><td>Disconnects and closes all terminals without asking. The view stays
+      open.</td></tr>
+</table>
+
+<h2>Context Menu of the List</h2>
+
+<p>You can select several terminals in the list.</p>
+
+<table>
+   <tr><th>Menu item</th><th>Function</th></tr>
+   <tr><td><i>Connect</i></td><td>Connects the selected terminals that are disconnected.</td></tr>
+   <tr><td><i>Disconnect</i></td><td>Disconnects the selected terminals.</td></tr>
+   <tr><td><i>Rename...</i></td><td>Gives the selected terminal a name of its own. An empty name restores the
+      default name.</td></tr>
+   <tr><td><i>Close</i></td><td>Disconnects and closes the selected terminals without asking.</td></tr>
+</table>
+
+<p>The context menu in the terminal itself comes from the terminal of RDi: it copies, pastes, selects
+everything and clears the terminal like <i>Clear</i>.</p>
+
+<h2>Keys</h2>
+
+<table>
+   <tr><th>Key</th><th>Function</th></tr>
+   <tr><td><b>Ctrl+C</b></td><td>Copies the selected text and clears the selection. Without a selection, it
+      cancels the running command.</td></tr>
+   <tr><td><b>Ctrl+V</b></td><td>Pastes the text of the clipboard.</td></tr>
+   <tr><td><b>Shift+Page Up</b>, <b>Shift+Page Down</b></td><td>Scrolls back or forward by one
+      page.</td></tr>
+   <tr><td><b>Ctrl+Shift+Home</b>, <b>Ctrl+Shift+End</b></td><td>Scrolls to the beginning or to the
+      end.</td></tr>
+</table>
+
+<p>All other keys go to the shell while the terminal has the focus and is connected, e.g.
+<b>Up</b>, <b>Down</b> and <b>Ctrl+R</b> for the command history of bash or <b>Ctrl+A</b>
+and <b>Ctrl+E</b> for the start and end of the line. The key bindings of RDi have no effect then. On
+macOS, <b>Cmd+C</b> and <b>Cmd+V</b> copy and paste; <b>Ctrl+C</b> cancels the command.</p>
+
+<h2>Command Input Field</h2>
+
+<p>The command input field is an input line per terminal, with its own history of 100 commands. The Enter
+key sends the line to the shell. <b>Up</b> and <b>Down</b> scroll through the history, even if your login
+shell has none. The history belongs to the terminal; it is not kept after a restart of RDi.</p>
+
+<h2>Opening and Reusing</h2>
+
+<p>The menu items for opening are listed in <a href="menus.html">Menu Items</a>. <i>Open SSH Terminal
+...</i> uses an open terminal if it has the same connection, the same host, port and user and the same
+directory; it connects a disconnected one again. This also applies to the terminal in which a project is
+built. <i>Open New SSH Terminal ...</i> always opens another one.</p>
+
+<p>After connecting, the plug-in writes <code>cd '&lt;directory&gt;'</code> to the shell, for the home
+directory nothing. Port, encoding and time limits come from the
+<a href="preferences.html">Preferences</a>, host and user ID from the RSE connection. If the connection has
+no user ID, the plug-in asks for it before each opening and each build: <i>Enter the user ID for
+...:</i></p>
+
+<h2>Builds in the Terminal</h2>
+
+<p>A build writes a line like this to the terminal of the project:</p>
+
+<pre><code>cd '/home/jsmith/demo' &amp;&amp; ENVCMD='...' &amp;&amp; export ENVCMD &amp;&amp; ( _ifsp=...; . '/home/jsmith/.ifsprojects/tmp/ifsprojects.sh'; makei build; _ifsp_end $? )</code></pre>
+
+<p>The parentheses are a subshell, which reports through files in <code>.ifsprojects/tmp</code> when the
+build ends, see <a href="../introduction/build.html">How a Build Works</a>. The exported variables stay set
+in the shell. With <i>Reuse the terminal of a project for building</i>, a build uses the first terminal
+that an earlier build of the project has opened and in which no build is running anymore; it connects a
+disconnected one first. If a build is running in all of them, it opens another one. A build never uses
+terminals that you have opened yourself. Without the setting, each build opens a new terminal.</p>
+
+<h2>After a Restart</h2>
+
+<p>With <i>Restore terminals after a restart (disconnected)</i>, the terminals are in the list again after
+the restart, disconnected and with their names. The plug-in does not store password and command. A restored
+terminal connects with the values with which it was opened, not with the current preferences.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../howto/ssh_terminal.html">Working with the SSH Terminal</a></li>
+   <li><a href="../troubleshooting/ssh_terminal.html">Problems with the SSH Terminal</a></li>
+   <li><a href="preferences.html">Preferences</a>: page <i>SSH Terminal</i></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -2,4 +2,6 @@
 <?NLS TYPE="org.eclipse.help.toc"?>
 
 <toc label="Getting Started" link_to="toc/toc.xml#gettingstarted">
+   <topic label="Creating and Building the First IFS Project" href="html/gettingstarted/first_project.html" />
+   <topic label="Building a Git Clone as a Local IFS Project" href="html/gettingstarted/git_clone.html" />
 </toc>

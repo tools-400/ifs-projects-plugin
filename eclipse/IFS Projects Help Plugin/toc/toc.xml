@@ -1,23 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?NLS TYPE="org.eclipse.help.toc"?>
 
-<toc label="IFS Projects">
-   <topic label="Introduction">
+<toc label="IFS Projects" topic="html/introduction/introduction.html">
+   <topic label="Introduction" href="html/introduction/introduction.html">
+      <topic label="IFS Projects and Local IFS Projects" href="html/introduction/projects.html" />
+      <topic label="How a Build Works" href="html/introduction/build.html" />
+      <topic label="How the Syntax Check Works" href="html/introduction/syntax_check.html" />
+      <topic label="How Local Projects Get into the IFS" href="html/introduction/upload.html" />
+      <topic label="From Members to Stream Files and Back" href="html/introduction/members.html" />
+      <topic label="AI Agents and Security" href="html/introduction/ai_agents.html" />
       <anchor id="introduction" />
    </topic>
-   <topic label="Installation">
+   <topic label="Installation" href="html/installation/index.html">
       <anchor id="installation" />
    </topic>
-   <topic label="Getting Started">
+   <topic label="Getting Started" href="html/gettingstarted/index.html">
       <anchor id="gettingstarted" />
    </topic>
-   <topic label="Guides">
+   <topic label="Guides" href="html/howto/index.html">
       <anchor id="howto" />
    </topic>
-   <topic label="Reference">
+   <topic label="Reference" href="html/reference/index.html">
       <anchor id="reference" />
    </topic>
-   <topic label="Troubleshooting">
+   <topic label="Troubleshooting" href="html/troubleshooting/index.html">
       <anchor id="troubleshooting" />
    </topic>
 </toc>

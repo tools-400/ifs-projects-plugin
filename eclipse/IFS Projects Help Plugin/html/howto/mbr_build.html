@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Keeping the Member Build after the Migration</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Keeping the Member Build after the Migration</h1>
+
+<p class="shortdesc">The migration converts the include directives to stream files. If the members are
+to be built from the library afterwards, too, e.g. until the end of a transition period, the
+migration keeps the old directives in a condition. The member build then defines
+<code>MBR_BUILD</code>.</p>
+
+<h2>1. Selecting the Option for the Migration</h2>
+
+<p>On the first page of the wizard <i>Migrate to IFS Project</i>, select the option
+<i>Keep the RPG directives of the members for the member build (/if
+defined(MBR_BUILD))</i>. The migration then writes each converted directive like this:</p>
+
+<pre><code>/if defined(MBR_BUILD)
+/copy QCPYSRC,CONSTS
+/else
+/copy 'qcpysrc/consts.rpgleinc'
+/endif</code></pre>
+
+<p>This applies to <code>/COPY</code>, <code>/INCLUDE</code> and <code>EXEC SQL INCLUDE</code> in members
+of type RPGLE and SQLRPGLE, also in copy books. In fixed form, the migration writes the directives in
+uppercase. CL sources get no condition.</p>
+
+<p>The build from the IFS needs nothing else: Without <code>MBR_BUILD</code>, the directives after
+<code>/else</code> apply.</p>
+
+<h2>2. Defining MBR_BUILD in the Member Build</h2>
+
+<p>For RPGLE, specify <code>DEFINE(MBR_BUILD)</code> when you compile, e.g.:</p>
+
+<pre><code>CRTBNDRPG PGM(MYLIB/HELLO) SRCFILE(MYLIB/QRPGLESRC) DEFINE(MBR_BUILD)</code></pre>
+
+<p>For SQLRPGLE, the SQL precompiler also needs the preprocessing of the RPG directives. Otherwise
+it ignores the condition and fails at the <code>EXEC SQL INCLUDE</code> of the stream file:</p>
+
+<pre><code>CRTSQLRPGI OBJ(MYLIB/ORDERS) SRCFILE(MYLIB/QRPGLESRC) OBJTYPE(*MODULE)
+           RPGPPOPT(*LVL2) COMPILEOPT('DEFINE(MBR_BUILD)')</code></pre>
+
+<p>If you build the members with <code>STRPREPRC</code> or another build tool, enter the
+parameters in its header or script. The migration does not change the headers.</p>
+
+<h2>When the Transition Period Ends</h2>
+
+<p>If you only build from the IFS, the conditions can stay: Without <code>MBR_BUILD</code>, they have no
+effect. If you want to remove them, keep the line after <code>/else</code> in each case.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="migration.html">Migrating Source Files to an IFS Project</a></li>
+   <li><a href="../introduction/members.html">From Members to Stream Files and Back</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

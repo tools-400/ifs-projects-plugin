@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Running Builds in the Job of the RSE Connection</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Running Builds in the Job of the RSE Connection</h1>
+
+<p class="shortdesc">Instead of in the SSH terminal, IFS Projects can run the build and compile commands
+in the background, in a job of the RDi connection. You need this e.g. if the SSH server of the IBM i
+is not running.</p>
+
+<h2>Switching</h2>
+
+<ol>
+   <li>Choose <i>Window &gt; Preferences</i> and the page <i>IFS Projects</i>.</li>
+   <li>Under <i>Run build and compile commands</i>, select the option <i>In a job of the RSE
+      connection (output in the Commands Log view)</i>.</li>
+   <li>Click <i>Apply and Close</i>.</li>
+</ol>
+
+<p>The setting applies to all projects of the workspace. The check box <i>Reuse the terminal of a
+project for building</i> then has no effect and is disabled.</p>
+
+<h2>What Changes</h2>
+
+<ul>
+   <li>The output of the build is shown in the <i>Commands Log</i> view: first, which command runs in
+      which directory, then each line of the output, and at the end <code>Finished with exit code
+      ...</code>.</li>
+   <li>For TOBi, the <i>Progress</i> view shows how many objects have been created and how many have
+      failed, and which object is being created.</li>
+   <li><i>Cancel</i> in the <i>Progress</i> view stops the build with all processes that it has
+      started. If they do not end within 30 seconds, IFS Projects disconnects the connection,
+      and the <i>Commands Log</i> reports that the command may still be running on the server.</li>
+   <li>Builds of the same project run one after the other, never at the same time.</li>
+   <li>Afterwards the <i>Error List</i> shows the messages of the compilers, like after a build in the
+      terminal. If IFS Projects finds no messages, the <i>Commands Log</i> tells the reason: The
+      objects must be compiled with <code>OPTION(*EVENTF)</code>.</li>
+</ul>
+
+<h2>Making Sure That the Job Finds TOBi</h2>
+
+<p>The job does not sign on with SSH and therefore has no login shell. It uses bash if
+<code>/QOpenSys/pkgs/bin/bash</code> exists, otherwise <code>sh</code>. Before the command, it reads
+<code>/QOpenSys/etc/profile</code> and your profile: with bash, the first existing file of
+<code>~/.bash_profile</code>, <code>~/.bash_login</code> and <code>~/.profile</code>, with sh
+<code>~/.profile</code>. If the job does not find <code>makei</code> or
+<code>gmake</code>, extend the variable <code>PATH</code> in your profile:</p>
+
+<pre><code>PATH=/QOpenSys/pkgs/bin:$PATH
+export PATH</code></pre>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/build.html">How a Build Works</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Setting Library Names per System with Environment Variables</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Setting Library Names per System with Environment Variables</h1>
+
+<p class="shortdesc">If you build the same project on several systems or into several libraries, do not
+write the library into <code>iproj.json</code> as a fixed name, but as a variable. You set the value in
+RDi, separately for each connection.</p>
+
+<h2>1. Using the Variable in iproj.json</h2>
+
+<p>In <code>iproj.json</code>, write <code>&amp;NAME</code> instead of the name, e.g.:</p>
+
+<pre><code>"objlib": "&amp;APPLIB",
+"curlib": "&amp;APPLIB"</code></pre>
+
+<p>During the build, TOBi inserts the values of the variables in <code>objlib</code>, <code>curlib</code>,
+<code>preUsrlibl</code>, <code>postUsrlibl</code>, <code>includePath</code> and
+<code>setIBMiEnvCmd</code>. For the syntax check, IFS Projects does the same. If a variable is not
+set, TOBi stops with an error.</p>
+
+<h2>2. Setting the Value for the Project</h2>
+
+<ol>
+   <li>Right-click the project, an IFS project in <i>Remote Systems</i>, a local IFS project in the
+      <i>Project Explorer</i>, and choose <i>Properties</i>.</li>
+   <li>Select the page <i>IFS Project &gt; Environment</i>. The page lists the variables that
+      <code>iproj.json</code> uses. If one of them is missing, the page adds it with an empty
+      value.</li>
+   <li>Under <i>Environment variables</i>, enter one variable per line, e.g.
+      <code>APPLIB=MYAPPT</code>. Lines that start with <code>#</code> are comments.
+      Names consist of letters, digits and underscores.</li>
+   <li>Click <i>Apply and Close</i>.</li>
+</ol>
+
+<p>The values are stored in the workspace of RDi, not in the files of the project. Each connection has
+its own values: That is why a local IFS project that you build on another connection, and the IFS
+project of the same sources on another system, get values of their own.</p>
+
+<h2>3. Setting Default Values for All Projects (Optional)</h2>
+
+<p>If a value applies to most projects, set it under <i>Window &gt; Preferences &gt; IFS
+Projects</i> in the field <i>Environment variables</i> of the group <i>Defaults of IFS
+projects</i>. A variable of the project with the same name takes precedence, even if its value is
+empty.</p>
+
+<h2>How the Variables Are Passed</h2>
+
+<p>IFS Projects exports the variables before each build and compile command, in the SSH terminal as well
+as in the job of the RSE connection. In the SSH terminal, they stay set in the shell afterwards. That is
+why you can also use them in commands of your own and in <code>Rules.mk</code>, e.g. as
+<code>$(APPLIB)</code>.</p>
+
+<p>Another example is a command that prepares the environment of the build and differs from system to
+system: <code>"setIBMiEnvCmd": ["&amp;ENVCMD"]</code> with
+<code>ENVCMD=CHGSYSLIBL LIB(MYLIB) OPTION(*REMOVE)</code>.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../gettingstarted/git_clone.html">Building a Git Clone as a Local IFS Project</a>
+      (tutorial with a variable)</li>
+   <li><a href="../introduction/build.html">How a Build Works</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

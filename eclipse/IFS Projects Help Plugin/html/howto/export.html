@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Exporting a Project to a Library</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Exporting a Project to a Library</h1>
+
+<p class="shortdesc">The export copies the sources of a project into members of a library, e.g.
+for a change management system that works with members. The files of the project are not
+changed.</p>
+
+<h2>1. Starting the Wizard</h2>
+
+<p>Right-click the project and choose <i>Export to Library...</i>: an IFS project in <i>Remote
+Systems</i>, a local IFS project in the <i>Project Explorer</i>. For a local IFS project, RDi first
+offers to save unsaved changes; the files of the workspace are exported.</p>
+
+<h2>2. Choosing the Target and the Options</h2>
+
+<ol>
+   <li><i>Library</i> shows <code>objlib</code> from <code>iproj.json</code>, without it
+      <code>curlib</code>. Change it, if necessary.</li>
+   <li>Under <i>Source files</i>, choose where the files go:
+      <ul>
+         <li><i>Name of the directory, otherwise by source type</i> (default):
+            <code>qrpglesrc/hello.pgm.rpgle</code> goes to <code>QRPGLESRC</code>.</li>
+         <li><i>By source type, e.g. QRPGLESRC for RPGLE</i>: into the default source file of the command
+            that compiles the source.</li>
+         <li><i>One source file</i>: all files into the source file that you specify.</li>
+      </ul></li>
+   <li>Under <i>New source files</i> there are <i>CCSID</i> and <i>Record length</i> for source files
+      that the export creates. The CCSID must be an EBCDIC CCSID with one byte per character.</li>
+   <li>Under <i>Further source types</i>, enter extensions that TOBi does not know, but that are
+      sources, e.g. <code>tbl, xml</code>.</li>
+   <li><i>Member text from %TEXT</i> takes the comment <code>%TEXT</code> at the beginning of a
+      file as the text of the member.</li>
+   <li>Click <i>Next</i>. If the library does not exist, the export asks whether it shall create
+      it.</li>
+</ol>
+
+<h2>3. Checking the Preview</h2>
+
+<p>The second page lists each file with member, source type and status: <i>New</i>,
+<i>Replace</i> or <i>Error</i>. Files with errors are not exported, e.g. a file name
+with more than ten characters before the first period. Deselect files that are not to be
+exported; they get the status <i>Not selected</i>. A double-click shows the converted source
+and, if the export converts something, the comparison with the file.</p>
+
+<p>The <i>Summary</i> names the extensions of the files that are not exported. If some of them are
+probably sources, the page points this out. Select them with <i>Source Types...</i>;
+<i>Select Proposed</i> selects all proposed extensions.</p>
+
+<h2>4. Exporting</h2>
+
+<p>Click <i>Finish</i>. The export runs in the background. Before it replaces an existing
+member, it asks: <i>Yes</i>, <i>Yes to All</i>, <i>No</i>, <i>No to All</i> or
+<i>Cancel</i>. The commands are shown in the <i>Commands Log</i> view, and at the end a dialog reports
+how many members have been created, replaced and skipped.</p>
+
+<p>The next export of the project starts with the same settings. The defaults for the CCSID and the
+record length of the first export are under <i>Window &gt; Preferences &gt; IFS Projects &gt; Export to
+Library</i>.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/members.html">From Members to Stream Files and Back</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

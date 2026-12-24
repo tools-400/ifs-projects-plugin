@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Excluding Files from the Upload</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Excluding Files from the Upload</h1>
+
+<p class="shortdesc">Before each build, IFS Projects uploads the changed files of a local IFS project to
+the IFS. You exclude files that the IBM i does not need, e.g. documentation, with a <code>.deployignore</code>
+file.</p>
+
+<h2>Without Rules of Your Own</h2>
+
+<p>Without <code>.deployignore</code>, the rules of the file <code>.gitignore</code> in the
+project directory apply: IFS Projects does not upload what Git ignores. For many projects, this is
+enough.</p>
+
+<h2>Creating a File .deployignore</h2>
+
+<ol>
+   <li>Create the file <code>.deployignore</code> in the project directory.</li>
+   <li>Enter the files and directories that are not to be uploaded, in the syntax of
+      <code>.gitignore</code>, e.g.:
+      <pre><code># Documentation
+docs/
+*.md
+# Scripts for the PC
+scripts/*.ps1</code></pre></li>
+   <li>Save the file.</li>
+</ol>
+
+<p>If <code>.deployignore</code> exists, IFS Projects no longer reads <code>.gitignore</code>.
+Therefore copy the entries of <code>.gitignore</code> that also apply to the upload. IFS
+Projects reads only the files in the project directory, not those in subdirectories.</p>
+
+<p>On the next upload, IFS Projects deletes from the directory in the IFS the files that it has uploaded
+before and that are now excluded. Other files there, e.g. the output of TOBi, are kept.</p>
+
+<h2>What Is Never Uploaded</h2>
+
+<p>Regardless of the rules, <code>.git</code>, <code>.project</code>,
+<code>.settings</code>, <code>.gitignore</code>, <code>.deployignore</code> and the output of TOBi
+(<code>.logs</code>, <code>.evfevent</code>, <code>.deps</code>) in the project directory stay on the
+PC, and so do files that Eclipse marks as derived or hidden.</p>
+
+<p>You can neither build nor check an excluded file. <i>Build on IBM i</i> and <i>Check
+Syntax</i> then report that the file is not uploaded, because it is excluded or ignored.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../introduction/upload.html">How Local Projects Get into the IFS</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

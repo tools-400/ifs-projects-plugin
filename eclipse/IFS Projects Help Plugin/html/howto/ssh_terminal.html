@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Working with the SSH Terminal</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Working with the SSH Terminal</h1>
+
+<p class="shortdesc">The SSH terminal is a command line of the IBM i in RDi. IFS Projects builds your
+projects in it, and you can run commands of your own in it. This guide shows how to open terminals,
+switch between them and sign on without a password.</p>
+
+<h2>Opening a Terminal</h2>
+
+<p>In <i>Remote Systems</i>, right-click an element:</p>
+
+<table>
+   <tr><th>Element</th><th>Menu item</th><th>The terminal starts in</th></tr>
+   <tr><td>IBM i connection</td><td><i>Open SSH Terminal</i></td><td>your home
+      directory</td></tr>
+   <tr><td>IFS directory</td><td><i>Open SSH Terminal Here</i></td><td>the
+      directory</td></tr>
+   <tr><td>IFS file</td><td><i>Open SSH Terminal Here</i></td><td>the directory of the
+      file</td></tr>
+   <tr><td>IFS filter with exactly one filter string</td><td><i>Open SSH Terminal Here</i></td><td>the
+      directory of the filter</td></tr>
+   <tr><td>IFS project</td><td><i>Open SSH Terminal in Project Directory</i></td><td>the
+      project directory</td></tr>
+</table>
+
+<p>The menu items are also available in the views <i>Remote System Details</i> and
+<i>Remote Monitor</i>. The <i>SSH Terminal</i> view shows the active terminal on the left and the list
+of all terminals on the right.</p>
+
+<p>If there already is a terminal with the same connection and the same directory, the menu item brings
+that terminal to the front. This also applies to the terminal in which IFS Projects builds the
+project.</p>
+
+<h2>Opening Another Terminal</h2>
+
+<ul>
+   <li>In the context menu, choose <i>Open New SSH Terminal</i> instead of <i>Open SSH
+      Terminal</i>, and likewise <i>Open New SSH Terminal Here</i> and <i>Open New SSH Terminal in
+      Project Directory</i>.</li>
+   <li>Or click <i>New Terminal</i> in the toolbar of the view. It opens a terminal with the same
+      connection and the same directory as the active terminal.</li>
+</ul>
+
+<h2>Managing Terminals</h2>
+
+<ul>
+   <li>A click in the list shows a terminal, a double-click connects a disconnected terminal again.
+      A disconnected terminal has a gray icon in the list. If it is the active terminal, the title of
+      the view has the suffix <code>[disconnected]</code>.</li>
+   <li>The context menu of the list offers <i>Connect</i>, <i>Disconnect</i>, <i>Rename...</i> and
+      <i>Close</i>. The view menu offers <i>Connect All</i>, <i>Disconnect All</i> and <i>Close
+      All</i>.</li>
+   <li>If you have closed the view, open it with <i>Window &gt; Show View &gt; Other... &gt; IFS
+      Projects &gt; SSH Terminal</i>. Closing the view closes all terminals.</li>
+</ul>
+
+<h2>Restoring Terminals after a Restart</h2>
+
+<p>When you exit RDi, IFS Projects closes all terminals. If you want them back after the
+restart:</p>
+
+<ol>
+   <li>Choose <i>Window &gt; Preferences</i> and the page <i>IFS Projects &gt; SSH
+      Terminal</i>.</li>
+   <li>Select <i>Restore terminals after a restart (disconnected)</i>.</li>
+</ol>
+
+<p>After the restart, the terminals are in the list, but disconnected. A double-click connects a
+terminal and changes to its directory. IFS Projects does not store passwords or commands.</p>
+
+<h2>Signing On with an SSH Key</h2>
+
+<p>Without a key, the terminal asks for your password on every connection. With a key, it does
+not:</p>
+
+<ol>
+   <li>Create an ECDSA key in PEM format, e.g. with
+      <code>ssh-keygen -t ecdsa -b 256 -m PEM</code>. The SSH library of RDi supports neither
+      Ed25519 keys nor the newer OpenSSH format. It signs RSA keys only with the
+      algorithm <code>ssh-rsa</code>, which OpenSSH 8.8 and later no longer accepts without a
+      setting of your own.</li>
+   <li>On the IBM i, append the public key to the file
+      <code>~/.ssh/authorized_keys</code>.</li>
+   <li>Enter the private key in RDi: <i>Window &gt; Preferences &gt; General &gt; Network
+      Connections &gt; SSH2</i>, tab <i>General</i>, button <i>Add Private Key...</i>. By default, RDi
+      loads only the keys <code>id_dsa</code> and <code>id_rsa</code> from the <i>SSH2
+      home</i>.</li>
+</ol>
+
+<p>Without a key, you can use the password that RDi has saved for the connection: On the
+page <i>IFS Projects &gt; SSH Terminal</i> of the preferences, select <i>Use the password saved for the
+RSE connection</i>. This only works if the connection has a user ID, and not for terminals that
+have been restored after a restart.</p>
+
+<h2>Copying and Pasting</h2>
+
+<p>Ctrl+C copies the selected text. Without a selection, Ctrl+C stops the running command. Ctrl+V
+pastes the text of the clipboard. All other keys go to the shell, e.g. Up and Down for the previous
+commands, if bash is your login shell.</p>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../installation/ssh_server.html">Setting Up the SSH Server and bash</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+   <title>Property Pages</title>
+   <link rel="stylesheet" type="text/css" href="../stylesheet.css" />
+</head>
+<body>
+
+<h1>Property Pages</h1>
+
+<p class="shortdesc">Under <i>Properties</i>, an IFS project and a local IFS project have the pages
+<i>IFS Project</i> and <i>Environment</i>. On them you edit <code>iproj.json</code>, the connection of a
+local project and the environment variables.</p>
+
+<table>
+   <tr><th>Page</th><th>Available for</th></tr>
+   <tr><td><i>IFS Project</i></td><td>Each IFS project in <i>Remote Systems</i> and each open project in
+      the workspace. A project that is not yet a local IFS project is set up here.</td></tr>
+   <tr><td><i>IFS Project &gt; Environment</i></td><td>Each IFS project and each local IFS
+      project.</td></tr>
+   <tr><td><i>IFS Project &gt; iAgentBridge</i></td><td>Each local IFS project, if the feature <i>IFS
+      Projects iAgentBridge</i> is installed, see <a href="../howto/ai_agents.html">Letting AI Agents
+      Compile on the IBM i</a>.</td></tr>
+</table>
+
+<p>The pages have only <i>Apply and Close</i> and <i>Cancel</i>.</p>
+
+<h2>IFS Project Page</h2>
+
+<p><img src="assets/properties_ifs_project.png" alt="Page IFS Project of a local IFS project demo with the connection DEMO400 and the fields of iproj.json" /></p>
+
+<h3>Header for an IFS Project</h3>
+
+<p>The header shows <i>Name:</i>, <i>Connection:</i> and <i>Directory:</i> of the project. You cannot
+change them here. The page reads <code>iproj.json</code> from the IFS and writes it back there; for this it
+connects to the IBM i.</p>
+
+<h3>Header for a Project in the Workspace</h3>
+
+<table>
+   <tr><th>Field</th><th>Content</th></tr>
+   <tr><td><i>Name:</i></td><td>Name of the project.</td></tr>
+   <tr><td><i>Build the project on an IBM i</i></td><td>Makes the project a local IFS project. If the check
+      box is cleared, it is an ordinary project: its menu items for the IBM i and the page
+      <i>Environment</i> disappear. The directory, the environment variables and the export settings per
+      connection remain stored and apply again when you select the same connection again. Nothing changes
+      in the IFS.</td></tr>
+   <tr><td><i>Connection:</i>, <i>New...</i></td><td>The IBM i connection on which the project is built. If
+      you change the connection, <i>Directory in the IFS:</i> shows the directory that is stored for this
+      connection.</td></tr>
+   <tr><td><i>Directory in the IFS:</i></td><td>Directory to which the files are uploaded before each
+      build. Empty means <code>&lt;home&gt;/.ifsprojects/builds/&lt;project&gt;</code>; the line below
+      names it. <code>&lt;home&gt;</code> is the home directory of the user profile of the
+      connection.</td></tr>
+</table>
+
+<p>RDi stores these settings in the workspace, not in the files of the project. A clone of the same
+repository in another workspace is therefore not set up until you do it there. If the stored connection no
+longer exists, the page warns: <i>Connection ... of project ... does not exist.</i></p>
+
+<h3>iproj.json</h3>
+
+<p>Below the header, the page shows which file it edits: <i>File: ... (CCSID ...)</i>. For a local project,
+the CCSID is the one that the file gets in the IFS on the upload, e.g. 1208 for UTF-8. If the file is
+missing, it says <i>File ... does not exist. It is created when the changes are saved.</i> It is created
+only if you change a field.</p>
+
+<p>The fields have the names of the entries of <code>iproj.json</code>; the meaning of each is described in
+<a href="iproj_json.html">iproj.json and Placeholders</a>:</p>
+
+<table>
+   <tr><th>Field</th><th>Type</th></tr>
+   <tr><td><i>description:</i>, <i>version:</i>, <i>repository:</i>, <i>objlib:</i>, <i>curlib:</i>,
+      <i>buildCommand:</i>, <i>compileCommand:</i></td><td>one line; empty removes the entry</td></tr>
+   <tr><td><i>includePath:</i>, <i>preUsrlibl:</i>, <i>postUsrlibl:</i>,
+      <i>setIBMiEnvCmd:</i></td><td>one value per line; empty lines are dropped</td></tr>
+</table>
+
+<p>When saving, the page keeps the entries that it does not know, and their order. It appends new entries.
+It does not keep the formatting: it writes the whole file again, indented by two blanks. A value that you
+do not change stays as it is, e.g. a number for <code>version</code>.</p>
+
+<ul>
+   <li>If an entry has a value that the field cannot represent, e.g. a string for <code>includePath</code>
+      instead of a list, the page shows it as JSON and read-only.</li>
+   <li>If the file is not valid JSON, the page shows <i>The iproj.json file is invalid and cannot be
+      changed: ...</i> and all fields read-only.</li>
+   <li>If someone has changed the file since the page read it, the page asks: <i>File ... has been changed
+      by someone else. Do you want to overwrite it?</i> With <i>No</i>, the dialog stays open.</li>
+</ul>
+
+<h2>Environment Page</h2>
+
+<p><img src="assets/properties_environment.png" alt="Page Environment of a local IFS project with the variable APPLIB=MYAPPT" /></p>
+
+<p>The page contains the environment variables of the project, one per line in the format
+<code>NAME=value</code>. For a local IFS project, the first line names the connection, because the
+variables apply per connection.</p>
+
+<ul>
+   <li>A name consists of letters, digits and <code>_</code> and does not start with a digit. Each name may
+      occur only once. The value is everything after the first <code>=</code>, including blanks,
+      <code>=</code> and <code>#</code>.</li>
+   <li>The plug-in ignores lines that start with <code>#</code> and empty lines. They are dropped when
+      saving.</li>
+   <li>Below the field, the page shows which variables <code>iproj.json</code> uses, e.g. <i>Variables used
+      in iproj.json: ENVCMD</i>. Below that are the default environment variables of the preferences, which
+      apply unless the project defines them itself.</li>
+   <li>If <code>iproj.json</code> uses a variable that is neither here nor in the preferences, the page
+      adds it with an empty value when it opens and reports <i>Variables used in iproj.json, but not
+      defined, have been added with an empty value: ...</i> <i>Apply and Close</i> saves them.</li>
+</ul>
+
+<p>RDi stores the variables of an IFS project in the filter of the project, those of a local IFS project in
+the workspace, not in the files of the project. A variable of the project takes precedence over the
+variable of the same name in the preferences, even with an empty value. How the variables work is described
+in
+<a href="iproj_json.html#environment">iproj.json and Placeholders</a>.</p>
+
+<table>
+   <tr><th>Message</th><th>Cause</th></tr>
+   <tr><td><i>Line ... is invalid. Expected: NAME=value with a unique name of letters, digits and
+      underscores.</i></td><td>The line has no <code>=</code>, an invalid name or a name that already
+      occurs.</td></tr>
+   <tr><td><i>Variables used in iproj.json, that cannot be exported as environment variables:
+      ...</i></td><td><code>iproj.json</code> uses a name that is not a valid name of an environment
+      variable.</td></tr>
+   <tr><td><i>The environment variables could not be saved: ...</i></td><td>Saving failed. For a local IFS
+      project, the text must not be longer than 2048 characters.</td></tr>
+</table>
+
+<h2>See Also</h2>
+
+<ul>
+   <li><a href="../howto/environment.html">Setting Library Names per System with Environment
+      Variables</a></li>
+   <li><a href="../howto/local_project.html">Setting Up an Existing Project as a Local IFS
+      Project</a></li>
+   <li><a href="preferences.html">Preferences</a></li>
+</ul>
+
+<include path="de.tools400.ifsprojects.help/html/copyright.html/copyright" />
+
+</body>
+</html>

@@ -2,4 +2,7 @@
 <?NLS TYPE="org.eclipse.help.toc"?>
 
 <toc label="Troubleshooting" link_to="toc/toc.xml#troubleshooting">
+   <topic label="Problems with the SSH Terminal" href="html/troubleshooting/ssh_terminal.html" />
+   <topic label="Problems with Build, Upload and Syntax Check" href="html/troubleshooting/build_upload.html" />
+   <topic label="Messages of the AI Tools" href="html/troubleshooting/ai_messages.html" />
 </toc>
