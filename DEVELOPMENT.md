@@ -21,6 +21,11 @@ installation [README.md](README.md), for plug-ins that add a build tool [EXTENDI
   require iAgentBridge. They require the projects `iAgentBridge Core Plugin` and `iAgentBridge Help
   Plugin` (1.1.0 or later) of the repository `iagentbridge-plugin` in the workspace or in the
   target platform. The launch configurations of IFS Projects and those of iAgentBridge contain them.
+  `IFS Projects Help Plugin` (`de.tools400.ifsprojects.help`) with `IFS Projects Help Feature` is the
+  help in RDi: the English pages in `html/` and `toc/`, the German ones in `nl/de/html/` and
+  `nl/de/toc/`, and in `image-scripts/` the scripts of the images of the pages. Both languages are
+  changed together. The build creates the web help from the English pages with `iSphere Help Builder`
+  of the repository `isphere-plugin`.
   A new project has to be added to `build.projects` of
   `build/IFS Projects Build/build/build.properties` and to the launch configurations of IFS Projects
   and of iAgentBridge, a new feature also to `site.xml` of the update site.
@@ -303,9 +308,9 @@ events file in the *Error List*.
   `EventsFileMessages` and `CompileReport` (the JSON of the result) have no Eclipse types; the
   tests of `IFS Projects iAgentBridge JUnit` use events files of TOBi in `test/data`.
 
-`IFS Projects iAgentBridge Help Plugin` hooks the help page of the preference page (so far only
-German, `nl/de/html/reference/preferences_ifsprojects.html`) into the help of iAgentBridge, at the
-anchors described in `EXTENDING.md` of iAgentBridge:
+`IFS Projects iAgentBridge Help Plugin` hooks the help page of the preference page
+(`html/reference/preferences_ifsprojects.html`, German in `nl/de/`) into the help of iAgentBridge,
+at the anchors described in `EXTENDING.md` of iAgentBridge:
 
 * `toc/toc_reference.xml` and `toc/toc_gettingstarted.xml` link the topic *IFS Projects* to the
   anchors `preferences` of the tables of contents of the same names. The topic has the same label

@@ -44,6 +44,9 @@ Restart RDi afterwards. Home page: https://tools-400.github.io/ifs-projects/.
 
 IFS Projects is available on the [Eclipse Marketplace](https://marketplace.eclipse.org/content/ifs-projects-rdi-96013/), too.
 
+The feature *IFS Projects Help* adds the help of IFS Projects, in English and German, to the help of
+RDi: *Help > Help Contents > IFS Projects*.
+
 The update site also offers the parsers of the headers, that build tools write into source members:
 *IFS Projects STRPREPRC Headers* for `STRPREPRC`, *IFS Projects BUILD Headers* for the `BUILD`
 command of Scott Klement, *IFS Projects COMPILE Headers* for the `COMPILE` command of Alan Campin
