@@ -58,9 +58,12 @@ installation [README.md](README.md), for plug-ins that add a build tool [EXTENDI
 * Unit tests: the fragments `eclipse/IFS Projects JUnit` (core plug-in),
   `eclipse/IFS Projects STRPREPRC JUnit`, `eclipse/IFS Projects BUILD JUnit`,
   `eclipse/IFS Projects COMPILE JUnit` and `eclipse/IFS Projects CPLCAS JUnit` (the plug-ins of the
-  build tools), `eclipse/IFS Projects iAgentBridge JUnit`, *Run As > JUnit Test*, with Java 11 or
-  later. The bundles of RDi 9.8 are Java 11 class files; with Java 8 (e.g. the J9 of RDi 9.6) the
-  tests that load Eclipse classes fail with `UnsupportedClassVersionError`.
+  build tools), `eclipse/IFS Projects iAgentBridge JUnit`, *Run As > JUnit Test*, in RDi 9.8 with
+  Java 11, in RDi 9.9 with Java 17 or later. The bundles of RDi 9.8 are Java 11 class files; with
+  Java 8 (e.g. the J9 of RDi 9.6) the tests that load Eclipse classes fail with
+  `UnsupportedClassVersionError`. The launch configuration `JUnit Tests (IFS Projects)` in the
+  launch project of each RDi version runs the tests of the core plug-in with the right Java, also
+  with `run_tests` of iAgentBridge.
 * Update site: *Build All* in `eclipse/IFS Projects Update Site/site.xml`.
 * Release: `build/IFS Projects Build/build/build.xml` (same script as iSphere, iRPGUnit and
   JCRCMDS, settings in `build.properties`). Update site and home page go to `docs/` of the
