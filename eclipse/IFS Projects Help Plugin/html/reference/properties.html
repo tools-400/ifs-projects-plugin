@@ -57,8 +57,15 @@ connects to the IBM i.</p>
 </table>
 
 <p>RDi stores these settings in the workspace, not in the files of the project. A clone of the same
-repository in another workspace is therefore not set up until you do it there. If the stored connection no
-longer exists, the page warns: <i>Connection ... of project ... does not exist.</i></p>
+repository in another workspace is therefore not set up until you do it there. If you rename the
+connection, the settings of all open projects are kept. If the stored connection no longer exists,
+<i>Connection:</i> is empty, and the page reports: <i>Connection ... of project ... does not exist.</i>
+Select another connection then, or clear the check box <i>Build the project on an IBM i</i>.</p>
+
+<p>The LPEX editor does not use this connection. For all local sources of the workspace, RDi uses the
+connection that is selected under <i>Window &gt; Preferences &gt; Remote Systems &gt; IBM i &gt; Program
+Verifiers</i> in the group <i>Local Files</i>. If it does not exist any more, e.g. after you renamed it, RDi
+asks for the connection when you open a source, and remembers the one you select.</p>
 
 <h3>iproj.json</h3>
 

@@ -140,6 +140,27 @@ public final class LocalProject {
     }
 
     /**
+     * Moves the settings of a project for a connection to the new name of the
+     * connection. The settings are stored by the name of the connection and
+     * would be lost otherwise, when the connection is renamed.
+     *
+     * @param aProject - open project
+     * @param anOldName - previous name of the RSE connection
+     * @param aNewName - new name of the RSE connection
+     * @throws CoreException if the properties could not be saved
+     */
+    public static void renameConnection(IProject aProject, String anOldName, String aNewName) throws CoreException {
+
+        moveProperty(aProject, getDeployDirectoryKey(anOldName), getDeployDirectoryKey(aNewName));
+        moveProperty(aProject, getEnvironmentKey(anOldName), getEnvironmentKey(aNewName));
+        moveProperty(aProject, getExportKey(anOldName), getExportKey(aNewName));
+
+        if (anOldName.equals(getConnectionName(aProject))) {
+            aProject.setPersistentProperty(CONNECTION, aNewName);
+        }
+    }
+
+    /**
      * Returns the environment variables of a project for a connection, that are
      * exported before the build and compile commands, like the variables of IFS
      * projects, see
@@ -406,6 +427,15 @@ public final class LocalProject {
 
     private static QualifiedName getExportKey(String aConnectionName) {
         return new QualifiedName(IfsProjectsPlugin.PLUGIN_ID, EXPORT_PREFIX + aConnectionName);
+    }
+
+    private static void moveProperty(IProject aProject, QualifiedName aFromKey, QualifiedName aToKey) throws CoreException {
+
+        String value = aProject.getPersistentProperty(aFromKey);
+        if (value != null) {
+            aProject.setPersistentProperty(aToKey, value);
+            aProject.setPersistentProperty(aFromKey, null);
+        }
     }
 
     private static String getProperty(IProject aProject, QualifiedName aKey) {

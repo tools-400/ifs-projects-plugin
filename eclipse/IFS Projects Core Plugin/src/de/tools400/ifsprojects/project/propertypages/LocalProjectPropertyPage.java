@@ -12,7 +12,6 @@ import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IAdaptable;
-import org.eclipse.jface.dialogs.IMessageProvider;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.widgets.Composite;
@@ -69,11 +68,6 @@ public class LocalProjectPropertyPage extends AbstractIProjPropertyPage {
                 validate();
             }
         });
-
-        String missingConnectionName = settingsGroup.getMissingConnectionName();
-        if (missingConnectionName != null) {
-            setMessage(Messages.bind(Messages.Error_Connection_A_of_B_not_found, missingConnectionName, project.getName()), IMessageProvider.WARNING);
-        }
 
         validate();
     }

@@ -229,7 +229,16 @@ events file in the *Error List*.
 
 * Settings and environment variables (per connection) are persistent properties of the project
   (at most 2048 characters each), not in `.project` or `.settings`, because they are user
-  specific.
+  specific. Their keys contain the name of the connection: when it is renamed,
+  `IfsProjectSubSystem.renamingConnection()` moves them to the new name (open projects only).
+* The plug-in does not tell the LPEX editor the connection of a local source. RDi uses the connection
+  of its preference page *Program Verifiers* (group *Local Files*, preference `Verifier_Connection` of
+  `com.ibm.etools.iseries.edit`) for all local sources of the workspace. If that connection does not
+  exist, e.g. because it has been renamed, RDi asks for it (*Remote System Connection*) and stores the
+  selected one. A factory of the extension point
+  `com.ibm.etools.systems.editor.remoteResourcePropertiesExtender` could set the connection per
+  project, but if RDi does not know the CCSID of the server job yet and the connection is not
+  connected, RDi 9.6 disables the RPG parser and RDi 9.8 hangs (`ISeriesEditorUtilities.getCCSID()`).
 * Upload: the project is refreshed first, so that changes made by git are uploaded. A manifest in
   the state location of the plug-in (`deploy/<SHA-1 of connection, deploy directory and
   project>.manifest`) records size, modification time, CCSID and MD5 hash of each file. A file is

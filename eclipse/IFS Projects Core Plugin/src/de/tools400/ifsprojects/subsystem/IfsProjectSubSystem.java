@@ -10,6 +10,9 @@ package de.tools400.ifsprojects.subsystem;
 
 import java.lang.reflect.InvocationTargetException;
 
+import org.eclipse.core.resources.IProject;
+import org.eclipse.core.resources.ResourcesPlugin;
+import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
 import org.eclipse.core.runtime.IStatus;
 import org.eclipse.rse.core.filters.ISystemFilterString;
@@ -25,8 +28,11 @@ import com.ibm.etools.iseries.connectorservice.IToolboxSubSystem;
 
 import de.tools400.ifsprojects.IfsProjectsPlugin;
 import de.tools400.ifsprojects.Messages;
+import de.tools400.ifsprojects.decorators.IfsProjectDecorator;
 import de.tools400.ifsprojects.ibmi.IfsPaths;
+import de.tools400.ifsprojects.local.LocalProject;
 import de.tools400.ifsprojects.rse.IfsFilterStrings;
+import de.tools400.ifsprojects.rse.RseConnections;
 import de.tools400.ifsprojects.utils.ExceptionUtils;
 
 /**
@@ -94,6 +100,37 @@ public class IfsProjectSubSystem extends SubSystem implements IToolboxSubSystem 
         }
 
         return directory.equals(remoteDirectory);
+    }
+
+    /**
+     * Called by RSE, before the connection is renamed. Moves the settings of
+     * the local IFS projects to the new name of the connection.
+     */
+    @Override
+    public void renamingConnection(String aNewName) {
+
+        super.renamingConnection(aNewName);
+
+        String oldName = getHost().getAliasName();
+        if (RseConnections.findIBMiHost(oldName) != getHost()) {
+            // Another profile has a connection of the same name, which is the
+            // one the projects use.
+            return;
+        }
+
+        for (IProject project : ResourcesPlugin.getWorkspace().getRoot().getProjects()) {
+            if (project.isOpen()) {
+                try {
+                    LocalProject.renameConnection(project, oldName, aNewName);
+                } catch (CoreException e) {
+                    IfsProjectsPlugin.logError("Could not rename connection " + oldName + " of project: " + project.getName(), e); //$NON-NLS-1$ //$NON-NLS-2$
+                }
+            }
+        }
+
+        // The decorations show the name of the connection. The listener of the
+        // decorator is not registered, before an IFS directory is shown.
+        IfsProjectDecorator.refresh();
     }
 
     @Override

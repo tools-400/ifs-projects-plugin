@@ -92,6 +92,11 @@ public class LocalProjectSettingsGroup {
         // but the category of the QSYS subsystem is 'nativefiles' (RDi 9.8), so
         // that the combo is empty.
         connectionCombo = new IBMiConnectionCombo(aParent, SWT.NONE, host, true);
+        if (missingConnectionName != null) {
+            // The combo selects the first connection, which must not replace
+            // the missing one unnoticed.
+            connectionCombo.clearSelection();
+        }
         connectionCombo.setLayoutData(new GridData(SWT.FILL, SWT.CENTER, true, false));
         hidePromptLabel(connectionCombo);
         ToolTips.set(Messages.Tooltip_Local_project_connection, connectionLabel, connectionCombo);
@@ -145,16 +150,6 @@ public class LocalProjectSettingsGroup {
     }
 
     /**
-     * Returns the name of the configured connection, that does not exist.
-     *
-     * @return name or <code>null</code>, if the connection exists or the
-     *         project is not configured
-     */
-    public String getMissingConnectionName() {
-        return missingConnectionName;
-    }
-
-    /**
      * Validates the settings.
      *
      * @return error message or <code>null</code>, if the settings are valid
@@ -166,7 +161,8 @@ public class LocalProjectSettingsGroup {
         }
 
         if (connectionCombo.getHost() == null) {
-            return Messages.Error_Select_IBM_i_connection;
+            return missingConnectionName == null ? Messages.Error_Select_IBM_i_connection
+                : Messages.bind(Messages.Error_Connection_A_of_B_not_found, missingConnectionName, project.getName());
         }
 
         if (LocalProject.normalizeDeployDirectory(directoryText.getText()) == null) {

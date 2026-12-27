@@ -59,8 +59,15 @@ zurück; dafür stellt sie die Verbindung her.</p>
 
 <p>Diese Einstellungen speichert RDi im Arbeitsbereich, nicht in den Dateien des Projekts. Ein Klon
 desselben Repositorys in einem anderen Arbeitsbereich ist deshalb erst eingerichtet, wenn Sie es dort
-tun. Gibt es die gespeicherte Verbindung nicht mehr, warnt die Seite: <i>Die Verbindung ... des Projekts
-... existiert nicht.</i></p>
+tun. Benennen Sie die Verbindung um, bleiben die Einstellungen aller geöffneten Projekte erhalten. Gibt
+es die gespeicherte Verbindung nicht mehr, ist <i>Verbindung:</i> leer, und die Seite meldet: <i>Die
+Verbindung ... des Projekts ... existiert nicht.</i> Wählen Sie dann eine andere Verbindung, oder
+entfernen Sie den Haken bei <i>Das Projekt auf einer IBM i bauen</i>.</p>
+
+<p>Der LPEX-Editor verwendet diese Verbindung nicht. RDi nimmt für alle lokalen Quellen des Arbeitsbereichs
+die Verbindung, die unter <i>Fenster &gt; Benutzervorgaben &gt; Ferne Systeme &gt; IBM i &gt;
+Programmprüffunktionen</i> in der Gruppe <i>Lokale Dateien</i> ausgewählt ist. Gibt es sie nicht mehr, z. B.
+nach dem Umbenennen, fragt RDi beim Öffnen einer Quelle nach der Verbindung und merkt sich Ihre Auswahl.</p>
 
 <h3>iproj.json</h3>
 

@@ -11,6 +11,14 @@ package de.tools400.ifsprojects.test;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.eclipse.core.resources.IProject;
 import org.junit.Test;
 
 import de.tools400.ifsprojects.local.Deployment;
@@ -49,5 +57,87 @@ public class LocalProjectTest {
         assertEquals(1208, Deployment.getCcsid("UTF-16"));
         assertEquals(1208, Deployment.getCcsid("unknown"));
         assertEquals(1208, Deployment.getCcsid(null));
+    }
+
+    @Test
+    public void testRenameConnection() throws Exception {
+
+        IProject project = createProject("Demo 1.0", "MYLIB");
+
+        LocalProject.renameConnection(project, "Demo 1.0", "Demo 2.0");
+
+        assertEquals("Demo 2.0", LocalProject.getConnectionName(project));
+        assertSettings(project, "Demo 2.0", "MYLIB");
+        assertSettings(project, "Demo 1.0", null);
+    }
+
+    @Test
+    public void testRenameConnection_otherConnection() throws Exception {
+
+        // The project is built on another connection, but has been built on the
+        // renamed one before.
+        IProject project = createProject("Test", "TESTLIB");
+        setSettings(project, "Demo 1.0", "MYLIB");
+        LocalProject.configure(project, "Test", "/home/jsmith/TESTLIB");
+
+        LocalProject.renameConnection(project, "Demo 1.0", "Demo 2.0");
+
+        assertEquals("Test", LocalProject.getConnectionName(project));
+        assertSettings(project, "Test", "TESTLIB");
+        assertSettings(project, "Demo 2.0", "MYLIB");
+    }
+
+    @Test
+    public void testRenameConnection_noSettings() throws Exception {
+
+        IProject project = createProject("Test", "TESTLIB");
+
+        LocalProject.renameConnection(project, "Demo 1.0", "Demo 2.0");
+
+        assertEquals("Test", LocalProject.getConnectionName(project));
+        assertSettings(project, "Test", "TESTLIB");
+        assertSettings(project, "Demo 2.0", null);
+    }
+
+    private static void setSettings(IProject aProject, String aConnectionName, String aLibrary) throws Exception {
+        LocalProject.configure(aProject, aConnectionName, "/home/jsmith/" + aLibrary);
+        LocalProject.setEnvironmentVariables(aProject, aConnectionName, Collections.singletonMap("APPLIB", aLibrary));
+        LocalProject.setExportSettings(aProject, aConnectionName, Collections.singletonMap("library", aLibrary));
+    }
+
+    private static void assertSettings(IProject aProject, String aConnectionName, String aLibrary) {
+
+        Map<String, String> none = Collections.emptyMap();
+
+        assertEquals(aLibrary == null ? null : "/home/jsmith/" + aLibrary, LocalProject.getDeployDirectory(aProject, aConnectionName));
+        assertEquals(aLibrary == null ? none : Collections.singletonMap("APPLIB", aLibrary),
+            LocalProject.getEnvironmentVariables(aProject, aConnectionName));
+        assertEquals(aLibrary == null ? none : Collections.singletonMap("library", aLibrary),
+            LocalProject.getExportSettings(aProject, aConnectionName));
+    }
+
+    /**
+     * Creates a project, that keeps its persistent properties in memory.
+     */
+    private static IProject createProject(String aConnectionName, String aLibrary) throws Exception {
+
+        final Map<Object, Object> properties = new HashMap<>();
+        IProject project = (IProject)Proxy.newProxyInstance(LocalProjectTest.class.getClassLoader(), new Class<?>[] { IProject.class },
+            new InvocationHandler() {
+                public Object invoke(Object aProxy, Method aMethod, Object[] anArguments) {
+                    if ("getPersistentProperty".equals(aMethod.getName())) {
+                        return properties.get(anArguments[0]);
+                    }
+                    if ("setPersistentProperty".equals(aMethod.getName())) {
+                        properties.put(anArguments[0], anArguments[1]);
+                        return null;
+                    }
+                    throw new UnsupportedOperationException(aMethod.getName());
+                }
+            });
+
+        setSettings(project, aConnectionName, aLibrary);
+
+        return project;
     }
 }

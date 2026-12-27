@@ -307,7 +307,9 @@ public abstract class AbstractIProjPropertyPage extends PropertyPage {
 
         isReadOnly = true;
         readOnlyMessage = aMessage;
-        setErrorMessage(aMessage);
+        if (getErrorMessage() == null) {
+            setErrorMessage(aMessage);
+        }
         statusLabel.setText(aMessage);
 
         for (Text text : textFields.values()) {
