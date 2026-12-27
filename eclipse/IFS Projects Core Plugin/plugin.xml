@@ -242,6 +242,11 @@
             name="%Command_Open_new_SSH_terminal_here">
       </command>
       <command
+            id="de.tools400.ifsprojects.commands.openTerminalLocalProject"
+            categoryId="de.tools400.ifsprojects.commands.category"
+            name="%Command_Open_SSH_terminal_local_project">
+      </command>
+      <command
             id="de.tools400.ifsprojects.commands.buildIfsProject"
             categoryId="de.tools400.ifsprojects.commands.category"
             name="%Command_Build_IFS_project">
@@ -324,6 +329,10 @@
       <handler
             commandId="de.tools400.ifsprojects.commands.openNewTerminalHere"
             class="de.tools400.ifsprojects.handlers.OpenNewTerminalHereHandler">
+      </handler>
+      <handler
+            commandId="de.tools400.ifsprojects.commands.openTerminalLocalProject"
+            class="de.tools400.ifsprojects.handlers.OpenTerminalLocalProjectHandler">
       </handler>
       <handler
             commandId="de.tools400.ifsprojects.commands.buildIfsProject"
@@ -834,6 +843,23 @@
                name="de.tools400.ifsprojects.separators.workspace"
                visible="true">
          </separator>
+
+         <!-- Local IFS project: terminal in deploy directory -->
+         <command
+               commandId="de.tools400.ifsprojects.commands.openTerminalLocalProject"
+               icon="icons/terminal_view.gif"
+               label="%Label_Open_SSH_terminal_in_IFS_directory">
+            <visibleWhen checkEnabled="false">
+               <and>
+                  <count value="1"/>
+                  <iterate ifEmpty="false" operator="and">
+                     <adapt type="org.eclipse.core.resources.IProject">
+                        <test property="de.tools400.ifsprojects.project.isLocalIfsProject" value="true" forcePluginActivation="true"/>
+                     </adapt>
+                  </iterate>
+               </and>
+            </visibleWhen>
+         </command>
 
          <!-- Local IFS project: upload and build -->
          <command

@@ -24,6 +24,7 @@ import org.eclipse.jface.dialogs.ProgressMonitorDialog;
 import org.eclipse.jface.operation.IRunnableWithProgress;
 import org.eclipse.rse.core.model.IHost;
 import org.eclipse.swt.widgets.Shell;
+import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.handlers.HandlerUtil;
 import org.eclipse.ui.ide.IDE;
 
@@ -220,6 +221,41 @@ final class LocalProjectCommands {
      */
     static Map<String, String> getEffectiveVariables(LocalProject aLocalProject) {
         return EnvironmentVariables.merge(Preferences.getInstance().getDefaultEnvironmentVariables(), aLocalProject.getEnvironmentVariables());
+    }
+
+    /**
+     * Returns the deploy directory of a local IFS project.
+     *
+     * @param aShell - parent shell
+     * @param aRseSystem - connected system object of RSE, which is copied
+     * @param aLocalProject - local IFS project
+     * @return deploy directory or <code>null</code>, if it could not be
+     *         determined
+     */
+    static String getDeployDirectory(Shell aShell, final AS400 aRseSystem, final LocalProject aLocalProject) {
+
+        final String[] directory = new String[1];
+        try {
+            PlatformUI.getWorkbench().getProgressService().busyCursorWhile(new IRunnableWithProgress() {
+                public void run(IProgressMonitor aMonitor) throws InvocationTargetException {
+                    try (RemoteSession session = new RemoteSession(aRseSystem)) {
+                        directory[0] = aLocalProject.getDeployDirectory(RemoteJobs.getHomeDirectory(session.getSystem()));
+                    } catch (Exception e) {
+                        throw new InvocationTargetException(e);
+                    }
+                }
+            });
+        } catch (InvocationTargetException e) {
+            Throwable cause = ExceptionUtils.getCause(e);
+            IfsProjectsPlugin.logError("Could not determine the deploy directory of project: " + aLocalProject.getName(), cause); //$NON-NLS-1$
+            MessageDialog.openError(aShell, Messages.Title_IFS_Projects,
+                Messages.bind(Messages.Error_Unexpected_error_A, ExceptionUtils.getLocalizedMessage(cause)));
+            return null;
+        } catch (InterruptedException e) {
+            return null;
+        }
+
+        return directory[0];
     }
 
     /**

@@ -104,7 +104,12 @@ und an den Dateien des Projekts.</p>
       mit der Seite <i>IFS-Projekt</i>. Dort schalten Sie <i>Das Projekt auf einer IBM i bauen</i> ein
       und wählen die Verbindung, siehe <a href="../howto/local_project.html">Ein vorhandenes Projekt als
       lokales IFS-Projekt einrichten</a>.</td></tr>
-   <tr><td rowspan="5">Lokales IFS-Projekt</td><td><i>Build auf IBM i</i></td><td>Sichert nach Rückfrage
+   <tr><td rowspan="6">Lokales IFS-Projekt</td><td><i>SSH-Terminal im IFS-Verzeichnis
+      öffnen</i></td><td>Öffnet ein neues SSH-Terminal im Verzeichnis im IFS und setzt die Umgebungsvariablen
+      des Projekts, sodass Sie das Projekt dort bauen können, z. B. mit <code>makei build</code>. Ihre
+      Änderungen werden nicht hochgeladen; wählen Sie vorher <i>Änderungen in das IFS
+      hochladen</i>.</td></tr>
+   <tr><td><i>Build auf IBM i</i></td><td>Sichert nach Rückfrage
       die Editoren des Projekts, lädt die Änderungen in das Verzeichnis im IFS hoch und baut das
       Projekt dort wie ein IFS-Projekt. Die Fehler der <i>Fehlerliste</i> zeigen auf die lokalen
       Dateien.</td></tr>
@@ -160,6 +165,8 @@ weichen von den Menüpunkten ab:</p>
    <tr><td><i>SSH-Terminal öffnen</i>, <i>Neues SSH-Terminal öffnen</i></td><td>dieselben</td></tr>
    <tr><td><i>SSH-Terminal hier öffnen</i>, <i>Neues SSH-Terminal hier öffnen</i></td><td>dieselben und
       <i>(Neues) SSH-Terminal im Projektverzeichnis öffnen</i></td></tr>
+   <tr><td><i>SSH-Terminal eines lokalen IFS-Projekts öffnen</i></td><td><i>SSH-Terminal im IFS-Verzeichnis
+      öffnen</i></td></tr>
    <tr><td><i>IFS-Projekt erstellen</i></td><td><i>Build</i> eines IFS-Projekts</td></tr>
    <tr><td><i>Datei eines IFS-Projekts erstellen</i></td><td><i>Build</i> einer Datei</td></tr>
    <tr><td><i>Syntax einer Datei eines IFS-Projekts prüfen</i></td><td><i>Syntax prüfen</i> in
